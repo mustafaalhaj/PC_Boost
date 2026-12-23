@@ -1,7 +1,6 @@
-# robots.txt for PC Boost Official Website
-# If you bind a custom domain later, replace the Sitemap URL domain below and in sitemap.xml.
+# robots.txt for PC Boost Official Website (https://pcbooste.netlify.app/)
 
 User-agent: *
 Allow: /
 
-Sitemap: https://mustafaalhaj.github.io/PC_Boost/sitemap.xml
+Sitemap: https://pcbooste.netlify.app/sitemap.xml

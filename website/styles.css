@@ -690,8 +690,79 @@ footer {
   font-size: 13.5px;
   color: var(--mu);
 }
-.foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .foot-links a:hover { color: var(--ac); }
+
+/* Developer & Privacy Page Components */
+.dev-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 28px 20px;
+  margin-bottom: 26px;
+  background: linear-gradient(135deg, rgba(214, 41, 118, 0.14), rgba(79, 209, 165, 0.12), rgba(15, 25, 40, 0.94));
+  border: 1px solid var(--bd);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.44);
+  text-align: center;
+}
+.dev-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  margin: 0 auto 14px;
+  padding: 3px;
+  background: linear-gradient(135deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  box-shadow: 0 10px 30px rgba(214, 41, 118, 0.34);
+}
+.dev-avatar-in {
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+  background: #0b1320;
+  display: grid;
+  place-items: center;
+}
+.dev-avatar-in img { width: 42px; height: 42px; border-radius: 10px; }
+.dev-name {
+  font-size: clamp(24px, 5.8vw, 38px);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 6px;
+}
+.dev-role { color: var(--mu); font-size: 14.5px; max-width: 640px; margin: 0 auto 20px; }
+.btn.insta {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 48%, #8134af 82%, #515bd4 100%);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 10px 28px rgba(221, 42, 123, 0.34);
+}
+.btn.insta:hover {
+  box-shadow: 0 14px 36px rgba(221, 42, 123, 0.5);
+  filter: brightness(1.06);
+}
+.insta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, rgba(245, 133, 41, 0.16), rgba(221, 42, 123, 0.2), rgba(81, 91, 212, 0.18));
+  border: 1px solid rgba(221, 42, 123, 0.45);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 13px;
+  transition: transform .18s, box-shadow .2s;
+}
+.insta-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(221, 42, 123, 0.35);
+}
+.insta-ico { width: 18px; height: 18px; flex-shrink: 0; }
+.legal-highlight {
+  border-inline-start: 4px solid var(--warn);
+  background: linear-gradient(135deg, rgba(233, 180, 76, 0.12), var(--card));
+  border-color: rgba(233, 180, 76, 0.42);
+}
 
 /* Reveal Animation */
 .reveal {
