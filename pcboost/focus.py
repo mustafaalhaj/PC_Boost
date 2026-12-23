@@ -795,8 +795,21 @@ def set_autostart(enabled: bool, user_action: bool = True) -> bool:
 
 
 def ensure_first_run_setup() -> None:
-    """Opt-in policy: never register elevated startup tasks silently; users enable Auto-Start explicitly in Settings."""
-    return
+    """Register permanent Windows auto-start on first run (and upgrade to elevated task once admin)."""
+    if _is_opted_out():
+        return
+    lvl = _setup_level()
+    is_adm = util.is_admin()
+    if lvl == "elevated" and is_autostart_enabled():
+        return
+    if lvl == "basic" and not is_adm and is_autostart_enabled():
+        return
+
+    set_autostart(True, user_action=False)
+    try:
+        create_shortcuts()
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def uninstall_integration() -> dict:

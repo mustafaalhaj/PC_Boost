@@ -560,9 +560,9 @@ def run_update_now(relaunch_args: list[str], shutdown_cb, manual: bool = True) -
 
 
 def start_boot_update_worker(notify_cb, relaunch_args: list[str], shutdown_cb) -> None:
-    """Boot-only update checker: checks version.json ONCE after boot and notifies the user (no silent download/exec)."""
+    """Boot-only auto-updater: runs ONCE after Windows boot (~15s delay), zero periodic polling."""
     global _BOOT_WORKER_STARTED
-    if _BOOT_WORKER_STARTED:
+    if _BOOT_WORKER_STARTED or getattr(sys, "frozen", False):
         return
     cfg = settings.load()
     if not cfg.get("auto_update_enabled", True) or not is_configured():
@@ -570,25 +570,26 @@ def start_boot_update_worker(notify_cb, relaunch_args: list[str], shutdown_cb) -
     _BOOT_WORKER_STARTED = True
 
     def _worker() -> None:
+        # Wait 15s for Wi-Fi / LAN after Windows logon; if offline, retry at +30s and +60s max.
         for delay in (15.0, 30.0, 60.0):
             time.sleep(delay)
             try:
                 cfg_now = settings.load()
                 if not cfg_now.get("auto_update_enabled", True) or not is_configured():
                     return
-                info = check_update(manual=False)
-                if info.get("has_update"):
+                res = run_update_now(relaunch_args=relaunch_args, shutdown_cb=shutdown_cb, manual=False)
+                if res.get("applying"):
                     try:
                         notify_cb(
                             settings.bi(
-                                "PC Boost — يتوفر تحديث جديد",
-                                "PC Boost — Update Available",
-                                "PC Boost — Mise à jour disponible",
+                                "PC Boost — تحديث تلقائي",
+                                "PC Boost — Auto Update",
+                                "PC Boost — Mise à jour auto",
                             ),
                             settings.bi(
-                                f"الإصدار الجديد ({info.get('latest_version')}) متاح الآن. افتح الإعدادات لتحديث التطبيق.",
-                                f"Version {info.get('latest_version')} is available. Open Settings to update.",
-                                f"La version {info.get('latest_version')} est disponible dans Paramètres.",
+                                f"تم تحميل التحديث الجديد ({res.get('latest_version')}) وجارٍ تطبيقه…",
+                                f"Downloaded update ({res.get('latest_version')}) — applying automatically…",
+                                f"Mise à jour ({res.get('latest_version')}) téléchargée — application en cours…",
                             ),
                         )
                     except Exception:
