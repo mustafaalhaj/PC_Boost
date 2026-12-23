@@ -371,20 +371,9 @@
       </div>
 
       <div class="grid g2" style="margin-top:14px;">
-        <article class="card warn-box reveal">
+        <article class="card warn-box reveal" style="grid-column:1/-1;">
           <h3 data-i18n="ctrl_t">Complete User Control</h3>
           <p data-i18n="ctrl_d">Disable Windows auto-start or GitHub boot auto-update anytime in Settings (saved permanently), or exit from the System Tray.</p>
-          <div class="btn-row" style="margin-top:12px;">
-            <a class="btn ghost sm" href="./guide.html#control" data-i18n="ctrl_btn">Stop &amp; Uninstall Guide →</a>
-          </div>
-        </article>
-        <article class="card danger-box reveal">
-          <h3 data-i18n="un_t">Clean One-Command Uninstall</h3>
-          <p data-i18n="un_d">Click Snapshot &amp; Undo → Undo All first, then run the built-in uninstall command to remove tasks, Run keys &amp; shortcut:</p>
-          <div class="cmd-box">
-            <code>.\Start_PC_Boost.bat --uninstall</code>
-            <button class="copy-btn" type="button" onclick="copyCmd(this, '.\\Start_PC_Boost.bat --uninstall')">Copy</button>
-          </div>
         </article>
       </div>
     </section>
@@ -412,10 +401,6 @@
           <summary>Why is PC Boost safe and free of unsigned EXE warnings?</summary>
           <p>PC Boost ships zero unsigned <code>.exe</code> files. Every executable inside <code>python\</code> is officially signed by the <strong>Python Software Foundation</strong>, and all source code is 100% open on GitHub. If Windows SmartScreen asks about <code>Start_PC_Boost.bat</code>, click <strong>More info → Run anyway</strong>, or launch directly with <code>.\python\pythonw.exe main.py</code> in Terminal.</p>
         </details>
-        <details class="faq">
-          <summary>How do I disable auto-start and completely uninstall PC Boost?</summary>
-          <p>Click <strong>Snapshot &amp; Undo → Undo All</strong>, run <code>.\Start_PC_Boost.bat --uninstall</code>, right-click the System Tray icon → <strong>Exit</strong>, and delete the folder. Full steps are in the <a href="./guide.html#control" style="color:var(--ac);text-decoration:underline;">Complete Guide</a>.</p>
-        </details>
       </div>
     </section>
 
@@ -440,6 +425,7 @@
         <a href="https://github.com/mustafaalhaj/PC_Boost" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="./guide.html">Complete Guide</a>
         <a href="./privacy.html">Developer &amp; Privacy</a>
+        <a href="./uninstall.html">Uninstall Guide</a>
         <a href="./sitemap.xml">Sitemap</a>
         <a class="insta-pill" href="https://www.instagram.com/mustafa.alhaj.mustafa" target="_blank" rel="noopener noreferrer">
           <svg class="insta-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.55 1.9a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>

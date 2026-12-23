@@ -172,6 +172,59 @@ def _run_uninstall_cli() -> None:
         root.destroy()
 
 
+def _maybe_offer_install_c() -> bool:
+    """Offer transparent Yes/No prompt on first run to install PC Boost into C:\\PC_Boost."""
+    import shutil
+    from pcboost import settings, util
+
+    target = Path(r"C:\PC_Boost")
+    cur = util.APP_DIR.resolve()
+    # Skip if already in C:\PC_Boost, inside a dev git repo, or user already declined
+    if cur == target.resolve() or (cur / ".git").exists() or (util.DATA_DIR / ".no_install_prompt").is_file():
+        return False
+
+    title = settings.bi("تثبيت PC Boost", "Install PC Boost", "Installer PC Boost")
+    msg = settings.bi(
+        "هل تريد تثبيت PC Boost على القرص C:\\PC_Boost؟\n\n"
+        "• نعم (موصى به): ينسخ التطبيق إلى C:\\PC_Boost ويشغّله من هناك.\n"
+        "• لا: يشغّل التطبيق مباشرةً من المجلد الحالي فقط.",
+        "Install PC Boost to C:\\PC_Boost?\n\n"
+        "• Yes (Recommended): Copies PC Boost to C:\\PC_Boost and launches from there.\n"
+        "• No: Runs directly from the current folder.",
+        "Installer PC Boost dans C:\\PC_Boost ?\n\n"
+        "• Oui (Recommandé) : Copie PC Boost dans C:\\PC_Boost et le lance depuis là.\n"
+        "• Non : Lance directement depuis le dossier actuel.",
+    )
+    # MB_YESNO (0x04) | MB_ICONQUESTION (0x20) -> IDYES == 6
+    res = ctypes.windll.user32.MessageBoxW(None, msg, title, 0x04 | 0x20)
+    if res != 6:
+        try:
+            (util.DATA_DIR / ".no_install_prompt").write_text("1", encoding="utf-8")
+        except OSError:
+            pass
+        return False
+
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+        for item in cur.iterdir():
+            if item.name in (".git", "__pycache__"):
+                continue
+            dst = target / item.name
+            if item.name == "data" and dst.exists():
+                continue  # preserve existing user data/backups
+            if item.is_dir():
+                shutil.copytree(item, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
+            else:
+                shutil.copy2(item, dst)
+        pyw = target / "python" / "pythonw.exe"
+        exe = str(pyw) if pyw.is_file() else sys.executable
+        subprocess.Popen([exe, str(target / "main.py")] + sys.argv[1:], cwd=str(target))
+        return True
+    except Exception as e:  # noqa: BLE001
+        util.warn(f"تعذّر التثبيت في C:\\PC_Boost: {e}")
+        return False
+
+
 def main() -> None:
     if sys.platform != "win32":
         print("PC Boost works on Windows only.")
@@ -218,6 +271,9 @@ def main() -> None:
         and "--no-wake" not in sys.argv
     )
     if interactive_open and _try_wake_existing(util.DATA_DIR):
+        return
+
+    if interactive_open and _maybe_offer_install_c():
         return
 
     if not util.is_admin() and "--no-admin" not in sys.argv:
