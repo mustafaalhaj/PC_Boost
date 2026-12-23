@@ -2,7 +2,9 @@
 data/*
 !data/.gitkeep
 
-# Build artifacts (PCBoost.exe native launcher & portable python/ ARE tracked for zero-install double-click launch)
+# Unsigned compiled EXE & build artifacts
+# (Start_PC_Boost.bat + official signed portable python/ ARE tracked for zero-install, AV-clean launch)
+PCBoost.exe
 build/
 dist/
 *.spec

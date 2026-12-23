@@ -36,6 +36,7 @@ BOOT_OK_FILE = util.DATA_DIR / ".boot_ok"
 
 MANAGED_FILES = (
     "main.py",
+    "Start_PC_Boost.bat",
     "PCBoost_Guide.html",
     "README.md",
     "version.json",
@@ -355,7 +356,7 @@ import sys
 import time
 from pathlib import Path
 
-MANAGED_FILES = ("main.py", "PCBoost_Guide.html", "README.md", "version.json", ".gitignore")
+MANAGED_FILES = ("main.py", "Start_PC_Boost.bat", "PCBoost_Guide.html", "README.md", "version.json", ".gitignore")
 MANAGED_DIRS = ("pcboost", "assets")
 
 def wait_pid_exit(pid: int, timeout: float = 18.0) -> None:

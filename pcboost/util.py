@@ -1,7 +1,6 @@
 """Shared helpers: paths, logging, command execution and registry access."""
 from __future__ import annotations
 
-import base64
 import ctypes
 import ctypes.wintypes as wt
 import logging
@@ -222,11 +221,10 @@ def _clean_ps_err(err: str) -> str:
 
 
 def run_ps(script: str, timeout: int = 300) -> CmdResult:
-    """Run a PowerShell script (passed base64-encoded, so quoting is never an issue)."""
-    prefix = "$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
-    enc = base64.b64encode((prefix + script).encode("utf-16-le")).decode("ascii")
+    """Run a PowerShell script cleanly via UTF-16 -Command without Base64 obfuscation."""
+    prefix = "$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;\n"
     r = run(
-        ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", enc],
+        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", prefix + script],
         timeout=timeout,
         encoding="utf-8",
     )
