@@ -590,32 +590,32 @@
         },
         startCards: [
           {
-            title: "1. التشغيل عبر CMD / الطرفية (الطريقة الرئيسية)",
-            desc: "افتح مجلد البرنامج ← اضغط كليك يمين في مساحة فارغة واختر «Open in Terminal» (أو اكتب cmd في شريط المسار) ثم شغّل:",
+            title: "1. التشغيل الفوري بضغطة زر (الطريقة الأسهل)",
+            desc: "فك ضغط المجلد بالكامل (مثل C:\\PC_Boost) ثم اضغط مرتين على Start_PC_Boost.bat — أو افتح الطرفية (Terminal / PowerShell / CMD) داخل المجلد ونفّذ:",
             list: [
-              "يطلب صلاحيات المسؤول (UAC) مرة واحدة فقط في أول تشغيل.",
-              "يسجّل مهمة PCBoost_AutoStart بصلاحيات عالية ليفتح تلقائياً عند الإقلاع بدون رسائل UAC.",
-              "الإغلاق (✕) يصغّر الأداة بجانب الساعة مع تنبيه بلغة التطبيق الحالية، وإعادة التشغيل توقظ النافذة فوراً.",
-              "على الأجهزة بدون Smart App Control يمكنك أيضاً فتح PCBoost.exe مباشرة."
+              "لا يحتاج تثبيت بايثون أبداً — بايثون 3.12 المحمول والموقّع رسمياً من Python Software Foundation مدمج داخل python\\ بدون أي ملف .exe غير موقّع.",
+              "يطلب صلاحيات المسؤول (UAC) مرة واحدة فقط في أول تشغيل لتسجيل مهمة الإقلاع PCBoost_AutoStart بصلاحية عالية.",
+              "إذا أظهر Windows SmartScreen تنبيهاً على ملف .bat محمّل من الإنترنت، اختر More info ← Run anyway أو شغّل مباشرة بالأمر الثاني (.\\python\\pythonw.exe main.py) عبر بايثون الموقّع رسمياً.",
+              "الإغلاق (✕) يصغّر الأداة بجانب الساعة، وإعادة التشغيل توقظ النافذة فوراً بدون طلب UAC."
             ],
             cmds: [
-              "python\\pythonw.exe main.py",
-              "PCBoost.exe"
+              ".\\Start_PC_Boost.bat",
+              ".\\python\\pythonw.exe main.py"
             ]
           },
           {
-            title: "2. أوامر CMD الإضافية للتحكم السريع",
-            desc: "يمكنك استخدام أوامر CMD التالية في أي وقت للتحليل أو التيربو أو الإلغاء الكامل:",
+            title: "2. أوامر التشغيل والتحكم (تعمل في PowerShell و CMD)",
+            desc: "جميع الأوامر التالية تبدأ بـ .\\ لتعمل مباشرة في Windows 11 Terminal (PowerShell) و CMD معاً:",
             list: [
-              "--analyze : طباعة تقرير فحص النظام والصحة في CMD",
+              "--analyze : طباعة تقرير فحص النظام والصحة في الطرفية",
               "--activate extreme_turbo / --revert : تشغيل أو إلغاء أي حزمة",
               "--uninstall : إزالة التشغيل التلقائي والصيانة والاختصار نهائياً",
               "--classic / --no-admin : الواجهة الكلاسيكية بدون متصفح / بدون مسؤول"
             ],
             cmds: [
-              "python\\python.exe main.py --analyze",
-              "python\\python.exe main.py --activate extreme_turbo",
-              "python\\python.exe main.py --uninstall"
+              ".\\Start_PC_Boost.bat --analyze",
+              ".\\python\\python.exe main.py --activate extreme_turbo",
+              ".\\Start_PC_Boost.bat --uninstall"
             ]
           }
         ],
@@ -791,22 +791,22 @@
         },
         startCards: [
           {
-            title: "1. Launch via CMD / Terminal (Primary Method)",
-            desc: "Open the PC Boost folder -> Right-click an empty space and click «Open in Terminal» (or type cmd in the Explorer address bar) and run:",
+            title: "1. One-Click Launch (Easiest Method)",
+            desc: "Extract the full ZIP folder (e.g. C:\\PC_Boost) and double-click Start_PC_Boost.bat — or right-click inside the folder -> Open in Terminal (PowerShell / CMD) and run:",
             list: [
-              "Requests Administrator UAC ONCE on first launch.",
-              "Registers the Windows Task Scheduler job PCBoost_AutoStart (Highest RunLevel) for permanent silent boot startup.",
-              "Clicking Close (✕) keeps PC Boost permanently alive as a small System Tray icon with a localized alert in your active language, and re-launching wakes the window with ZERO UAC prompts.",
-              "On systems without strict Smart App Control, you can also open PCBoost.exe directly."
+              "No Python installation required & zero unsigned .exe files — runs on the officially signed Python 3.12 runtime (Python Software Foundation) bundled inside python\\.",
+              "Requests Administrator UAC ONCE on first launch to register PCBoost_AutoStart (Highest RunLevel) for permanent silent boot startup.",
+              "If Windows SmartScreen prompts on a freshly downloaded .bat, click More info -> Run anyway, or run .\\python\\pythonw.exe main.py directly in Terminal.",
+              "Clicking Close (✕) minimizes PC Boost to the System Tray, and re-launching wakes the window immediately with ZERO UAC prompts."
             ],
             cmds: [
-              "python\\pythonw.exe main.py",
-              "PCBoost.exe"
+              ".\\Start_PC_Boost.bat",
+              ".\\python\\pythonw.exe main.py"
             ]
           },
           {
-            title: "2. Additional CMD Commands",
-            desc: "Use these CMD switches anytime for quick diagnostics, turbo activation, or full cleanup:",
+            title: "2. Terminal Commands (Works in PowerShell & CMD)",
+            desc: "All commands use the .\\ prefix so they work cleanly in both Windows 11 Terminal (PowerShell) and CMD:",
             list: [
               "--analyze : Print console system & health report",
               "--activate extreme_turbo / --revert : Toggle Boost Profiles",
@@ -814,9 +814,9 @@
               "--classic / --no-admin : Built-in Tkinter fallback / limited non-admin mode"
             ],
             cmds: [
-              "python\\python.exe main.py --analyze",
-              "python\\python.exe main.py --activate extreme_turbo",
-              "python\\python.exe main.py --uninstall"
+              ".\\Start_PC_Boost.bat --analyze",
+              ".\\python\\python.exe main.py --activate extreme_turbo",
+              ".\\Start_PC_Boost.bat --uninstall"
             ]
           }
         ],
@@ -991,28 +991,28 @@
         },
         startCards: [
           {
-            title: "1. Lancement via CMD / Terminal (Méthode principale)",
-            desc: "Ouvrez le dossier -> Clic droit dans un espace vide -> « Ouvrir dans le Terminal » (ou tapez cmd dans la barre d'adresse), puis exécutez :",
+            title: "1. Lancement en un clic (Méthode principale)",
+            desc: "Extrayez l'archive complète (ex. C:\\PC_Boost) et double-cliquez sur Start_PC_Boost.bat — ou ouvrez le Terminal (PowerShell / CMD) dans le dossier et exécutez :",
             list: [
-              "Utilise le runtime Python 3.12 inclus sans aucune installation externe.",
-              "Demande les droits Administrateur (UAC) UNE SEULE FOIS au premier lancement.",
-              "Enregistre la tâche PCBoost_AutoStart au niveau maximal pour un démarrage silencieux permanent.",
-              "Vous pouvez aussi ouvrir PCBoost.exe sur les PC sans blocage Smart App Control."
+              "Aucune installation Python & zéro fichier .exe non signé — utilise le runtime Python 3.12 signé officiellement (Python Software Foundation) inclus dans python\\.",
+              "Demande les droits Administrateur (UAC) UNE SEULE FOIS au premier lancement pour enregistrer PCBoost_AutoStart.",
+              "Si Windows SmartScreen affiche un avertissement sur le fichier .bat, cliquez Informations complémentaires -> Exécuter quand même, ou lancez .\\python\\pythonw.exe main.py directement.",
+              "Fermer la fenêtre (✕) réduit l'app près de l'horloge sans nouvelle demande UAC à la réouverture."
             ],
             cmds: [
-              "python\\pythonw.exe main.py",
-              "PCBoost.exe"
+              ".\\Start_PC_Boost.bat",
+              ".\\python\\pythonw.exe main.py"
             ]
           },
           {
-            title: "2. Commandes CMD rapides & Zone de notification",
-            desc: "PC Boost reste intégré au système et contrôlable depuis CMD :",
+            title: "2. Commandes Terminal (PowerShell & CMD)",
+            desc: "Toutes les commandes fonctionnent directement dans Windows Terminal (PowerShell) et CMD :",
             list: [
               "Chaque démarrage Windows lance PC Boost dans la zone de notification sans alerte UAC.",
               "Fermer la fenêtre (✕) la réduit en petite icône près de l'horloge avec une notification dans la langue choisie (EN / AR / FR).",
               "Relancer réouvre immédiatement la fenêtre sans redemander UAC."
             ],
-            cmds: ["python\\python.exe main.py --analyze", "python\\python.exe main.py --activate extreme_turbo", "python\\python.exe main.py --uninstall"]
+            cmds: [".\\Start_PC_Boost.bat --analyze", ".\\python\\python.exe main.py --activate extreme_turbo", ".\\Start_PC_Boost.bat --uninstall"]
           }
         ],
         updatesCards: [

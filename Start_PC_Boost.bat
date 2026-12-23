@@ -1,33 +1,42 @@
 @echo off
-setlocal
-set "APP_DIR=%~dp0"
+setlocal DisableDelayedExpansion
+cd /d "%~dp0" || goto :err_dir
+set "PYTHONHOME="
+set "PYTHONPATH="
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 
-if not exist "%APP_DIR%main.py" (
-    chcp 65001 >nul
-    echo [PC Boost] Please extract the full ZIP folder first before running Start_PC_Boost.bat.
-    echo [PC Boost] يرجى فك ضغط كامل المجلد أولاً قبل تشغيل Start_PC_Boost.bat.
-    pause
-    exit /b 1
-)
+if not exist "main.py" goto :err_extract
+if "%~1"=="--analyze" goto :run_console
+if "%~1"=="--uninstall" goto :run_console
+if exist "python\pythonw.exe" goto :run_pyw
+if exist "python\python.exe" goto :run_py
+goto :err_py
 
-if exist "%APP_DIR%python\pythonw.exe" (
-    start "" /D "%APP_DIR%" "%APP_DIR%python\pythonw.exe" "%APP_DIR%main.py" %*
-    exit /b 0
-)
+:run_pyw
+start "" "python\pythonw.exe" "main.py" %*
+exit /b 0
 
-if exist "%APP_DIR%python\python.exe" (
-    start "" /D "%APP_DIR%" "%APP_DIR%python\python.exe" "%APP_DIR%main.py" %*
-    exit /b 0
-)
+:run_py
+start "" "python\python.exe" "main.py" %*
+exit /b 0
 
-where pythonw.exe >nul 2>&1
-if %errorlevel%==0 (
-    start "" /D "%APP_DIR%" pythonw.exe "%APP_DIR%main.py" %*
-    exit /b 0
-)
+:run_console
+if not exist "python\python.exe" goto :err_py
+"python\python.exe" "main.py" %*
+exit /b %errorlevel%
 
-echo [PC Boost] Bundled python\pythonw.exe not found. Make sure you extracted the entire repository folder.
+:err_extract
+echo [PC Boost] Please extract the entire ZIP archive first before running Start_PC_Boost.bat.
+pause
+exit /b 1
+
+:err_py
+echo [PC Boost] Bundled python folder not found. Please extract the full PC_Boost archive.
+pause
+exit /b 1
+
+:err_dir
+echo [PC Boost] Unable to access the application directory.
 pause
 exit /b 1

@@ -48,12 +48,13 @@
    ```
    *(Or click **Code → Download ZIP** and extract it to a permanent folder such as `C:\PC_Boost`.)*
 
-2. Launch PC Boost **once** — **Python 3.12 is already bundled & officially signed inside `python\` (no Python installation required & zero unsigned `.exe` files!)**:
-   - **Double-click `Start_PC_Boost.bat`** (or run it from CMD/PowerShell):
+2. Launch PC Boost **once** — **Python 3.12 is already bundled & officially signed by Python Software Foundation inside `python\` (no Python installation required & zero unsigned `.exe` files!)**:
+   - **Option A (1 Click):** Extract the full ZIP folder and **double-click `Start_PC_Boost.bat`**.
+   - **Option B (Terminal — PowerShell or CMD, zero SmartScreen `.bat` prompt):** Right-click inside the folder → **Open in Terminal** → run:
    ```bat
-   Start_PC_Boost.bat
+   .\Start_PC_Boost.bat
    ```
-   *(Direct Python alternative: `python\pythonw.exe main.py` or `python\python.exe main.py --analyze`.)*
+   *(Or directly via the officially signed Python executable: `.\python\pythonw.exe main.py`.)*
    - **Single First-Run UAC Prompt:** Requests Administrator elevation **once** on initial setup to enable all Win32 privileges (`SeDebugPrivilege`, `SeIncreaseBasePriorityPrivilege`, `SeProfileSingleProcessPrivilege`, etc.).
    - **Permanent Silent Boot Startup:** Registers the Windows Task Scheduler task `PCBoost_AutoStart` (`AtLogOn`, `RunLevel Highest`, battery-friendly laptop power settings, no 72-hour execution timeout) and creates a Desktop shortcut (`PC Boost.lnk`).
    - **After First Launch:** Every time Windows starts, PC Boost launches quietly into the System Tray with full privileges and **zero repeated UAC prompts**. Clicking the Desktop shortcut while PC Boost is in the Tray wakes the window immediately without triggering UAC.
@@ -116,15 +117,16 @@ Every profile exports a full backup first and provides a one-click **Revert & Re
 ## 💻 CLI Usage
 
 ```bat
-python main.py                          :: Launch Web UI (first run registers permanent auto-start)
+.\Start_PC_Boost.bat                         :: Launch Web UI (first run registers permanent auto-start)
+.\python\pythonw.exe main.py                 :: Direct launch via bundled signed Python 3.12
 python\pythonw.exe main.py              :: Launch silently using bundled portable Python
-python main.py --analyze                :: Print text system analysis & health report
-python main.py --activate extreme_turbo :: Activate a boost mode from CLI (gaming|max_perf|extreme_turbo)
-python main.py --revert                 :: Revert the active boost mode
-python main.py --uninstall              :: Remove auto-start, weekly task & Desktop shortcut
-python main.py --classic                :: Launch classic Tkinter GUI
-python main.py --no-admin               :: Run in limited mode without UAC
-python main.py --on-boot                :: Start minimized in Tray + run boot update check
+.\Start_PC_Boost.bat --analyze                :: Print text system analysis & health report
+.\python\python.exe main.py --activate extreme_turbo :: Activate a boost mode from CLI (gaming|max_perf|extreme_turbo)
+.\python\python.exe main.py --revert                 :: Revert the active boost mode
+.\Start_PC_Boost.bat --uninstall              :: Remove auto-start, weekly task & Desktop shortcut
+.\python\pythonw.exe main.py --classic        :: Launch classic Tkinter GUI
+.\python\pythonw.exe main.py --no-admin       :: Run in limited mode without UAC
+.\python\pythonw.exe main.py --on-boot        :: Start minimized in Tray + run boot update check
 ```
 
 ---
@@ -154,7 +156,7 @@ Clicking `✕` minimizes PC Boost to the System Tray so Auto-Focus & Auto-RAM ke
 2. Open **Snapshot & Undo** → click **Undo All** to restore all modified Windows settings to their original values.
 3. Run the built-in uninstall helper to cleanly remove scheduled tasks, registry Run entries, and the Desktop shortcut:
    ```bat
-   python main.py --uninstall
+   .\Start_PC_Boost.bat --uninstall
    ```
 4. Right-click the System Tray icon → **Exit**, then delete the `PC_Boost` folder.
 
@@ -166,6 +168,6 @@ Clicking `✕` minimizes PC Boost to the System Tray so Auto-Focus & Auto-RAM ke
 - **تحديث تلقائي من GitHub عند الإقلاع فقط:** يفحص المستودع `mustafaalhaj/PC_Boost` مرة واحدة فقط بعد ~15 ثانية من إقلاع Windows عبر `version.json` و`ETag`، يفحص سلامة كود بايثون بـ `compile()` قبل التطبيق، يحفظ نسخة رجوع تلقائي في `data/_update_prev/`، ولا يمس مجلد `data/` أو إعداداتك أبداً.
 - **الإيقاف والإلغاء الكامل متى شئت:**
   1. من **النسخ والتراجع ← تراجع عن الكل** لاستعادة إعدادات Windows الأصلية.
-  2. من **الإعدادات** أطفئ **تشغيل تلقائي مع إقلاع Windows** (أو شغّل `python main.py --uninstall`).
+  2. من **الإعدادات** أطفئ **تشغيل تلقائي مع إقلاع Windows** (أو شغّل `.\Start_PC_Boost.bat --uninstall`).
   3. كليك يمين على الأيقونة بجانب الساعة ← **خروج نهائي**، ثم احذف المجلد بأمان.
 - لفتح الدليل التفاعلي الكامل بالعربية والإنجليزية والفرنسية في المتصفح: **[`دليل PC Boost.html`](دليل%20PC%20Boost.html)** أو **[`PCBoost_Guide.html`](PCBoost_Guide.html)**.

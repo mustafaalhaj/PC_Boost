@@ -253,28 +253,28 @@
         start: [
           {
             title: "First Launch (Run Once Only)",
-            desc: "Download PC Boost from GitHub (github.com/mustafaalhaj/PC_Boost) and extract to a permanent folder (e.g. C:\\PC_Boost). Officially signed portable Python 3.12 is ALREADY bundled inside python\\ — just double-click Start_PC_Boost.bat:",
+            desc: "Download PC Boost from GitHub (github.com/mustafaalhaj/PC_Boost) and extract to a permanent folder (e.g. C:\\PC_Boost). Officially signed portable Python 3.12 is ALREADY bundled inside python\\ — double-click Start_PC_Boost.bat or run either command in Terminal (PowerShell / CMD):",
             list: [
-              "No Python installation required & zero unsigned EXE files — Start_PC_Boost.bat launches the bundled signed python\\pythonw.exe directly so GitHub auto-updates work live.",
-              "Accept the single first-run UAC prompt so PC Boost enables all 9 Win32 system privileges.",
-              "Automatically registers Windows Task Scheduler job PCBoost_AutoStart (Highest RunLevel, battery-safe, zero 72-hour timeout).",
+              "No Python installation required & zero unsigned EXE files — every binary in python\\ is officially signed by Python Software Foundation.",
+              "If Windows SmartScreen prompts on Start_PC_Boost.bat, click More info -> Run anyway, or launch directly via .\\python\\pythonw.exe main.py.",
+              "Accept the single first-run UAC prompt so PC Boost registers PCBoost_AutoStart (Highest RunLevel, battery-safe, zero 72-hour timeout).",
               "Creates a Desktop shortcut (PC Boost.lnk) and starts the System Tray icon."
             ],
-            cmds: ["Start_PC_Boost.bat"]
+            cmds: [".\\Start_PC_Boost.bat", ".\\python\\pythonw.exe main.py"]
           },
           {
-            title: "Daily Silent Boot & CLI Commands",
-            desc: "After the first launch, PC Boost runs automatically on every reboot with zero UAC popups:",
+            title: "Daily Silent Boot & CLI Commands (PowerShell & CMD)",
+            desc: "After the first launch, PC Boost runs automatically on every reboot with zero UAC popups. All commands below work in both PowerShell and CMD:",
             list: [
               "Starts quietly in the System Tray with full Administrator privileges.",
               "Clicking the Desktop shortcut wakes the window immediately with zero UAC prompts.",
               "Built-in CLI flags for power users:"
             ],
             cmds: [
-              "python\\python.exe main.py --analyze",
-              "python\\python.exe main.py --activate extreme_turbo",
-              "python\\python.exe main.py --revert",
-              "python\\python.exe main.py --uninstall"
+              ".\\Start_PC_Boost.bat --analyze",
+              ".\\python\\python.exe main.py --activate extreme_turbo",
+              ".\\python\\python.exe main.py --revert",
+              ".\\Start_PC_Boost.bat --uninstall"
             ]
           }
         ],
@@ -392,7 +392,7 @@
               "Step 3: Run the built-in uninstall command below:",
               "Step 4: Right-click System Tray → «Exit», then delete the PC_Boost folder."
             ],
-            cmds: ["python\\python.exe main.py --uninstall"]
+            cmds: [".\\Start_PC_Boost.bat --uninstall"]
           }
         ],
         faqs: [
@@ -434,28 +434,28 @@
         start: [
           {
             title: "أول تشغيل فقط (مرة واحدة)",
-            desc: "حمّل PC Boost من GitHub (github.com/mustafaalhaj/PC_Boost) وفك الضغط في مجلد ثابت (مثل C:\\PC_Boost). بايثون 3.12 المحمول والموقّع رسمياً مدمج بالكامل داخل python\\ — فقط انقر مرتين على Start_PC_Boost.bat:",
+            desc: "حمّل PC Boost من GitHub (github.com/mustafaalhaj/PC_Boost) وفك الضغط في مجلد ثابت (مثل C:\\PC_Boost). بايثون 3.12 المحمول والموقّع رسمياً مدمج بالكامل داخل python\\ — اضغط مرتين على Start_PC_Boost.bat أو شغّل أحد الأمرين في الطرفية (PowerShell / CMD):",
             list: [
-              "لا يحتاج تثبيت بايثون وبدون أي ملفات EXE غير موقّعة — Start_PC_Boost.bat يشغّل python\\pythonw.exe المدمج والموقّع مباشرة مع دعم كامل للتحديث التلقائي من GitHub.",
-              "وافق على رسالة UAC لمرة واحدة فقط لتفعيل 9 امتيازات Win32.",
-              "يسجّل مهمة PCBoost_AutoStart بصلاحية RunLevel Highest ومناسبة للبطارية واللابتوب.",
+              "لا يحتاج تثبيت بايثون وبدون أي ملفات EXE غير موقّعة — جميع الملفات التنفيذية داخل python\\ موقّعة رسمياً من Python Software Foundation.",
+              "إذا أظهر Windows SmartScreen تنبيهاً على ملف .bat محمّل من الإنترنت، اختر More info ← Run anyway، أو شغّل مباشرة عبر .\\python\\pythonw.exe main.py في الطرفية.",
+              "وافق على رسالة UAC لمرة واحدة فقط لتسجيل مهمة PCBoost_AutoStart بصلاحية RunLevel Highest.",
               "ينشئ اختصار سطح المكتب (PC Boost.lnk) وأيقونة شريط المهام."
             ],
-            cmds: ["Start_PC_Boost.bat"]
+            cmds: [".\\Start_PC_Boost.bat", ".\\python\\pythonw.exe main.py"]
           },
           {
-            title: "التشغيل الدائم وأوامر CLI",
-            desc: "بعد أول تشغيل يشتغل تلقائياً مع كل إقلاع بدون رسائل UAC:",
+            title: "التشغيل الدائم وأوامر الطرفية (PowerShell و CMD)",
+            desc: "بعد أول تشغيل يشتغل تلقائياً مع كل إقلاع بدون رسائل UAC. جميع الأوامر التالية تعمل في PowerShell و CMD معاً:",
             list: [
               "يبدأ بصمت في شريط المهام بكامل صلاحيات المسؤول.",
               "النقر على الاختصار يفتح الواجهة فوراً بدون طلب UAC.",
               "أوامر طرفية إضافية:"
             ],
             cmds: [
-              "python\\python.exe main.py --analyze",
-              "python\\python.exe main.py --activate extreme_turbo",
-              "python\\python.exe main.py --revert",
-              "python\\python.exe main.py --uninstall"
+              ".\\Start_PC_Boost.bat --analyze",
+              ".\\python\\python.exe main.py --activate extreme_turbo",
+              ".\\python\\python.exe main.py --revert",
+              ".\\Start_PC_Boost.bat --uninstall"
             ]
           }
         ],
@@ -573,7 +573,7 @@
               "الخطوة 3: نفّذ أمر الإلغاء التالي:",
               "الخطوة 4: «خروج نهائي» من شريط المهام ثم احذف مجلد PC_Boost."
             ],
-            cmds: ["python\\python.exe main.py --uninstall"]
+            cmds: [".\\Start_PC_Boost.bat --uninstall"]
           }
         ],
         faqs: [

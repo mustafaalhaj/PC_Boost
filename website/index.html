@@ -94,7 +94,7 @@
       {
         "@type": "Question",
         "name": "Can I undo all changes and uninstall PC Boost completely?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open Snapshot & Undo -> Undo All, run python main.py --uninstall (or disable Auto-Start in Settings), exit from the System Tray, and delete the folder." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open Snapshot & Undo -> Undo All, run .\\Start_PC_Boost.bat --uninstall (or disable Auto-Start in Settings), exit from the System Tray, and delete the folder." }
       }
     ]
   }
@@ -342,8 +342,12 @@
           <h3 data-i18n="s1_t">Download from GitHub &amp; Run Once</h3>
           <p data-i18n="s1_d">Get PC Boost from the official GitHub repository and run once. Accept the single first-run UAC prompt to register PCBoost_AutoStart.</p>
           <div class="cmd-box">
-            <code>Start_PC_Boost.bat</code>
-            <button class="copy-btn" type="button" onclick="copyCmd(this, 'Start_PC_Boost.bat')">Copy</button>
+            <code>.\Start_PC_Boost.bat</code>
+            <button class="copy-btn" type="button" onclick="copyCmd(this, '.\\Start_PC_Boost.bat')">Copy</button>
+          </div>
+          <div class="cmd-box" style="margin-top:8px;">
+            <code>.\python\pythonw.exe main.py</code>
+            <button class="copy-btn" type="button" onclick="copyCmd(this, '.\\python\\pythonw.exe main.py')">Copy</button>
           </div>
         </article>
 
@@ -374,8 +378,8 @@
           <h3 data-i18n="un_t">Clean One-Command Uninstall</h3>
           <p data-i18n="un_d">Click Snapshot &amp; Undo → Undo All first, then run the built-in uninstall command to remove tasks, Run keys &amp; shortcut:</p>
           <div class="cmd-box">
-            <code>python\python.exe main.py --uninstall</code>
-            <button class="copy-btn" type="button" onclick="copyCmd(this, 'python\\python.exe main.py --uninstall')">Copy</button>
+            <code>.\Start_PC_Boost.bat --uninstall</code>
+            <button class="copy-btn" type="button" onclick="copyCmd(this, '.\\Start_PC_Boost.bat --uninstall')">Copy</button>
           </div>
         </article>
       </div>
@@ -401,8 +405,12 @@
           <p>Only once ~15 seconds after Windows boot — zero background polling while gaming or working. You can also toggle it off or run manual checks in Settings.</p>
         </details>
         <details class="faq">
+          <summary>Why is PC Boost safe and free of unsigned EXE warnings?</summary>
+          <p>PC Boost ships zero unsigned <code>.exe</code> files. Every executable inside <code>python\</code> is officially signed by the <strong>Python Software Foundation</strong>, and all source code is 100% open on GitHub. If Windows SmartScreen asks about <code>Start_PC_Boost.bat</code>, click <strong>More info → Run anyway</strong>, or launch directly with <code>.\python\pythonw.exe main.py</code> in Terminal.</p>
+        </details>
+        <details class="faq">
           <summary>How do I disable auto-start and completely uninstall PC Boost?</summary>
-          <p>Click <strong>Snapshot &amp; Undo → Undo All</strong>, run <code>python main.py --uninstall</code>, right-click the System Tray icon → <strong>Exit</strong>, and delete the folder. Full steps are in the <a href="./guide.html#control" style="color:var(--ac);text-decoration:underline;">Complete Guide</a>.</p>
+          <p>Click <strong>Snapshot &amp; Undo → Undo All</strong>, run <code>.\Start_PC_Boost.bat --uninstall</code>, right-click the System Tray icon → <strong>Exit</strong>, and delete the folder. Full steps are in the <a href="./guide.html#control" style="color:var(--ac);text-decoration:underline;">Complete Guide</a>.</p>
         </details>
       </div>
     </section>
