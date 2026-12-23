@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Boost — Free Windows 10 &amp; 11 Optimizer, 68 Tweaks, Focus Lock &amp; 100% GPU Fans</title>
+  <meta name="description" content="Download PC Boost free from GitHub — an open-source, zero-dependency Python Windows 10/11 performance suite with 68 reversible tweaks, 6 Boost Profiles, App Focus Lock, 100% NVIDIA GPU fan control, 0.5ms kernel timer, and safe boot-only GitHub auto-updates.">
+  <meta name="keywords" content="PC Boost, Windows 11 optimizer, Windows 10 performance tool, gaming booster, FPS boost, GPU fan control 100%, 0.5ms timer resolution, reversible Windows tweaks, Python Windows utility, open source PC cleaner, Mustafa Alhaj Mustafa">
+  <meta name="author" content="Mustafa Alhaj Mustafa">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#070c14">
+
+  <link rel="canonical" href="https://mustafaalhaj.github.io/PC_Boost/">
+  <link rel="alternate" hreflang="en" href="https://mustafaalhaj.github.io/PC_Boost/">
+  <link rel="alternate" hreflang="ar" href="https://mustafaalhaj.github.io/PC_Boost/?lang=ar">
+  <link rel="alternate" hreflang="fr" href="https://mustafaalhaj.github.io/PC_Boost/?lang=fr">
+  <link rel="alternate" hreflang="x-default" href="https://mustafaalhaj.github.io/PC_Boost/">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="shortcut icon" href="./assets/icon.ico">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PC Boost">
+  <meta property="og:title" content="PC Boost — Windows 10 &amp; 11 Performance, Focus &amp; Hardware Suite">
+  <meta property="og:description" content="68 reversible tweaks, 6 Boost Profiles, 100% NVIDIA GPU fans, 0.5ms kernel timer, App Focus Lock &amp; safe boot-only GitHub auto-updates. Free &amp; open source.">
+  <meta property="og:url" content="https://mustafaalhaj.github.io/PC_Boost/">
+  <meta property="og:image" content="https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/01-dashboard.png">
+  <meta property="og:image:width" content="2720">
+  <meta property="og:image:height" content="1800">
+  <meta property="og:image:alt" content="PC Boost Control Hub — Live Windows Telemetry and Health Score">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PC Boost — Free Windows 10 &amp; 11 Optimizer">
+  <meta name="twitter:description" content="68 reversible tweaks, 6 Boost Profiles, Focus Lock, 100% GPU fan control &amp; boot-only GitHub auto-updates.">
+  <meta name="twitter:image" content="https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/01-dashboard.png">
+
+  <!-- JSON-LD Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PC Boost",
+    "alternateName": "PC Boost Windows Performance Suite",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.0.0",
+    "url": "https://mustafaalhaj.github.io/PC_Boost/",
+    "downloadUrl": "https://github.com/mustafaalhaj/PC_Boost",
+    "installUrl": "https://github.com/mustafaalhaj/PC_Boost/archive/refs/heads/main.zip",
+    "codeRepository": "https://github.com/mustafaalhaj/PC_Boost",
+    "description": "Free open-source Python Windows 10/11 optimization suite with 68 reversible tweaks, 6 Boost Profiles, App Focus Lock, 100% NVIDIA GPU fan control, 0.5ms kernel timer, and safe boot-only GitHub auto-updates.",
+    "author": {
+      "@type": "Person",
+      "name": "Mustafa Alhaj Mustafa",
+      "sameAs": [
+        "https://github.com/mustafaalhaj",
+        "https://instagram.com/mustafa.alhaj.mustafa"
+      ]
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "screenshot": [
+      "https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/01-dashboard.png",
+      "https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/02-boost-modes.png",
+      "https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/03-hardware-oc.png",
+      "https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/04-tweaks.png",
+      "https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/05-focus-lock.png",
+      "https://mustafaalhaj.github.io/PC_Boost/assets/screenshots/06-settings.png"
+    ],
+    "featureList": [
+      "68 reversible Windows performance, privacy, and service tweaks with full backup journal",
+      "6 progressive one-click Boost Profiles from Safe Pack to Extreme Turbo",
+      "App Focus Lock and Auto-Focus Watchlist from System Tray",
+      "100% NVIDIA GPU fan control via NVAPI and 0.5ms kernel timer resolution",
+      "Deep Cleaner, Storage Map, SHA-256 Duplicate Finder, Network Monitor & Firewall Blocker",
+      "Permanent silent elevated startup after single first-run setup",
+      "Safe boot-only GitHub auto-updater with Python syntax verification and automatic rollback"
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is PC Boost completely free and open source?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. PC Boost is 100% free and open source on GitHub (mustafaalhaj/PC_Boost), built exclusively on the Python 3 standard library with zero external third-party packages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will PC Boost ask for UAC administrator approval on every Windows startup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. UAC is requested once during first setup so Windows Task Scheduler registers PCBoost_AutoStart with Highest RunLevel. Every subsequent boot launches silently into the System Tray with full privileges and zero UAC prompts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does GitHub automatic updating work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PC Boost checks GitHub once ~15 seconds after Windows startup using version.json and commit ETag. It validates every Python file with compile() before applying, never touches your data/ backups or settings, and rolls back automatically if a new build fails to start."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I undo all tweaks and completely uninstall PC Boost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every tweak records its exact prior registry/service value in data/journal.json with .reg backups. Click Snapshot & Undo -> Undo All, disable Auto-Start in Settings or run python main.py --uninstall, exit from the System Tray, and delete the folder."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will PC Boost overclock a locked CPU or unsupported GPU?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Hardware capability inspection verifies unlocked CPU multipliers and GPU thermal/power limits first. Locked CPUs are never overclocked — only safe Turbo Aggressive, EPP=0, and P+E core unparking are applied."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="nav-wrap">
+    <nav class="container navbar" aria-label="Main Navigation">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon.png" alt="PC Boost Logo" width="34" height="34">
+        <span>PC Boost</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#screenshots" data-i18n="nav_shots">Screenshots</a>
+        <a href="#features" data-i18n="nav_feat">Features</a>
+        <a href="#modes" data-i18n="nav_modes">Boost Modes</a>
+        <a href="#autoupdate" data-i18n="nav_upd">Auto-Update</a>
+        <a href="./guide.html" data-i18n="nav_guide">Complete Guide</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-pills" role="group" aria-label="Language switcher">
+          <button class="lang-pill active" data-lang="en">EN</button>
+          <button class="lang-pill" data-lang="ar">عربي</button>
+          <button class="lang-pill" data-lang="fr">FR</button>
+        </div>
+        <a class="btn primary sm" href="https://github.com/mustafaalhaj/PC_Boost" target="_blank" rel="noopener noreferrer" data-i18n="nav_dl">Download on GitHub</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_pill">Open Source • Python 3 Stdlib Only • Windows 10 &amp; 11</span>
+      </div>
+
+      <h1 class="grad-text" data-i18n="hero_h1">Unlock Peak Windows Performance with 100% Safe Rollback</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        PC Boost combines 68 reversible system tweaks, 6 one-click Boost Profiles, App Focus Lock, 100% NVIDIA GPU fan control, and a 0.5ms kernel timer — wrapped in a calm modern UI that installs once and auto-updates safely from GitHub on Windows boot.
+      </p>
+
+      <div class="btn-row hero-cta">
+        <a class="btn primary" href="https://github.com/mustafaalhaj/PC_Boost" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span data-i18n="cta_gh">Download on GitHub</span>
+        </a>
+        <a class="btn ghost" href="https://github.com/mustafaalhaj/PC_Boost/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="cta_zip">Direct ZIP Download</span>
+        </a>
+        <a class="btn ghost" href="./guide.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="cta_guide">Read Complete Guide</span>
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span>✔ <b data-i18n="m1">100% Free &amp; Open Source</b></span>
+        <span>✔ <b data-i18n="m2">Zero Third-Party Dependencies</b></span>
+        <span>✔ <b data-i18n="m3">Full Registry Backup &amp; Undo</b></span>
+        <span>✔ <b data-i18n="m4">EN / العربية / Français</b></span>
+      </div>
+
+      <figure class="hero-frame">
+        <img src="./assets/screenshots/01-dashboard.png" alt="PC Boost Control Hub — Live Windows Telemetry, Health Score Orb, CPU/RAM/Disk/Net Charts" width="2720" height="1800" fetchpriority="high" data-zoom>
+      </figure>
+
+      <div class="stats-strip reveal">
+        <div class="stat-box"><strong>68+</strong><span data-i18n="st1">Reversible System Tweaks</span></div>
+        <div class="stat-box"><strong>6</strong><span data-i18n="st2">One-Click Boost Profiles</span></div>
+        <div class="stat-box"><strong>14</strong><span data-i18n="st3">Unified Control Modules</span></div>
+        <div class="stat-box"><strong>0.5ms</strong><span data-i18n="st4">Precision Kernel Timer</span></div>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshots Showcase -->
+    <section class="sec container" id="screenshots">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="sc_eyebrow">LIVE INTERFACE PREVIEW</p>
+        <h2 data-i18n="sc_h2">Explore Every Screen Inside PC Boost</h2>
+        <p data-i18n="sc_p">Captured directly from the real English desktop app at 2x Retina clarity. Click any screenshot to zoom in.</p>
+      </div>
+
+      <div class="shot-tabs reveal" role="tablist" aria-label="Application Screenshots">
+        <button class="shot-tab active" role="tab" aria-selected="true" data-src="./assets/screenshots/01-dashboard.png" data-title="Control Hub — Live Telemetry &amp; Health Score" data-desc="Real-time CPU, RAM, Disk I/O &amp; Network graphs, 0–100 Health Orb, smart insights &amp; one-tap RAM Boost.">Control Hub</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="./assets/screenshots/02-boost-modes.png" data-title="Boost Profiles — 6 Progressive Optimization Packs" data-desc="Switch cleanly from Safe Pack and Balanced Pro up to Gaming Pro, Ultra Max, and Extreme Turbo + 100% Fans.">Boost Profiles</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="./assets/screenshots/03-hardware-oc.png" data-title="Hardware &amp; OC — Live GPU Sensors &amp; 100% Cooling Fans" data-desc="Inspect CPU multiplier status, live GPU temp/load/VRAM/power/RPM, toggle NVAPI 100% fans &amp; 0.5ms kernel timer.">Hardware &amp; OC</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="./assets/screenshots/04-tweaks.png" data-title="System Tweaks — 68 Reversible Windows Optimizations" data-desc="Filter Performance, Privacy &amp; Services tweaks grouped by Safe, Advanced &amp; Pro with automatic backup logging.">System Tweaks</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="./assets/screenshots/05-focus-lock.png" data-title="Focus Lock — App Power Dedication &amp; Auto-Watchlist" data-desc="Dedicate CPU, GPU, Disk I/O &amp; RAM to one active game or app and auto-focus watchlisted titles from the System Tray.">Focus Lock</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="./assets/screenshots/06-settings.png" data-title="Settings — Automation, Weekly Maintenance &amp; GitHub Auto-Update" data-desc="Configure EN/AR/FR, Dark/Light themes, permanent Windows auto-start, weekly TRIM, and boot-only GitHub updates.">Settings &amp; Updates</button>
+      </div>
+
+      <div class="shot-stage reveal">
+        <img id="shotImg" src="./assets/screenshots/01-dashboard.png" alt="Control Hub — Live Telemetry and Health Score" width="2720" height="1800" loading="lazy" data-zoom>
+        <div class="shot-caption">
+          <div>
+            <strong id="shotTitle">Control Hub — Live Telemetry &amp; Health Score</strong>
+            <div><span id="shotDesc">Real-time CPU, RAM, Disk I/O &amp; Network graphs, 0–100 Health Orb, smart insights &amp; one-tap RAM Boost.</span></div>
+          </div>
+          <span class="chip ok">2x HiDPI • Click image to zoom</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="sec container" id="features">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="ft_eyebrow">BUILT FOR SPEED &amp; SAFETY</p>
+        <h2 data-i18n="ft_h2">Everything Needed to Tune, Monitor &amp; Protect Your PC</h2>
+        <p data-i18n="ft_p">Zero bloat, zero telemetry, zero external packages — engineered directly on Windows Win32 APIs and the Python standard library.</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card reveal">
+          <div class="card-ic" aria-hidden="true">⚡</div>
+          <h3 data-i18n="f1_t">68 Reversible Tweaks &amp; Snapshots</h3>
+          <p data-i18n="f1_d">45 Performance, 13 Privacy, and 10 Services tweaks with automatic .reg exports, journal.json rollback, Windows Restore Points, and one-click Undo All.</p>
+          <div class="chips"><span class="chip ok">SAFE</span><span class="chip ac">UNDO ALL</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ic" aria-hidden="true">❄️</div>
+          <h3 data-i18n="f2_t">100% NVIDIA Fans &amp; Safe OC</h3>
+          <p data-i18n="f2_d">Direct nvapi64.dll 100% GPU fan toggle + Active Cooling (SYSCOOLPOL), locked-CPU protection, NVIDIA boost clock lock, and 0.5ms NtSetTimerResolution.</p>
+          <div class="chips"><span class="chip hot">100% FANS</span><span class="chip warn">0.5ms TIMER</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ic" aria-hidden="true">🔥</div>
+          <h3 data-i18n="f3_t">App Focus Lock &amp; Watchlist</h3>
+          <p data-i18n="f3_d">Direct CPU, GPU &amp; Disk I/O priority onto one active app, throttle background apps via EcoQoS, pause distractors, and auto-engage whenever favorite games launch.</p>
+          <div class="chips"><span class="chip ok">AUTO-FOCUS</span><span class="chip ac">SYSTEM TRAY</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ic" aria-hidden="true">🧹</div>
+          <h3 data-i18n="f4_t">Deep Cleaner &amp; SHA-256 Duplicates</h3>
+          <p data-i18n="f4_d">Clean 13 safe temp/browser/shader targets, drill down into largest folders with Storage Map, and recycle byte-exact duplicate files while always keeping originals.</p>
+          <div class="chips"><span class="chip ok">13 TARGETS</span><span class="chip ac">SHA-256</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ic" aria-hidden="true">🌐</div>
+          <h3 data-i18n="f5_t">Net Matrix, Firewall &amp; Repair</h3>
+          <p data-i18n="f5_d">Watch live upload/download traffic, block any app in Windows Firewall in one click, benchmark fastest DNS providers, run SSD TRIM, and repair via SFC / DISM.</p>
+          <div class="chips"><span class="chip ac">FIREWALL</span><span class="chip ok">DNS + TRIM</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ic" aria-hidden="true">📦</div>
+          <h3 data-i18n="f6_t">Debloater, Winget &amp; Benchmark</h3>
+          <p data-i18n="f6_d">Safely remove/restore 27 preinstalled Windows apps, update installed software via winget, run real 128 MB disk/CPU speed benchmarks, and export HTML reports.</p>
+          <div class="chips"><span class="chip ok">WINGET</span><span class="chip warn">BENCHMARK</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 Boost Modes -->
+    <section class="sec container" id="modes">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="md_eyebrow">ONE-CLICK PROFILES</p>
+        <h2 data-i18n="md_h2">6 Progressive Boost Packs — All Fully Reversible</h2>
+        <p data-i18n="md_p">Pick the exact level you want, from everyday silent efficiency to Extreme Turbo + 100% Cooling Fans. Revert anytime in one click.</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card mode-c mint reveal">
+          <h3>1. Safe Pack</h3>
+          <p>Applies all recommended safe performance, privacy, and telemetry tweaks, stops idle Gradle daemons, and purges Standby RAM with zero risk.</p>
+          <div class="chips"><span class="chip ok">RECOMMENDED</span></div>
+        </article>
+        <article class="card mode-c reveal">
+          <h3>2. Balanced Pro Pack</h3>
+          <p>Adds NTFS/NVMe tuning, HAGS, DirectX Flip VRR, MPO Off, MMCSS Pro, USB/NIC power-saving off, and background browser suppression.</p>
+          <div class="chips"><span class="chip ac">EVERYDAY</span></div>
+        </article>
+        <article class="card mode-c reveal">
+          <h3>3. Fast Copy Pro Mode</h3>
+          <p>Temporarily pauses OneDrive, torrent clients, and WSearch indexing while expanding NTFS cache and freeing RAM for massive file transfers.</p>
+          <div class="chips"><span class="chip ok">NO ADMIN NEEDED</span></div>
+        </article>
+        <article class="card mode-c mint reveal">
+          <h3>4. Gaming Pro Pack</h3>
+          <p>Engages Ultimate Power Plan, Turbo Aggressive, EPP=0, P+E unparking, GPU MSI High, HAGS, ASPM Off, 0.5ms kernel timer, Raw 1:1 mouse &amp; TCP Pro.</p>
+          <div class="chips"><span class="chip ok">LOW LATENCY</span></div>
+        </article>
+        <article class="card mode-c warn reveal">
+          <h3>5. Ultra Max Everything</h3>
+          <p>Unifies Safe + Balanced + Gaming + NoPagingExecutive, IoPageLockLimit 128MB, NVMe NoIdle, TdrDelay 10s, and 0.5ms kernel timer without fan noise.</p>
+          <div class="chips"><span class="chip warn">HIGH OUTPUT</span></div>
+        </article>
+        <article class="card mode-c hot reveal">
+          <h3>6. Extreme Turbo 🔥</h3>
+          <p>Engages C-States Off, IRQ8 priority, Memory Compression Off, NVIDIA boost clock lock, optional 100% GPU Fans &amp; 0.5ms timer — with instant full revert.</p>
+          <div class="chips"><span class="chip hot">100% FANS</span><span class="chip warn">PRO</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Run Once + GitHub Boot-Only Auto-Update -->
+    <section class="sec container" id="autoupdate">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="au_eyebrow">SET IT ONCE, STAY UPDATED FOREVER</p>
+        <h2 data-i18n="au_h2">Permanent Silent Startup &amp; Boot-Only GitHub Auto-Update</h2>
+        <p data-i18n="au_p">Run PC Boost once on your PC. From that moment on, it starts silently with full rights on every Windows boot and pulls verified Python updates from GitHub without interrupting your work.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="card reveal">
+          <div class="step-num">01</div>
+          <h3 data-i18n="s1_t">Download &amp; Run Once</h3>
+          <p data-i18n="s1_d">Download from GitHub and run PC Boost once. Accept the single first-run UAC prompt so Windows Task Scheduler registers PCBoost_AutoStart (Highest RunLevel, battery-safe).</p>
+          <div class="cmd-box">
+            <code>python main.py</code>
+            <button class="copy-btn" onclick="copyCmd(this, 'python main.py')">Copy</button>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="step-num">02</div>
+          <h3 data-i18n="s2_t">Silent Elevated Boot Forever</h3>
+          <p data-i18n="s2_d">Every time your PC boots, PC Boost starts minimized in the System Tray with full Administrator privileges and zero UAC prompts. Clicking the Desktop shortcut wakes the window immediately.</p>
+          <div class="chips"><span class="chip ok">ZERO UAC LOOP</span><span class="chip ac">LAPTOP SAFE</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="step-num">03</div>
+          <h3 data-i18n="s3_t">Safe Boot-Only GitHub Sync</h3>
+          <p data-i18n="s3_d">Checks mustafaalhaj/PC_Boost once ~15s after Windows boot (version.json + ETag), verifies Python syntax via compile() before swapping files, protects data/ &amp; python/, and auto-rolls back on error.</p>
+          <div class="chips"><span class="chip ok">ZERO POLLING</span><span class="chip warn">AUTO-ROLLBACK</span></div>
+        </article>
+      </div>
+
+      <div class="grid g2" style="margin-top:18px;">
+        <article class="card warn-box reveal">
+          <h3 data-i18n="ctrl_t">Full User Control — Stop or Disable Anytime</h3>
+          <p data-i18n="ctrl_d">You always stay 100% in charge. Disable Windows auto-start or GitHub boot auto-updates in Settings anytime (your opt-out is saved permanently), or exit completely from the System Tray.</p>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn ghost sm" href="./guide.html#control" data-i18n="ctrl_btn">Open Stop &amp; Uninstall Guide →</a>
+          </div>
+        </article>
+        <article class="card danger-box reveal">
+          <h3 data-i18n="un_t">Clean One-Command Uninstall</h3>
+          <p data-i18n="un_d">First click Snapshot &amp; Undo → Undo All to restore all tweaks, then run the built-in uninstall flag to remove scheduled tasks, Run registry keys, and the Desktop shortcut cleanly:</p>
+          <div class="cmd-box">
+            <code>python main.py --uninstall</code>
+            <button class="copy-btn" onclick="copyCmd(this, 'python main.py --uninstall')">Copy</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec container" id="faq">
+      <div class="sec-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq_h2">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq" open>
+          <summary>Is PC Boost completely free and open source?</summary>
+          <p>Yes. PC Boost is 100% free and open source on GitHub (<code>mustafaalhaj/PC_Boost</code>), built solely on the Python 3 standard library without external dependencies or hidden telemetry.</p>
+        </details>
+        <details class="faq">
+          <summary>Will PC Boost show a UAC Admin popup every time my PC starts?</summary>
+          <p>No. UAC is requested once on first setup so Windows Task Scheduler registers <code>PCBoost_AutoStart</code> at Highest RunLevel. Every future boot launches quietly in the System Tray with full rights and zero UAC prompts.</p>
+        </details>
+        <details class="faq">
+          <summary>How often does it check GitHub for updates?</summary>
+          <p>Only once at Windows boot (~15 seconds after logon so Wi-Fi/LAN stabilizes), with zero continuous polling while you game or work. You can also trigger manual checks or turn off auto-updates anytime in Settings.</p>
+        </details>
+        <details class="faq">
+          <summary>Will automatic updates overwrite my settings or backups?</summary>
+          <p>Never. Updates only replace application code/assets after passing Python <code>compile()</code> checks. Your <code>data/</code> folder (<code>settings.json</code>, <code>journal.json</code>, <code>backups/</code>) and <code>python/</code> runtime are strictly protected.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I completely stop and uninstall PC Boost?</summary>
+          <p>Open <strong>Snapshot &amp; Undo → Undo All</strong>, run <code>python main.py --uninstall</code> (or toggle off Auto-Start in Settings), right-click the System Tray icon → <strong>Exit</strong>, and delete the folder. Full manual commands are listed in the <a href="./guide.html#control" style="color:var(--ac);text-decoration:underline;">Complete Guide</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="sec container">
+      <div class="cta-banner reveal">
+        <h2 data-i18n="cta_h2">Ready to Speed Up Your Windows PC Safely?</h2>
+        <p data-i18n="cta_p">Download PC Boost directly from the official GitHub repository — open source, reversible, lightweight, and always up to date.</p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn primary" href="https://github.com/mustafaalhaj/PC_Boost" target="_blank" rel="noopener noreferrer" data-i18n="cta_gh">Download on GitHub</a>
+          <a class="btn ghost" href="https://github.com/mustafaalhaj/PC_Boost/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" data-i18n="cta_zip">Direct ZIP Download</a>
+          <a class="btn ghost" href="./guide.html" data-i18n="cta_guide">Read Complete Guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>PC Boost v1.0.0</strong> · Engineered by <strong>Mustafa Alhaj Mustafa</strong></div>
+      <div class="foot-links">
+        <a href="https://github.com/mustafaalhaj/PC_Boost" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./guide.html">Complete Guide</a>
+        <a href="./sitemap.xml">Sitemap</a>
+        <a href="https://instagram.com/mustafa.alhaj.mustafa" target="_blank" rel="noopener noreferrer">Instagram (@mustafa.alhaj.mustafa)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image Preview"><img id="lbImg" alt=""></div>
+
+  <script src="./app.js"></script>
+  <script>
+    const LANDING_I18N = {
+      en: {
+        nav_shots: "Screenshots", nav_feat: "Features", nav_modes: "Boost Modes", nav_upd: "Auto-Update", nav_guide: "Complete Guide", nav_faq: "FAQ", nav_dl: "Download on GitHub",
+        hero_pill: "Open Source • Python 3 Stdlib Only • Windows 10 & 11",
+        hero_h1: "Unlock Peak Windows Performance with 100% Safe Rollback",
+        hero_sub: "PC Boost combines 68 reversible system tweaks, 6 one-click Boost Profiles, App Focus Lock, 100% NVIDIA GPU fan control, and a 0.5ms kernel timer — wrapped in a calm modern UI that installs once and auto-updates safely from GitHub on Windows boot.",
+        cta_gh: "Download on GitHub", cta_zip: "Direct ZIP Download", cta_guide: "Read Complete Guide",
+        m1: "100% Free & Open Source", m2: "Zero Third-Party Dependencies", m3: "Full Registry Backup & Undo", m4: "EN / العربية / Français",
+        st1: "Reversible System Tweaks", st2: "One-Click Boost Profiles", st3: "Unified Control Modules", st4: "Precision Kernel Timer",
+        sc_eyebrow: "LIVE INTERFACE PREVIEW", sc_h2: "Explore Every Screen Inside PC Boost", sc_p: "Captured directly from the real English desktop app at 2x Retina clarity. Click any screenshot to zoom in.",
+        ft_eyebrow: "BUILT FOR SPEED & SAFETY", ft_h2: "Everything Needed to Tune, Monitor & Protect Your PC", ft_p: "Zero bloat, zero telemetry, zero external packages — engineered directly on Windows Win32 APIs and the Python standard library.",
+        f1_t: "68 Reversible Tweaks & Snapshots", f1_d: "45 Performance, 13 Privacy, and 10 Services tweaks with automatic .reg exports, journal.json rollback, Windows Restore Points, and one-click Undo All.",
+        f2_t: "100% NVIDIA Fans & Safe OC", f2_d: "Direct nvapi64.dll 100% GPU fan toggle + Active Cooling (SYSCOOLPOL), locked-CPU protection, NVIDIA boost clock lock, and 0.5ms NtSetTimerResolution.",
+        f3_t: "App Focus Lock & Watchlist", f3_d: "Direct CPU, GPU & Disk I/O priority onto one active app, throttle background apps via EcoQoS, pause distractors, and auto-engage whenever favorite games launch.",
+        f4_t: "Deep Cleaner & SHA-256 Duplicates", f4_d: "Clean 13 safe temp/browser/shader targets, drill down into largest folders with Storage Map, and recycle byte-exact duplicate files while always keeping originals.",
+        f5_t: "Net Matrix, Firewall & Repair", f5_d: "Watch live upload/download traffic, block any app in Windows Firewall in one click, benchmark fastest DNS providers, run SSD TRIM, and repair via SFC / DISM.",
+        f6_t: "Debloater, Winget & Benchmark", f6_d: "Safely remove/restore 27 preinstalled Windows apps, update installed software via winget, run real 128 MB disk/CPU speed benchmarks, and export HTML reports.",
+        md_eyebrow: "ONE-CLICK PROFILES", md_h2: "6 Progressive Boost Packs — All Fully Reversible", md_p: "Pick the exact level you want, from everyday silent efficiency to Extreme Turbo + 100% Cooling Fans. Revert anytime in one click.",
+        au_eyebrow: "SET IT ONCE, STAY UPDATED FOREVER", au_h2: "Permanent Silent Startup & Boot-Only GitHub Auto-Update", au_p: "Run PC Boost once on your PC. From that moment on, it starts silently with full rights on every Windows boot and pulls verified Python updates from GitHub without interrupting your work.",
+        s1_t: "Download & Run Once", s1_d: "Download from GitHub and run PC Boost once. Accept the single first-run UAC prompt so Windows Task Scheduler registers PCBoost_AutoStart (Highest RunLevel, battery-safe).",
+        s2_t: "Silent Elevated Boot Forever", s2_d: "Every time your PC boots, PC Boost starts minimized in the System Tray with full Administrator privileges and zero UAC prompts. Clicking the Desktop shortcut wakes the window immediately.",
+        s3_t: "Safe Boot-Only GitHub Sync", s3_d: "Checks mustafaalhaj/PC_Boost once ~15s after Windows boot (version.json + ETag), verifies Python syntax via compile() before swapping files, protects data/ & python/, and auto-rolls back on error.",
+        ctrl_t: "Full User Control — Stop or Disable Anytime", ctrl_d: "You always stay 100% in charge. Disable Windows auto-start or GitHub boot auto-updates in Settings anytime (your opt-out is saved permanently), or exit completely from the System Tray.",
+        ctrl_btn: "Open Stop & Uninstall Guide →",
+        un_t: "Clean One-Command Uninstall", un_d: "First click Snapshot & Undo → Undo All to restore all tweaks, then run the built-in uninstall flag to remove scheduled tasks, Run registry keys, and the Desktop shortcut cleanly:",
+        faq_h2: "Frequently Asked Questions",
+        cta_h2: "Ready to Speed Up Your Windows PC Safely?", cta_p: "Download PC Boost directly from the official GitHub repository — open source, reversible, lightweight, and always up to date."
+      },
+      ar: {
+        nav_shots: "صور التطبيق", nav_feat: "الميزات", nav_modes: "أوضاع التسريع", nav_upd: "التحديث التلقائي", nav_guide: "الدليل الشامل", nav_faq: "الأسئلة الشائعة", nav_dl: "تحميل من GitHub",
+        hero_pill: "مفتوح المصدر • بايثون 3 قياسي فقط • Windows 10 و 11",
+        hero_h1: "أطلق أقصى سرعة لويندوز مع تراجع آمن 100%",
+        hero_sub: "يجمع PC Boost بين 68 تعديلاً قابلاً للتراجع، و6 أوضاع تسريع بضغطة زر، وتركيز الطاقة على التطبيقات، والتحكم بمراوح NVIDIA حتى 100%، ومؤقت نواة 0.5ms — بواجهة حديثة تعمل مرة واحدة فتثبت للتشغيل الدائم وتتحدّث تلقائياً من GitHub عند الإقلاع.",
+        cta_gh: "تحميل من GitHub", cta_zip: "تحميل مباشر (ZIP)", cta_guide: "قراءة الدليل الشامل",
+        m1: "مجاني ومفتوح المصدر 100%", m2: "بدون أي مكتبات خارجية", m3: "نسخ احتياطي وتراجع كامل", m4: "EN / العربية / Français",
+        st1: "تعديل نظام قابل للتراجع", st2: "أوضاع تسريع بضغطة زر", st3: "وحدة تحكم ومراقبة موحّدة", st4: "مؤقت نواة دقيق للاستجابة",
+        sc_eyebrow: "معاينة حية للواجهة", sc_h2: "استعرض كل شاشة من داخل PC Boost", sc_p: "لقطات فعلية بدقة 2x Retina من داخل التطبيق نفسه باللغة الإنجليزية. انقر على أي صورة لتكبيرها.",
+        ft_eyebrow: "مصمم للسرعة والأمان", ft_h2: "كل ما تحتاجه لتسريع ومراقبة وحماية جهازك", ft_p: "بدون إضافات ثقيلة أو تتبع أو مكتبات خارجية — مبني مباشرة على واجهات Win32 ومكتبة Python القياسية.",
+        f1_t: "68 تعديلاً مع نسخ احتياطي كامل", f1_d: "45 تعديل أداء و13 خصوصية و10 خدمات مع حفظ نسخ .reg تلقائياً وسجل journal.json ونقاط استعادة وتراجع عن الكل بضغطة زر.",
+        f2_t: "مراوح NVIDIA 100% وكسر آمن", f2_d: "تحكم مباشر بمراوح الكرت حتى 100% عبر nvapi64.dll + تبريد نشط SYSCOOLPOL وحماية المعالجات المقفولة ومؤقت النواة 0.5ms.",
+        f3_t: "تركيز الطاقة والمفضلة التلقائية", f3_d: "توجيه أولوية المعالج وكرت الشاشة والقرص لتطبيق واحد، تخفيف الخلفية عبر EcoQoS، وتفعيل تلقائي فور تشغيل ألعابك المفضلة.",
+        f4_t: "التنظيف العميق وكاشف المكررات", f4_d: "تنظيف 13 هدفاً آمناً، تحليل أكبر المجلدات بـ Storage Map، واكتشاف الملفات المكررة ببصمة SHA-256 ونقل الزائد لسلة المحذوفات فقط.",
+        f5_t: "مراقب الشبكة والجدار الناري والصيانة", f5_d: "سرعة التحميل والرفع لحظياً، حظر أي برنامج بالجدار الناري بنقرة، اختبار أسرع DNS، تشغيل SSD TRIM، وإصلاح النظام بـ SFC/DISM.",
+        f6_t: "إزالة التطبيقات وWinget وBenchmark", f6_d: "إزالة واستعادة 27 تطبيقاً إضافياً من Windows، تحديث برامجك عبر winget، اختبار سرعة حقيقي 128MB، وتصدير تقارير HTML.",
+        md_eyebrow: "حزم تسريع متدرجة", md_h2: "6 أوضاع تسريع — جميعها قابلة للتراجع الكامل", md_p: "اختر المستوى المناسب لك من الحزمة الآمنة حتى Extreme Turbo مع مراوح 100%، وألغِ الوضع في أي لحظة بضغطة زر.",
+        au_eyebrow: "شغّله مرة واحدة ويبقى محدّثاً دائماً", au_h2: "تشغيل دائم بصمت وتحديث تلقائي من GitHub عند الإقلاع فقط", au_p: "بمجرد تشغيل التطبيق مرة واحدة، يسجّل نفسه بصلاحيات كاملة ليعمل تلقائياً مع كل إقلاع بدون رسائل UAC متكررة ويجلب التحديثات الآمنة من GitHub عند الإقلاع فقط.",
+        s1_t: "1. التحميل والتشغيل مرة واحدة", s1_d: "حمّل المشروع من GitHub وشغّل PC Boost مرة واحدة مع قبول صلاحية المسؤول UAC لمرة واحدة فقط لتسجيل مهمة PCBoost_AutoStart.",
+        s2_t: "2. تشغيل دائم بلا رسائل متكررة", s2_d: "مع كل إقلاع للكمبيوتر يعمل البرنامج بصمت في شريط المهام بجانب الساعة بكامل الصلاحيات وبدون نافذة UAC، وتفتح الواجهة فوراً عند النقر على الاختصار.",
+        s3_t: "3. تحديث آمن عند الإقلاع فقط", s3_d: "يفحص mustafaalhaj/PC_Boost مرة واحدة بعد ~15 ثانية من الإقلاع (version.json + ETag)، يفحص سلامة بايثون بـ compile()، يحمي مجلد data/ وpython/، ويتراجع تلقائياً عند أي خطأ.",
+        ctrl_t: "تحكم كامل للمستخدم — أوقفه متى شئت", ctrl_d: "يمكنك إطفاء التشغيل التلقائي أو التحديث التلقائي من الإعدادات في أي وقت (ويحفظ التطبيق رغبتك فلا يعيد تفعيلها)، أو إنهاء البرنامج من شريط المهام.",
+        ctrl_btn: "افتح دليل الإيقاف والإلغاء الكامل ←",
+        un_t: "إلغاء تثبيت نظيف بأمر واحد", un_d: "اضغط أولاً «النسخ والتراجع ← تراجع عن الكل» لاستعادة تعديلات النظام، ثم نفّذ الأمر التالي لإزالة المهام ومفاتيح التشغيل والاختصار:",
+        faq_h2: "الأسئلة الشائعة",
+        cta_h2: "جاهز لتسريع جهازك بأمان كامل؟", cta_p: "حمّل PC Boost مباشرة من المستودع الرسمي على GitHub — مفتوح المصدر، خفيف، قابل للتراجع، ومحدّث دائماً."
+      },
+      fr: {
+        nav_shots: "Captures", nav_feat: "Fonctions", nav_modes: "Modes Boost", nav_upd: "Mise à jour", nav_guide: "Guide Complet", nav_faq: "FAQ", nav_dl: "Télécharger sur GitHub",
+        hero_pill: "Open Source • Python 3 Standard • Windows 10 & 11",
+        hero_h1: "Libérez la puissance de Windows avec annulation 100% sûre",
+        hero_sub: "PC Boost réunit 68 réglages réversibles, 6 Modes Boost, Focus Lock, ventilateurs GPU NVIDIA 100% et minuterie noyau 0,5 ms — avec démarrage permanent sans UAC répété et mise à jour GitHub sûre au démarrage.",
+        cta_gh: "Télécharger sur GitHub", cta_zip: "Téléchargement ZIP", cta_guide: "Lire le Guide Complet",
+        m1: "100% Gratuit & Open Source", m2: "Zéro dépendance externe", m3: "Sauvegarde & annulation complète", m4: "EN / العربية / Français",
+        st1: "Réglages système réversibles", st2: "Packs Boost en un clic", st3: "Modules unifiés", st4: "Minuterie noyau de précision",
+        sc_eyebrow: "APERÇU DE L'INTERFACE", sc_h2: "Découvrez chaque écran de PC Boost", sc_p: "Captures réelles en anglais 2x HiDPI directement depuis l'application. Cliquez sur une image pour agrandir.",
+        ft_eyebrow: "VITESSE ET SÉCURITÉ", ft_h2: "Tout pour optimiser, surveiller et protéger votre PC", ft_p: "Aucun logiciel superflu ni télémétrie — basé uniquement sur les API Win32 et la bibliothèque standard Python.",
+        f1_t: "68 réglages réversibles", f1_d: "45 réglages de performance, 13 de confidentialité et 10 services avec sauvegardes .reg et annulation complète.",
+        f2_t: "Ventilateurs NVIDIA 100% & OC sûr", f2_d: "Contrôle direct des ventilateurs GPU 100% via nvapi64.dll, refroidissement actif et minuterie 0,5 ms.",
+        f3_t: "Focus Lock & Liste auto", f3_d: "Allouez CPU, GPU et disque à une seule app active avec activation automatique pour vos jeux favoris.",
+        f4_t: "Nettoyeur & Doublons SHA-256", f4_d: "Nettoyez 13 cibles sûres, analysez l'espace disque et envoyez les doublons exacts vers la Corbeille.",
+        f5_t: "Réseau, Pare-feu & Réparation", f5_d: "Débit en direct, blocage pare-feu en un clic, test DNS, SSD TRIM et réparation SFC / DISM.",
+        f6_t: "Debloater, Winget & Benchmark", f6_d: "Supprimez/restaurez 27 apps Windows, mettez à jour via winget et lancez des tests de vitesse 128 Mo.",
+        md_eyebrow: "PACKS EN UN CLIC", md_h2: "6 Modes Boost — 100% réversibles", md_p: "Choisissez du mode Sûr jusqu'à Extreme Turbo + Ventilateurs 100%, réversible en un clic.",
+        au_eyebrow: "INSTALLÉ UNE FOIS, À JOUR POUR TOUJOURS", au_h2: "Démarrage permanent et mise à jour GitHub au démarrage", au_p: "Lancez PC Boost une seule fois : il démarre ensuite silencieusement avec privilèges Admin et vérifie GitHub uniquement au démarrage de Windows.",
+        s1_t: "Télécharger et lancer une fois", s1_d: "Téléchargez depuis GitHub et lancez une fois en acceptant l'UAC initial pour enregistrer PCBoost_AutoStart.",
+        s2_t: "Démarrage silencieux permanent", s2_d: "À chaque démarrage, PC Boost s'ouvre dans la zone de notification avec droits Admin et sans fenêtre UAC.",
+        s3_t: "Mise à jour sûre au démarrage", s3_d: "Vérifie mustafaalhaj/PC_Boost une fois ~15s après le démarrage, valide le code Python via compile() et protège data/.",
+        ctrl_t: "Contrôle total de l'utilisateur", ctrl_d: "Désactivez le démarrage auto ou les mises à jour dans les Paramètres à tout moment, ou quittez depuis la zone de notification.",
+        ctrl_btn: "Ouvrir le guide d'arrêt et désinstallation →",
+        un_t: "Désinstallation propre en une commande", un_d: "Cliquez sur Sauvegardes → Tout annuler, puis exécutez la commande intégrée pour tout nettoyer :",
+        faq_h2: "Questions fréquentes",
+        cta_h2: "Prêt à accélérer votre PC Windows en toute sécurité ?", cta_p: "Téléchargez PC Boost directement depuis le dépôt officiel GitHub."
+      }
+    };
+    window.initSiteLang(LANDING_I18N);
+  </script>
+</body>
+</html>

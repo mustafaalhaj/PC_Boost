@@ -1,0 +1,7 @@
+# robots.txt for PC Boost Official Website
+# If you bind a custom domain later, replace the Sitemap URL domain below and in sitemap.xml.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mustafaalhaj.github.io/PC_Boost/sitemap.xml

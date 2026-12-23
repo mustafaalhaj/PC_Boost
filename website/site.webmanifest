@@ -1,0 +1,21 @@
+{
+  "name": "PC Boost — Windows 10/11 Performance & Hardware Suite",
+  "short_name": "PC Boost",
+  "description": "Free, open-source Python Windows optimizer with 68 reversible tweaks, 6 Boost Profiles, 100% NVIDIA GPU fan control, 0.5ms kernel timer, App Focus Lock, and safe boot-only GitHub auto-updates.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070c14",
+  "theme_color": "#4fd1a5",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon.ico",
+      "sizes": "64x64 32x32 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
