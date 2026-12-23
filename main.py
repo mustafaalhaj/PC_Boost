@@ -179,8 +179,8 @@ def _maybe_offer_install_c() -> bool:
 
     target = Path(r"C:\PC_Boost")
     cur = util.APP_DIR.resolve()
-    # Skip if already in C:\PC_Boost, inside a dev git repo, or user already declined
-    if cur == target.resolve() or (cur / ".git").exists() or (util.DATA_DIR / ".no_install_prompt").is_file():
+    # Skip if already in C:\PC_Boost or user already declined
+    if cur == target.resolve() or (util.DATA_DIR / ".no_install_prompt").is_file():
         return False
 
     title = settings.bi("تثبيت PC Boost", "Install PC Boost", "Installer PC Boost")
