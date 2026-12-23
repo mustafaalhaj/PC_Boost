@@ -49,10 +49,11 @@
    *(Or click **Code → Download ZIP** and extract it to a permanent folder such as `C:\PC_Boost`.)*
 
 2. Launch PC Boost **once** — **Python 3.12 is already bundled inside `python\` (no Python installation required!)**:
+   - **Double-click `PCBoost.exe`** *(or `Start_PC_Boost.bat` if Windows SmartScreen prompts on unsigned `.exe` files)*, or run:
    ```bat
-   python\pythonw.exe main.py
+   PCBoost.exe
    ```
-   *(Or run `python\python.exe main.py --analyze` for a console report.)*
+   *(Direct Python alternative: `python\pythonw.exe main.py` or `python\python.exe main.py --analyze`.)*
    - **Single First-Run UAC Prompt:** Requests Administrator elevation **once** on initial setup to enable all Win32 privileges (`SeDebugPrivilege`, `SeIncreaseBasePriorityPrivilege`, `SeProfileSingleProcessPrivilege`, etc.).
    - **Permanent Silent Boot Startup:** Registers the Windows Task Scheduler task `PCBoost_AutoStart` (`AtLogOn`, `RunLevel Highest`, battery-friendly laptop power settings, no 72-hour execution timeout) and creates a Desktop shortcut (`PC Boost.lnk`).
    - **After First Launch:** Every time Windows starts, PC Boost launches quietly into the System Tray with full privileges and **zero repeated UAC prompts**. Clicking the Desktop shortcut while PC Boost is in the Tray wakes the window immediately without triggering UAC.
@@ -161,7 +162,7 @@ Clicking `✕` minimizes PC Boost to the System Tray so Auto-Focus & Auto-RAM ke
 
 ## 🇸🇦 الدليل السريع بالعربية
 
-- **تشغيل مرة واحدة بدون تثبيت بايثون (بايثون 3.12 مدمج داخل مجلد `python\`):** شغّل **`python\pythonw.exe main.py`** مرة واحدة فقط ووافق على صلاحية المسؤول (UAC) في تلك المرة؛ سيسجّل التطبيق مهمة الإقلاع الرسمية `PCBoost_AutoStart` بصلاحية عالية ليعمل تلقائياً مع كل تشغيل للكمبيوتر في شريط المهام بجانب الساعة **بدون تكرار رسائل UAC**.
+- **تشغيل مرة واحدة بضغطة زر بدون تثبيت بايثون (بايثون 3.12 مدمج بالكامل داخل مجلد `python\`):** فك الضغط ثم انقر مرتين على **`PCBoost.exe`** (أو **`Start_PC_Boost.bat`**) مرة واحدة فقط ووافق على صلاحية المسؤول (UAC) في تلك المرة؛ سيسجّل التطبيق مهمة الإقلاع الرسمية `PCBoost_AutoStart` بصلاحية عالية ليعمل تلقائياً مع كل تشغيل للكمبيوتر في شريط المهام بجانب الساعة **بدون تكرار رسائل UAC**.
 - **تحديث تلقائي من GitHub عند الإقلاع فقط:** يفحص المستودع `mustafaalhaj/PC_Boost` مرة واحدة فقط بعد ~15 ثانية من إقلاع Windows عبر `version.json` و`ETag`، يفحص سلامة كود بايثون بـ `compile()` قبل التطبيق، يحفظ نسخة رجوع تلقائي في `data/_update_prev/`، ولا يمس مجلد `data/` أو إعداداتك أبداً.
 - **الإيقاف والإلغاء الكامل متى شئت:**
   1. من **النسخ والتراجع ← تراجع عن الكل** لاستعادة إعدادات Windows الأصلية.

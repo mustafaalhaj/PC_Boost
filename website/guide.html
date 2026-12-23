@@ -253,14 +253,14 @@
         start: [
           {
             title: "First Launch (Run Once Only)",
-            desc: "Download PC Boost from GitHub (github.com/mustafaalhaj/PC_Boost) into a permanent folder (e.g. C:\\PC_Boost). Portable Python 3.12 is ALREADY included inside python\\ — no Python installation needed! Run once:",
+            desc: "Download PC Boost from GitHub (github.com/mustafaalhaj/PC_Boost) and extract to a permanent folder (e.g. C:\\PC_Boost). Portable Python 3.12 is ALREADY bundled inside python\\ — just double-click PCBoost.exe (or Start_PC_Boost.bat):",
             list: [
-              "No Python installation required — runs directly from the bundled signed python\\pythonw.exe.",
+              "No Python installation required — PCBoost.exe launches the bundled signed python\\pythonw.exe directly so GitHub auto-updates work live.",
               "Accept the single first-run UAC prompt so PC Boost enables all 9 Win32 system privileges.",
               "Automatically registers Windows Task Scheduler job PCBoost_AutoStart (Highest RunLevel, battery-safe, zero 72-hour timeout).",
               "Creates a Desktop shortcut (PC Boost.lnk) and starts the System Tray icon."
             ],
-            cmds: ["python\\pythonw.exe main.py"]
+            cmds: ["PCBoost.exe", "Start_PC_Boost.bat"]
           },
           {
             title: "Daily Silent Boot & CLI Commands",
@@ -434,14 +434,14 @@
         start: [
           {
             title: "أول تشغيل فقط (مرة واحدة)",
-            desc: "حمّل PC Boost من GitHub (github.com/mustafaalhaj/PC_Boost) في مجلد ثابت (مثل C:\\PC_Boost). بايثون 3.12 المحمول مدمج بالفعل داخل مجلد python\\ — لا تحتاج لتثبيت بايثون أبداً! شغّله مرة واحدة:",
+            desc: "حمّل PC Boost من GitHub (github.com/mustafaalhaj/PC_Boost) وفك الضغط في مجلد ثابت (مثل C:\\PC_Boost). بايثون 3.12 المحمول مدمج بالكامل داخل python\\ — فقط انقر مرتين على PCBoost.exe (أو Start_PC_Boost.bat):",
             list: [
-              "لا يحتاج تثبيت بايثون — يعمل مباشرة من python\\pythonw.exe المدمج والموقّع رسمياً.",
+              "لا يحتاج تثبيت بايثون — PCBoost.exe يشغّل python\\pythonw.exe المدمج والموقّع مباشرة مع دعم كامل للتحديث التلقائي من GitHub.",
               "وافق على رسالة UAC لمرة واحدة فقط لتفعيل 9 امتيازات Win32.",
               "يسجّل مهمة PCBoost_AutoStart بصلاحية RunLevel Highest ومناسبة للبطارية واللابتوب.",
               "ينشئ اختصار سطح المكتب (PC Boost.lnk) وأيقونة شريط المهام."
             ],
-            cmds: ["python\\pythonw.exe main.py"]
+            cmds: ["PCBoost.exe", "Start_PC_Boost.bat"]
           },
           {
             title: "التشغيل الدائم وأوامر CLI",

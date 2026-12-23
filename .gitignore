@@ -2,8 +2,7 @@
 data/*
 !data/.gitkeep
 
-# Compiled standalone EXE & build artifacts (portable python/ IS included in repo for zero-install launch)
-PCBoost.exe
+# Build artifacts (PCBoost.exe native launcher & portable python/ ARE tracked for zero-install double-click launch)
 build/
 dist/
 *.spec
@@ -11,9 +10,9 @@ dist/
 # Local Windows shortcuts (recreated automatically per user machine on first launch)
 *.lnk
 
-# Python caches & temporary artifacts
+# Python bytecode caches & temporary artifacts (NOTE: do NOT ignore *.pyd — required by python/DLLs!)
 __pycache__/
-*.py[cod]
+*.py[co]
 *$py.class
 *.log
 *.tmp
