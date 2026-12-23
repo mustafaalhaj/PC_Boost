@@ -150,7 +150,7 @@ PAGES.push({
       bannerBox.innerHTML = act ? `<div class="card banner rise"><div class="bn-ic">${ic('shield', 'live')}</div><div><small>${L('الوضع النشط', 'ACTIVE PROFILE')}</small><b>${esc(act.title)}</b><em>${esc(act.activated_at || '')} • ${(act.applied_tweaks || []).length} ${L('تعديل', 'tweaks')}${d.fans_max ? ' • ' + L('المراوح 100%', 'Fans 100%') : ''}</em></div>${btn(L('إلغاء الوضع واستعادة الحالة', 'Revert & restore'), { icon: 'undo', kind: 'danger', id: 'm-rev' })}</div>` : '';
       modesBox.innerHTML = d.modes.map(m => `
         <div class="card mode rise ${act && act.id === m.id ? 'active spin-border' : ''}" style="--c:${MODE_COLOR[m.id] || 'var(--ac)'}" data-id="${m.id}">
-          <div class="mode-top"><div class="mode-ic">${ic(MODE_ICON[m.id] || 'bolt', 'live big')}</div><div><h3>${esc(m.title)}</h3>${m.admin ? badge(L('يحتاج مسؤول', 'ADMIN'), 'warn') : badge(L('بدون مسؤول', 'NO ADMIN'), 'ok')}${m.supports_fans ? badge(L('مراوح 100%', '100% FANS'), 'hot') : ''}${act && act.id === m.id ? badge(L('نشط', 'ACTIVE'), 'ac') : ''}</div></div>
+          <div class="mode-top"><div class="mode-ic">${ic(MODE_ICON[m.id] || 'bolt', 'live big')}</div><div class="mode-head"><h3>${esc(m.title)}</h3><div class="mode-badges">${m.admin ? badge(L('يحتاج مسؤول', 'ADMIN'), 'warn') : badge(L('بدون مسؤول', 'NO ADMIN'), 'ok')}${m.supports_fans ? badge(L('مراوح 100%', '100% FANS'), 'hot') : ''}${act && act.id === m.id ? badge(L('نشط', 'ACTIVE'), 'ac') : ''}</div></div></div>
           <p class="mode-sub">${esc(m.subtitle)}</p>
           <ul>${m.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
           ${act && act.id === m.id ? '' : btn(L('تفعيل الوضع', 'Activate'), { icon: 'play', kind: 'primary', cls: 'mode-go' })}
@@ -276,7 +276,7 @@ PAGES.push({
         <div class="kv"><span>${L('التردد', 'Clock')}</span><b id="gp-clk">—</b></div><div class="kv"><span>${L('المروحة', 'Fan')}</span><b id="gp-fan">—</b></div>
         <div class="kv"><span>${L('التعريف', 'Driver')}</span><b>${esc(g0.driver || '—')}</b></div></div>
       <div class="card dev rise" style="--c:#56b6f7"><div class="dev-ic">${ic('ram', 'live big')}</div><h3>${L('الذاكرة', 'RAM')}</h3><b class="dev-n">${rInfo.total_gb || '—'} GB • ${rInfo.speed_mhz || '—'} MHz</b>
-        ${(d.ram || []).map(m => `<div class="ram-mod"><div><b>${esc(m.slot)}</b><small>${esc(m.maker)} ${esc(m.part)}</small></div><span>${fmtSize(m.capacity)} ${esc(m.ddr)}</span><em class="${m.xmp_note === 'جيد' ? 'ok' : 'warn'}">${m.clock_mhz} MHz</em></div>`).join('')}
+        ${(d.ram || []).map(m => `<div class="ram-mod" title="${esc(m.xmp_note || '')}"><div><b>${esc(m.slot)}</b><small>${esc(m.maker)} ${esc(m.part)}</small></div><span>${fmtSize(m.capacity)} ${esc(m.ddr)}</span><em class="${m.xmp_ok ? 'ok' : 'warn'}">${m.clock_mhz} MHz</em></div>`).join('')}
         <div class="kv"><span>XMP / EXPO</span><b>${rInfo.xmp_active ? badge(L('مفعّل', 'ACTIVE'), 'ok') : badge(L('غير مفعّل', 'OFF'), 'warn')}</b></div></div>`;
     const paintG = g => {
       if (!g || !alive() || !hwBox.isConnected) return;

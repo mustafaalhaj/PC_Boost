@@ -97,14 +97,14 @@ PAGES.push({
         const rows = await safe(api('net_ping'));
         const dnsRes = $('#dns-res', nwBody);
         if (rows && alive() && dnsRes && dnsRes.isConnected) {
-          dnsRes.innerHTML = rows.map((x, idx) => `<div class="kv"><span>${idx === 0 ? '★ ' : ''}${esc(x.name)} (${x.ip})</span><b>${x.ms != null ? x.ms + ' ms' : 'Timeout'}</b></div>`).join('');
+          dnsRes.innerHTML = rows.map((x, idx) => `<div class="kv"><span>${idx === 0 ? '★ ' : ''}${esc(x.name)} (${x.ip})</span><b>${x.ms != null ? x.ms + ' ms' : L('انتهت المهلة', 'Timeout')}</b></div>`).join('');
         }
       });
-      $('#n-flush', nwBody).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('net_action', { action: 'flush' })); r && toast('DNS Cache Flushed ✓'); });
-      $('#n-tcp', nwBody).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('net_action', { action: 'tcp' })); r && toast('TCP/IP Optimized ✓'); });
+      $('#n-flush', nwBody).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('net_action', { action: 'flush' })); r && toast(L('تم مسح كاش DNS ✓', 'DNS Cache Flushed ✓')); });
+      $('#n-tcp', nwBody).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('net_action', { action: 'tcp' })); r && toast(L('تم تحسين TCP/IP ✓', 'TCP/IP Optimized ✓')); });
       $('#n-reset', nwBody).onclick = e => busy(e.currentTarget, async () => {
         if (!await confirmBox(L('إعادة ضبط الشبكة', 'Reset Network'), L('سيتم إعادة ضبط Winsock وTCP/IP (يتطلب إعادة تشغيل الجهاز).', 'Resets Winsock and TCP/IP (reboot recommended).'), { danger: true })) return;
-        const r = await safe(api('net_action', { action: 'reset' })); r && toast('Winsock Reset ✓');
+        const r = await safe(api('net_action', { action: 'reset' })); r && toast(L('تمت إعادة ضبط Winsock ✓', 'Winsock Reset ✓'));
       });
       rise(view);
     };
@@ -130,7 +130,7 @@ PAGES.push({
       if (!alive() || !apBody.isConnected) return;
       apBody.innerHTML = `<div class="tw-list">${items.map(it => `<div class="card tw rise ${it.installed ? 'on' : ''}">
         <div class="tw-main"><h4>${esc(it.title)}</h4><p>${esc(it.desc)}</p>
-        <div class="tw-meta">${badge(it.installed ? L('مثبت', 'INSTALLED') : L('غير مثبت', 'REMOVED'), it.installed ? 'ac' : '')}${badge(it.level)}${it.version ? badge(it.version) : ''}</div></div>
+        <div class="tw-meta">${badge(it.installed ? L('مثبت', 'INSTALLED') : L('غير مثبت', 'REMOVED'), it.installed ? 'ac' : '')}${badge(it.level === 'safe' ? L('آمن', 'Safe') : L('بحذر', 'Caution'), it.level === 'safe' ? 'ok' : 'warn')}${it.version ? badge(it.version) : ''}</div></div>
         <div class="tw-sw">${it.installed
           ? `<button class="btn danger db-rm sm" data-pkg="${esc(it.pkg)}">${ic('trash')} ${L('إزالة', 'Remove')}</button>`
           : `<button class="btn db-rs sm" data-pkg="${esc(it.pkg)}">${ic('undo')} ${L('استعادة', 'Restore')}</button>`}</div>
@@ -172,13 +172,13 @@ PAGES.push({
           <tbody>${rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td class="mono">${esc(r.version)}</td><td class="mono" style="color:var(--ac)">${esc(r.available)}</td><td class="mono cut">${esc(r.id)}</td>
           <td><button class="btn primary sm up-one" data-id="${esc(r.id)}">${ic('download')}</button></td></tr>`).join('')}</tbody></table></div></div>` : emptyState('check', L('جميع البرامج محدّثة!', 'All packages up to date!'));
         $$('.up-one', upList).forEach(b => b.onclick = () => busy(b, async () => {
-          const r = await safe(api('updates_run', { ids: [b.dataset.id] })); if (r && alive()) { toast(r.ok ? 'Updated ✓' : 'Failed', r.ok ? 'ok' : 'err'); scan(); }
+          const r = await safe(api('updates_run', { ids: [b.dataset.id] })); if (r && alive()) { toast(r.ok ? L('تم التحديث ✓', 'Updated ✓') : L('فشل التحديث', 'Failed'), r.ok ? 'ok' : 'err'); scan(); }
         }));
       };
       $('#up-scan', apBody).onclick = e => busy(e.currentTarget, scan);
       $('#up-all', apBody).onclick = e => busy(e.currentTarget, async () => {
         if (!rows.length) return toast(L('لا توجد تحديثات', 'Nothing to update'), 'info');
-        const r = await safe(api('updates_run', { ids: rows.map(x => x.id) })); if (r && alive()) { toast(`${r.ok} updated`); scan(); }
+        const r = await safe(api('updates_run', { ids: rows.map(x => x.id) })); if (r && alive()) { toast(`${L('تم تحديث', 'Updated')} ${r.ok} ✓`); scan(); }
       });
       await scan();
     };
@@ -196,7 +196,7 @@ PAGES.push({
       <div class="grid g2">
         <div class="card rise"><div class="card-h">${ic('gauge', 'live')}<h3>${L('اختبار السرعة الحقيقي (Benchmark)', 'Real Speed Benchmark (128 MB)')}</h3></div>
           <div class="kv"><span>${L('القرص', 'Drive')}</span><select id="bn-drv" class="sel"></select></div>
-          <div class="kv"><span>${L('الوسم', 'Label')}</span><input id="bn-lbl" class="inp" value="${L('اختبار 1.0', 'v1.0 Run')}"></div>
+          <div class="kv"><span>${L('الوسم', 'Label')}</span><input id="bn-lbl" class="inp" value="${L('اختبار 1.0.1', 'v1.0.1 Run')}"></div>
           <div class="act-btns" style="margin-top:12px">
             ${btn(L('بدء اختبار السرعة', 'Run Benchmark'), { icon: 'play', kind: 'primary', id: 'bn-go' })}
             ${btn(L('تصدير تقرير HTML', 'Export HTML Report'), { icon: 'external', id: 'bn-rep' })}
@@ -241,7 +241,11 @@ PAGES.push({
       mtOut.hidden = false;
       if (r.rows) mtOut.textContent = r.rows.map(d => `${d.name} [${d.media}/${d.bus}] — ${d.health}${d.temp != null ? ' • ' + d.temp + '°C' : ''}${d.wear != null ? ' • Wear ' + d.wear + '%' : ''}`).join('\n');
       else mtOut.textContent = r.text || 'OK';
-      toast(action.toUpperCase() + ' ✓');
+      const maintNames = {
+        trim: L('SSD TRIM', 'SSD TRIM'), disk_health: L('فحص صحة الأقراص', 'Disk Health'),
+        sfc: 'SFC /scannow', dism_check: 'DISM CheckHealth', dism_restore: 'DISM RestoreHealth', dism_clean: 'WinSxS Cleanup',
+      };
+      toast((maintNames[action] || action.toUpperCase()) + ' ✓');
     });
     [['mt-trim', 'trim'], ['mt-dsk', 'disk_health'], ['mt-sfc', 'sfc'], ['mt-dc', 'dism_check'], ['mt-dr', 'dism_restore'], ['mt-cl', 'dism_clean']]
       .forEach(([id, act]) => $('#' + id, view).onclick = e => runMaint(act, e.currentTarget));
@@ -343,7 +347,10 @@ PAGES.push({
       <div class="card rise">
         <div class="card-h">${ic('backup')}<h3>${L('الصيانة الأسبوعية التلقائية', 'Weekly Maintenance Scheduler')}</h3></div>
         <p class="muted" id="sc-st" style="margin:6px 0 10px">${sch.exists ? `✔ ${sch.state} • ${L('القادم:', 'Next:')} ${sch.next}` : L('غير مفعّلة (تنظيف كاش + SSD TRIM أسبوعياً).', 'Not scheduled (weekly temp clean + SSD TRIM).')}</p>
-        <div class="toolbar"><select id="sc-day" class="sel">${['FRI', 'SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU'].map(d => `<option>${d}</option>`).join('')}</select>
+        <div class="toolbar"><select id="sc-day" class="sel">${[
+            ['FRI', L('الجمعة', 'Friday')], ['SAT', L('السبت', 'Saturday')], ['SUN', L('الأحد', 'Sunday')],
+            ['MON', L('الاثنين', 'Monday')], ['TUE', L('الثلاثاء', 'Tuesday')], ['WED', L('الأربعاء', 'Wednesday')], ['THU', L('الخميس', 'Thursday')],
+          ].map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join('')}</select>
           <select id="sc-tm" class="sel"><option>03:00</option><option>04:00</option><option>12:00</option><option>20:00</option></select>
           ${btn(L('تفعيل', 'Enable'), { icon: 'check', kind: 'primary', id: 'sc-on' })}
           ${btn(L('إيقاف', 'Disable'), { id: 'sc-off' })}
@@ -382,7 +389,7 @@ PAGES.push({
     $('#s-tray').onchange = e => safe(api('save_settings', { minimize_to_tray: e.target.checked }));
     $('#s-boot').onchange = async e => {
       const r = await safe(api('autostart', { enabled: e.target.checked }));
-      if (!r) e.target.checked = !e.target.checked; else toast(r.enabled ? 'Auto-start ON ✓' : 'Auto-start OFF');
+      if (!r) e.target.checked = !e.target.checked; else toast(r.enabled ? L('التشغيل التلقائي مفعّل ✓', 'Auto-start ON ✓') : L('تم إيقاف التشغيل التلقائي', 'Auto-start OFF'));
     };
     $('#s-aupd').onchange = async e => {
       const r = await safe(api('save_settings', { auto_update_enabled: e.target.checked }));
@@ -416,7 +423,7 @@ PAGES.push({
       if (r) toast(L('تم حفظ الإعدادات ✓', 'Settings saved ✓'));
     });
     $('#sc-on').onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('sched', { action: 'enable', day: $('#sc-day').value, time: $('#sc-tm').value })); r && toast(r.msg); });
-    $('#sc-off').onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('sched', { action: 'disable' })); r && toast('Disabled'); });
+    $('#sc-off').onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('sched', { action: 'disable' })); r && toast(L('تم إيقاف الجدولة', 'Schedule disabled')); });
     $('#sc-run').onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('sched', { action: 'run' })); r && toast(`${L('تم تحرير', 'Freed')} ${fmtSize(r.freed)}`); });
     $('#s-ig').onclick = () => api('open_external', { url: st.instagram });
     $('#s-guide').onclick = () => safe(api('guide'));

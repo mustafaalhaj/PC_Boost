@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "build": 1,
+  "version": "1.0.1",
+  "build": 2,
   "branch": "main",
-  "notes": "PC Boost v1.0.0 — Automated Boot Startup, Safe GitHub Boot-Only Auto-Update & Full Interactive Guide",
+  "notes": "PC Boost v1.0.1 — Full AR/EN/FR localization overhaul (zero language mixing/overlap), RTL/LTR bidi fixes, localized HTML reports, and bundled portable Python 3.12 runtime",
   "min_python": "3.10"
 }

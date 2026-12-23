@@ -1,4 +1,4 @@
-"""Complete English translation table for PC Boost UI, tweaks, modes, cleaner, and debloater."""
+"""Complete English translation table for PC Boost UI, tweaks, modes, cleaner, debloater, errors, and logs."""
 from __future__ import annotations
 
 import re
@@ -77,7 +77,7 @@ EXACT: dict[str, str] = {
     "✖ إغلاق العملية": "✖ Kill Process",
     "🔄 تحديث القواعد": "🔄 Refresh Rules",
     "✔ رفع الحظر عن المحدد": "✔ Unblock Selected",
-    "🔍 فحص التحديثات": "🔍 Check Updates",
+    "🔍 فحص التحديثات": "🔍 Check for Updates",
     "⬇ تحديث المحدد": "⬇ Update Selected",
     "⚡ تحديث الكل": "⚡ Update All",
     "🔄 تحديث القراءات": "🔄 Refresh Sensors",
@@ -89,7 +89,6 @@ EXACT: dict[str, str] = {
     "المظهر:": "Theme:",
     "اللغة:": "Language:",
     "   |   اللغة:": "   |   Language:",
-    "🔍 فحص التحديثات": "🔍 Check for Updates",
 
     # ---- Page headers & subtitles ----
     "لوحة التحليل": "Dashboard",
@@ -174,65 +173,15 @@ EXACT: dict[str, str] = {
     "☁ تحديثات GitHub": "☁ GitHub Updates",
     "اختر قرصاً أو مجلداً لبدء الفحص.": "Choose a drive or folder to start scanning.",
 
-    # ---- Notebook tabs ----
-    "  📁 أكبر المجلدات (انقر مرتين للدخول)  ": "  📁 Largest Folders (double-click to open)  ",
-    "  📄 أكبر 50 ملفاً  ": "  📄 Top 50 Largest Files  ",
-    "  🌐 البرامج المتصلة الآن  ": "  🌐 Active Network Connections  ",
-    "  🚫 المحظورة في الجدار الناري  ": "  🚫 Firewall Blocked Rules  ",
-
-    # ---- Table column headings ----
-    "البرنامج": "Program",
-    "النوع": "Type",
-    "الذاكرة": "Memory",
-    "المعالج": "CPU",
-    "المسار": "Path",
-    "الاسم": "Name",
-    "الحالة": "Status",
-    "المصدر": "Source",
-    "الأمر": "Command",
-    "التعديل": "Tweak",
-    "تاريخ التطبيق": "Applied At",
-    "عدد التغييرات": "Changes",
-    "المعرّف": "ID",
-    "المجلد": "Folder",
-    "الحجم": "Size",
-    "النسبة": "Share",
-    "عدد الملفات": "Files",
-    "الملف": "File",
-    "المسار الكامل": "Full Path",
-    "التطبيق": "App",
-    "الأمان": "Safety",
-    "الوصف": "Description",
-    "اسم الحزمة": "Package",
-    "القرص": "Drive",
-    "الصحة": "Health",
-    "الحرارة": "Temp",
-    "التآكل": "Wear",
-    "ساعات العمل": "Power-On Hrs",
-    "اتصالات نشطة": "Active",
-    "الإجمالي": "Total",
-    "المنافذ": "Ports",
-    "عناوين IP البعيدة": "Remote IPs",
-    "اسم القاعدة": "Rule Name",
-    "الاتجاه": "Direction",
-    "البرنامج المحظور": "Blocked Program",
-    "الإصدار الحالي": "Installed",
-    "الإصدار الأحدث": "Available",
-    "المعرّف (ID)": "Package ID",
-    "المنفذ": "Slot",
-    "السعة": "Capacity",
-    "السرعة الفعلية": "Clock Speed",
-    "الشركة": "Manufacturer",
-    "الموديل": "Part Number",
-    "حالة XMP": "XMP Status",
-
-    # ---- Status values ----
+    # ---- Status values & Power plans ----
     "✔ مطبّق": "✔ Applied",
     "غير مطبّق": "Not applied",
     "غير متوفر": "Unavailable",
     "نظيف": "Clean",
     "مفعّل": "Enabled",
     "معطّل": "Disabled",
+    "غير مفعّلة": "Not scheduled",
+    "لم تعمل بعد": "Never run yet",
     "مثبت": "Installed",
     "غير مثبت": "Not installed",
     "آمن تماماً": "Safe",
@@ -241,11 +190,84 @@ EXACT: dict[str, str] = {
     "قد يكون XMP غير مفعّل في BIOS": "XMP may be disabled in BIOS",
     "السرعة الأساسية (تحقق من XMP/EXPO)": "Base speed (check XMP/EXPO)",
     "تلقائي من الراوتر": "Automatic (DHCP)",
+    "تلقائي (DHCP)": "Automatic (DHCP)",
+    "يعمل على البطارية": "On Battery",
+    "موصول بالشاحن": "Plugged In",
+    "مشحونة بالكامل": "Fully Charged",
+    "جاري الشحن": "Charging",
+    "متصلة": "Connected",
+    "متوازن": "Balanced",
+    "أداء عالٍ": "High Performance",
+    "الأداء العالي": "High Performance",
+    "الأداء الفائق": "Ultimate Performance",
+    "توفير الطاقة": "Power Saver",
+    "ممتاز": "Excellent",
+    "جيد جداً": "Very Good",
+    "متوسط — يحتاج تحسين": "Fair — Needs Boost",
+    "ضعيف — يحتاج تسريع": "Low — Boost Needed",
+    "مساحة الأقراص": "Disk Space",
+    "نظافة الملفات المؤقتة": "Temp / Cache Cleanliness",
+    "بدء التشغيل والطاقة": "Startup & Power Plan",
+    "التحسين واستقرار النظام": "Optimization & Uptime",
+
+    # ---- Startup sources ----
+    "المستخدم الحالي": "Current User",
+    "كل المستخدمين": "All Users",
+    "كل المستخدمين (32-bit)": "All Users (32-bit)",
+    "مجلد بدء التشغيل": "Startup Folder",
+    "مجلد بدء التشغيل (الكل)": "Startup Folder (All Users)",
+
+    # ---- Focus priorities ----
+    "منخفض جداً": "Idle / Very Low",
+    "أقل من العادي": "Below Normal",
+    "عادي": "Normal",
+    "فوق العادي": "Above Normal",
+    "عالي": "High",
+    "عالي (موصى به)": "High (Recommended)",
+    "الوقت الحقيقي": "Realtime",
+    "الوقت الحقيقي (للمحترفين)": "Realtime (Pro)",
+
+    # ---- Process groups & kinds ----
+    "Java / Gradle / إضافات المحرر": "Java / Gradle / IDE Extensions",
+    "إغلاقها يوقف ميزات Java في المحرر وبناء Gradle حتى تعيد فتحها.":
+        "Closing stops IDE Java features and Gradle daemons until you reopen them.",
+    "يوقف التحميلات الجارية.": "Stops active torrent downloads.",
+    "يوقف المزامنة حتى تعيد تشغيل OneDrive أو تعيد تشغيل الجهاز.":
+        "Pauses cloud sync until you start OneDrive again or reboot.",
+    "يغلق Steam.": "Closes Steam client and helpers.",
+    "تستخدمه برامج كثيرة لعرض واجهاتها؛ إغلاقه قد يغلق تلك الواجهات.":
+        "Used by many apps for embedded UIs; closing may close those views.",
+    "Android Studio / المحاكي": "Android Studio / Emulator",
+    "احفظ عملك قبل الإغلاق.": "Save your work before closing.",
+    "خادم Gradle (بناء مشاريع Android/Java)": "Gradle Daemon (Android/Java builds)",
+    "خادم Kotlin": "Kotlin Daemon",
+    "خادم لغة Java (إضافة المحرر)": "Java Language Server (IDE extension)",
+    "Java من Android Studio": "Android Studio Java",
+
+    # ---- DNS presets ----
+    "Cloudflare (الأسرع والأكثر خصوصية)": "Cloudflare (Fastest & Private)",
+    "Google DNS (سريع ومستقر)": "Google DNS (Fast & Reliable)",
+    "Quad9 (حماية من المواقع الضارة)": "Quad9 (Malware Protection)",
+    "AdGuard DNS (يحجب الإعلانات)": "AdGuard DNS (Ad Blocking)",
+    "تلقائي من الراوتر (DHCP الافتراضي)": "Automatic from Router (Default DHCP)",
+
+    # ---- Disk Analyzer categories ----
+    "فيديو": "Video",
+    "أرشيف ومضغوط": "Archives & Compressed",
+    "برامج وأنظمة (ISO/EXE/APK)": "Apps & Images (ISO/EXE/APK)",
+    "صور وتصميم": "Images & Design",
+    "صوتيات": "Audio",
+    "مستندات وكتب": "Documents & Books",
+    "أخرى": "Other",
+    "(ملفات مباشرة في المجلد)": "(Files directly in folder)",
 
     # ---- Modes ----
+    "وضع الأداء الأقصى (الحزمة الآمنة)": "Max Performance Mode (Safe Pack)",
+    "وضع التيربو الاحترافي 🔥 (Extreme Pro)": "Extreme Turbo Pro Mode 🔥",
+    "وضع الألعاب": "Gaming Mode",
     "وضع النسخ السريع": "Fast Copy Mode",
     "مصمم خصيصاً لتسريع نسخ ونقل الملفات الكبيرة (خصوصاً إلى سطح المكتب).":
-        "Designed to speed up large file transfers (especially to OneDrive Desktop).",
+        "Designed to speed up large file transfers (especially to Desktop).",
     "وضع النسخ ونقل الملفات السريع (Fast Copy)": "Fast Copy Pro Mode",
     "مصمم خصيصاً لتسريع نسخ ونقل الملفات الضخمة والألعاب والمشاريع (خصوصاً إلى سطح المكتب).":
         "Engineered to maximize large file & game copy speeds (especially to Desktop/drives).",
@@ -264,16 +286,6 @@ EXACT: dict[str, str] = {
     "وضع التيربو الاحترافي الخارق 🔥 (Extreme Turbo)": "Extreme Turbo Overclock 🔥 (Max + 100% Fans)",
     "الأقوى إطلاقاً: يفعل كل قوة الجهاز — جميع التويكات + كسر السرعة + قفل بوست الكرت + خيار المراوح 100%.":
         "Strongest overall: engages ALL Extreme tweaks + Overclock Engine + GPU boost clock lock + 100% Fan cooling.",
-    "تفعيل التيربو الهجومي والتبريد النشط للمعالج (Aggressive + Active Cooling)":
-        "CPU Aggressive Turbo Boost + Active Fan Cooling Policy",
-    "منع خمول أقراص NVMe وSSD (Disk Idle Off)": "Disable NVMe / SSD Idle Sleep",
-    "إيقاف Prefetch/Superfetch لأقراص NVMe/SSD": "Disable Prefetch / Superfetch for NVMe/SSD",
-    "تسريع بروتوكول TCP/IP والمنافذ للألعاب والتحميل (TCP Pro)":
-        "TCP/IP Pro Optimization (Tcp1323 + SACK + MaxUserPort)",
-    "رفع أولوية مؤقت النظام الحقيقي (IRQ8 Priority)": "High Real-Time System Timer IRQ8 Priority",
-    "زيادة مهلة استقرار تعريف كرت الشاشة (TdrDelay 10s)": "GPU Stability Buffer (TdrDelay 10s)",
-    "أقصى تثبيت وصعود للتيربو على المعالج (IdealAggressive + Turbo Hold)":
-        "CPU IdealAggressive Turbo Hold & Peak Clock Ramp (PERFINCPOL=3 + Unpark P/E)",
     "تفعيل خطة الطاقة «الأداء الفائق» وتسريع الواجهة والقوائم والإقلاع":
         "Activate High/Ultimate Power Plan, fast UI menus & zero startup delay",
     "تفعيل وضع الألعاب وإيقاف Game DVR ومنع الإعلانات والبحث الشبكي في ابدأ":
@@ -294,16 +306,46 @@ EXACT: dict[str, str] = {
         "Disable telemetry scheduled tasks, Windows Update P2P & flush RAM",
     "لا يرفع حرارة الخمول — مناسب للاستخدام اليومي الدائم مع تراجع كامل":
         "Zero idle heat increase — ideal for everyday use with full rollback",
-    "لا توجد مشاكل واضحة. النظام في حالة جيدة.": "All clear — no issues detected. System is healthy.",
-    "وضع الألعاب": "Gaming Mode",
-    "يوجّه موارد المعالج والذاكرة والقرص للعبة ويوقف المشتتات في الخلفية.":
-        "Focuses CPU, RAM and disk resources on your game and pauses background distractions.",
-    "وضع الأداء الأقصى (الحزمة الآمنة)": "Max Performance Mode (Safe Pack)",
-    "يطبّق أفضل التويكات الآمنة المستحسنة دفعة واحدة مع نسخة احتياطية كاملة.":
-        "Applies the recommended safe tweaks in one click with a full backup.",
-    "وضع التيربو الاحترافي 🔥 (Extreme Pro)": "Extreme Turbo Pro Mode 🔥",
-    "أقوى حزمة أداء وزمن استجابة في الأداة — تطلق كامل قوة المعالج والقرص والرسوميات مع تراجع كامل.":
-        "Strongest performance & low-latency pack — unlocks full CPU, GPU, storage & network speed (fully reversible).",
+    "إيقاف OneDrive مؤقتاً حتى لا يزاحم النسخ بالرفع السحابي":
+        "Temporarily pause OneDrive so cloud uploads don't compete with file copies",
+    "إغلاق برامج التورنت (uTorrent / qBittorrent) لتفريغ عرض نطاق القرص":
+        "Close torrent clients (uTorrent / qBittorrent) to free disk bandwidth",
+    "توسيع كاش NTFS ومنع خمول USB وإيقاف الفهرسة WSearch مؤقتاً (عند صلاحية المسؤول)":
+        "Expand NTFS cache, disable USB suspend & pause WSearch indexing (Admin)",
+    "تحرير الذاكرة (RAM + Standby) لتسريع التخزين المؤقت للنسخ":
+        "Flush RAM & Standby memory to speed up file transfer caching",
+    "زر «إلغاء الوضع» يعيد تشغيل OneDrive والفهرسة وكل الإعدادات تلقائياً":
+        "'Revert' automatically restarts OneDrive, WSearch & restores all settings",
+    "المعالج: خطة الأداء الفائق + Turbo Aggressive + EPP=0 + فك ركن الأنوية P+E":
+        "CPU: Ultimate Power Plan + Turbo Aggressive + EPP=0 + Unpark P+E cores",
+    "الرسوميات: GPU MSI High + HAGS + PCIe ASPM Off + MMCSS Max + إيقاف MPO":
+        "Graphics: GPU MSI High + HAGS + PCIe ASPM Off + MMCSS Max + MPO Off",
+    "التحكم والشبكة: ماوس Raw 1:1 + تعطيل Nagle + TCP Pro + إيقاف توفير طاقة NIC/USB":
+        "Input & Net: Raw 1:1 mouse + Nagle Off + TCP Pro + NIC/USB power save Off",
+    "النظام: مؤقت النواة الدقيق 0.5ms + إيقاف Game DVR + إيقاف OneDrive وGradle + تفريغ RAM":
+        "System: 0.5ms Kernel Timer + Game DVR Off + pause OneDrive/Gradle + RAM flush",
+    "زر «إلغاء الوضع» يعيد خطة الطاقة والمؤقت وOneDrive وكل الإعدادات":
+        "'Revert' restores Power Plan, 0.5ms timer, OneDrive & all settings",
+    "تدمج الحزمة الآمنة + المتوسطة + الألعاب + جميع تعديلات SSD وTCP Pro":
+        "Combines Safe + Balanced + Gaming + all SSD & TCP Pro optimizations",
+    "تحسين الذاكرة والنواة (NoPagingExecutive + IoPageLockLimit 128MB + NVMe NoIdle)":
+        "Kernel & Memory: NoPagingExecutive + IoPageLockLimit 128MB + NVMe NoIdle",
+    "استقرار تعريف الرسوميات (TdrDelay 10s + GPU MSI High + HAGS + ASPM Off)":
+        "GPU stability: TdrDelay 10s + GPU MSI High + HAGS + ASPM Off",
+    "تشغيل مؤقت النواة الدقيق 0.5ms + تفريغ RAM الكامل + إيقاف Gradle":
+        "Engage 0.5ms Kernel Timer + full RAM flush + stop Gradle daemons",
+    "نسخة احتياطية كاملة — وزر «إلغاء الوضع» يعيد الجهاز كما كان تماماً":
+        "Full backup included — 'Revert' restores your PC to its exact prior state",
+    "يشغّل جميع تعديلات الأداء القصوى (بما فيها منع خمول CPU C-States Off + IRQ8 + Disable Memory Compression)":
+        "Enables maximum system tweaks (CPU C-States Off + IRQ8 + Memory Compression Off)",
+    "يفعّل محرك كسر السرعة: Turbo Aggressive + قفل تردد بوست كرت NVIDIA + رفع حد الطاقة":
+        "Engages OC engine: Turbo Aggressive + NVIDIA boost clock lock + power headroom",
+    "تفعيل التبريد الأقصى (مراوح كرت الشاشة 100% + Active Cooling) للسيطرة الكاملة على الحرارة":
+        "Engages Max Cooling (100% GPU fans + Active System Cooling) for peak thermals",
+    "مؤقت النواة 0.5ms + إيقاف المشتتات (OneDrive / Torrent / Gradle) + تفريغ RAM":
+        "0.5ms Kernel Timer + pause distractors (OneDrive / Torrent / Gradle) + RAM flush",
+    "زر «إلغاء الوضع» يفك كسر السرعة ويعيد المراوح Auto والمؤقت وكل التعديلات فوراً":
+        "'Revert' unlocks clocks, restores Auto fans, 0.5ms timer & all tweaks instantly",
 
     # ---- Cleaner targets ----
     "الملفات المؤقتة للمستخدم": "User Temp Files",
@@ -331,6 +373,57 @@ EXACT: dict[str, str] = {
     "ملفات سجل خوادم Gradle (لا يحذف ذاكرة المكتبات).": "Gradle daemon .out.log files (keeps dependency cache).",
     "سلة المحذوفات": "Recycle Bin",
     "يفرغ سلة المحذوفات على كل الأقراص نهائياً.": "Permanently empties the Recycle Bin on all drives.",
+
+    # ---- Debloater apps (titles & descriptions) ----
+    "أخبار Microsoft (Bing News)": "Microsoft News (Bing News)",
+    "تطبيق الأخبار الافتراضي.": "Preinstalled Windows news app.",
+    "الطقس (Bing Weather)": "Microsoft Weather (Bing Weather)",
+    "تطبيق الطقس الافتراضي.": "Preinstalled Windows weather app.",
+    "بحث Bing": "Bing Search",
+    "مكون بحث Bing الإضافي.": "Additional Bing web search extension.",
+    "محرر فيديو سحابي مثبت مسبقاً.": "Preinstalled cloud video editor.",
+    "ألعاب Solitaire": "Microsoft Solitaire Collection",
+    "مجموعة ألعاب الورق المثبتة مسبقاً.": "Preinstalled card games bundle.",
+    "مركز الملاحظات (Feedback Hub)": "Windows Feedback Hub",
+    "تطبيق إرسال الملاحظات لـ Microsoft.": "App for submitting feedback to Microsoft.",
+    "الحصول على مساعدة (Get Help)": "Microsoft Get Help",
+    "تطبيق الدعم التلقائي.": "Automated Microsoft support assistant.",
+    "النصائح (Tips / Get Started)": "Windows Tips (Get Started)",
+    "جولة تعليمية لنظام Windows.": "Introductory Windows walkthrough app.",
+    "الخرائط (Maps)": "Windows Maps",
+    "تطبيق خرائط Windows.": "Built-in Windows Maps application.",
+    "الأشخاص (People)": "Microsoft People",
+    "جهات الاتصال القديمة.": "Legacy Windows contacts app.",
+    "أداة أتمتة مكتبية من Microsoft.": "Microsoft desktop workflow automation tool.",
+    "المساعدة السريعة (Quick Assist)": "Microsoft Quick Assist",
+    "أداة دعم عن بعد من Microsoft.": "Microsoft remote assistance utility.",
+    "تطبيق Microsoft 365 (Office Hub)": "Microsoft 365 (Office Hub)",
+    "اختصار ترويجي لحزمة Office السحابية.": "Promotional shortcut for cloud Office apps.",
+    "المساعد الصوتي القديم.": "Legacy Cortana voice assistant.",
+    "تطبيق قوائم المهام.": "Task & to-do list app.",
+    "الأفلام والتلفاز": "Movies & TV",
+    "مشغل الفيديو القديم.": "Legacy Windows video player.",
+    "مشغل الوسائط (Groove / Media Player)": "Media Player (Groove / Windows Media)",
+    "لا تزله إذا كنت تستخدم مشغل Windows الافتراضي.": "Keep it if you use the default Windows media player.",
+    "رابط الهاتف (Phone Link)": "Phone Link",
+    "يربط هاتف Android بالحاسوب؛ أزله إن لم تستخدمه.": "Links your Android/iPhone to PC; remove if unused.",
+    "تطبيق Copilot": "Copilot App",
+    "مساعد Microsoft الذكي المثبت كتطبيق.": "Standalone Microsoft Copilot AI assistant app.",
+    "لوحة مطورين إضافية من Microsoft.": "Optional Microsoft developer dashboard.",
+    "Outlook الجديد": "New Outlook for Windows",
+    "عميل بريد الويب الجديد من Microsoft.": "Microsoft's web-based Outlook mail client.",
+    "Microsoft Teams (النسخة المنزلية)": "Microsoft Teams (Personal)",
+    "تطبيق المحادثة المدمج في Windows 11.": "Built-in Windows 11 personal chat client.",
+    "تطبيق Xbox القديم": "Legacy Xbox Companion App",
+    "أزله فقط إن لم تلعب ألعاب Xbox/Game Pass.": "Remove only if you don't play Xbox/Game Pass titles.",
+    "تطبيق Xbox": "Xbox App (Game Pass)",
+    "تطبيق Xbox Game Pass — لا تزله إذا كنت تستخدم Game Pass.": "Xbox Game Pass launcher — keep if you use Game Pass.",
+    "شريط ألعاب Xbox (Game Bar)": "Xbox Game Bar",
+    "لا تزله إذا كنت تستخدم اختصار Win+G.": "Keep it if you use the Win+G overlay shortcut.",
+    "مسجل الصوت": "Sound Recorder",
+    "تطبيق تسجيل الصوت الافتراضي.": "Built-in Windows audio recorder.",
+    "الملاحظات الملصقة (Sticky Notes)": "Microsoft Sticky Notes",
+    "تطبيق الملاحظات الصغيرة على سطح المكتب.": "Desktop sticky notes app.",
 
     # ---- Tweaks titles ----
     "خطة طاقة «الأداء الفائق»": "Ultimate / High Performance Power Plan",
@@ -371,15 +464,16 @@ EXACT: dict[str, str] = {
     "أولوية عالية لمقاطعات كرت الشاشة (GPU MSI High Priority)": "GPU MSI High Interrupt Priority",
     "تخصيص جدولة المعالج الكاملة للألعاب (SystemResponsiveness 0)": "Full Scheduler Priority for Games (SystemResponsiveness 0)",
     "رفع حد قفل صفحات الذاكرة للإدخال/الإخراج (IoPageLockLimit)": "Raise RAM I/O Page Lock Limit (128 MB)",
-    "⚡ كسر السرعة الآمن وتعزيز العتاد (CPU / RAM / GPU)": "⚡ Safe Overclock & Hardware Boost (CPU / RAM / GPU)",
-    "⚡ تفعيل تعزيز CPU / RAM / GPU": "⚡ Enable CPU / RAM / GPU Boost",
-    "↩ إيقاف تعزيز CPU / RAM / GPU": "↩ Revert CPU / RAM / GPU Boost",
-    "فحص تلقائي للعتاد: يرفع الأداء ضمن الحدود الآمنة مع تراجع كامل لأي تعديل.": "Auto hardware scan: applies safe boosts with full revert.",
-    "المعالج: Turbo Aggressive + EPP=0 + فك الأنوية P+E": "CPU: Aggressive Turbo + EPP=0 + Unpark P+E Cores",
-    "المعالج (احترافي): منع الخمول وتثبيت التردد (C-States Off — يرفع حرارة الخمول)": "CPU (Pro): Disable Idle / Lock Clocks (C-States Off — warmer idle)",
-    "الرامات: تسريع التدفق والكاش (NoPaging + IoPageLockLimit + NTFS)": "RAM: Throughput & Cache Tuning (NoPaging + IoPageLockLimit + NTFS)",
-    "كرت الشاشة: MSI High + HAGS + PCIe ASPM Off + رفع حد الطاقة (إن توفر)": "GPU: MSI High + HAGS + PCIe ASPM Off + Power Limit (if supported)",
-    "كرت الشاشة (احترافي NVIDIA): تثبيت بوست النواة والذاكرة أثناء اللعب (Lock Boost Clocks)": "GPU (Pro NVIDIA): Lock Core & Memory Boost Clocks",
+    "تفعيل التيربو الهجومي والتبريد النشط للمعالج (Aggressive + Active Cooling)":
+        "CPU Aggressive Turbo Boost + Active Fan Cooling Policy",
+    "منع خمول أقراص NVMe وSSD (Disk Idle Off)": "Disable NVMe / SSD Idle Sleep",
+    "إيقاف Prefetch/Superfetch لأقراص NVMe/SSD": "Disable Prefetch / Superfetch for NVMe/SSD",
+    "تسريع بروتوكول TCP/IP والمنافذ للألعاب والتحميل (TCP Pro)":
+        "TCP/IP Pro Optimization (Tcp1323 + SACK + MaxUserPort)",
+    "رفع أولوية مؤقت النظام الحقيقي (IRQ8 Priority)": "High Real-Time System Timer IRQ8 Priority",
+    "زيادة مهلة استقرار تعريف كرت الشاشة (TdrDelay 10s)": "GPU Stability Buffer (TdrDelay 10s)",
+    "أقصى تثبيت وصعود للتيربو على المعالج (IdealAggressive + Turbo Hold)":
+        "CPU IdealAggressive Turbo Hold & Peak Clock Ramp (PERFINCPOL=3 + Unpark P/E)",
     "إيقاف معرّف الإعلانات": "Disable Advertising ID",
     "إيقاف التجارب المخصصة": "Disable Tailored Experiences",
     "إيقاف الاقتراحات والإعلانات في Windows": "Disable Windows Suggestions & Ads",
@@ -404,85 +498,7 @@ EXACT: dict[str, str] = {
     "خدمات Xbox": "Xbox Services",
     "خدمة تحديد الموقع (lfsvc)": "Geolocation Service (lfsvc)",
 
-    # ---- Focus page ----
-    "🔥 وضع تركيز الطاقة (تطبيق واحد)": "🔥 App Focus Mode (Single App)",
-    "وجّه موارد المعالج والقرص والذاكرة لتطبيق واحد مهم — مع استعادة تلقائية عند الإغلاق.":
-        "Dedicate CPU, I/O, RAM, and power plan resources to one selected app with auto-revert.",
-    "🔥 تفعيل التركيز على التطبيق المحدد": "🔥 Focus Selected App",
-    "إظهار التطبيقات ذات النوافذ فقط": "Windowed apps only",
-    "استعادة تلقائية عند إغلاق التطبيق": "Auto-revert when app closes",
-
-    # ---- v4.0 Benchmark, Health Score, Duplicates & Scheduler ----
-    "درجة صحة الجهاز واختبار السرعة (Benchmark)": "PC Health Score & Speed Benchmark",
-    "احصل على تقييم شامل لصحة جهازك (0–100)، وقِس سرعة القرص والمعالج الحقيقية للمقارنة قبل وبعد التحسين، وصدّر تقريراً احترافياً.":
-        "Get a 0–100 PC Health Score, run real Disk & CPU benchmarks (Before vs After), and export a full HTML report.",
-    "🔄 تحديث التقييم": "🔄 Refresh Score",
-    "📄 تصدير تقرير فحص شامل (HTML)": "📄 Export Full HTML Report",
-    "⏱ اختبار السرعة الحقيقي (قبل / بعد التحسين)": "⏱ Real Speed Benchmark (Before / After)",
-    "القرص:": "Drive:",
-    "الوسم:": "Label:",
-    "⚡ بدء اختبار السرعة (128 MB)": "⚡ Run Speed Benchmark (128 MB)",
-    "يقيس سرعة الكتابة والقراءة المتتابعة، وسرعة نسخ 300 ملف صغير، وأداء المعالج متعدد الأنوية.":
-        "Measures sequential write/read, 300 small-file copy speed, and multi-core CPU throughput.",
-    "📊 سجل المقارنة (قبل / بعد)": "📊 Comparison History (Before / After)",
-    "التاريخ": "Date",
-    "الوسم": "Label",
-    "كتابة (MB/s)": "Write (MB/s)",
-    "قراءة (MB/s)": "Read (MB/s)",
-    "ملفات صغيرة/ث": "Small Files/s",
-    "نقاط المعالج": "CPU Score",
-    "ممتاز": "Excellent",
-    "جيد جداً": "Very Good",
-    "متوسط — يحتاج تحسين": "Fair — Needs Boost",
-    "ضعيف — يحتاج تسريع": "Low — Boost Needed",
-    "مساحة الأقراص": "Disk Space",
-    "نظافة الملفات المؤقتة": "Temp / Cache Cleanliness",
-    "بدء التشغيل والطاقة": "Startup & Power Plan",
-    "التحسين واستقرار النظام": "Optimization & Uptime",
-    "مكتشف الملفات المكررة (Duplicate Finder)": "Duplicate File Finder (SHA-256)",
-    "يبحث عن الملفات المتطابقة تماماً (SHA-256) لتفريغ المساحة المهدرة. يبقي دائماً على نسخة أصلية وينقل المكررات لسلة المحذوفات فقط.":
-        "Finds exact byte-for-byte duplicates via SHA-256. Always keeps an original and moves extras safely to Recycle Bin.",
-    "📂 اختر مجلداً للفحص...": "📂 Choose Folder to Scan...",
-    "📥 التنزيلات": "📥 Downloads",
-    "الحد الأدنى:": "Min Size:",
-    "☑ تحديد النسخ الزائدة (إبقاء نسخة أصلية)": "☑ Select Extra Copies (Keep Originals)",
-    "📂 إظهار في المستكشف": "📂 Show in Explorer",
-    "🗑 نقل المحدد لسلة المحذوفات": "🗑 Move Selected to Recycle Bin",
-    "اختر مجلداً أو قرصاً لبدء البحث عن الملفات المكررة.": "Choose a folder or drive to scan for duplicates.",
-    "المجموعة": "Group",
-    "اسم الملف": "File Name",
-    "أصلي (يُبقى)": "Original (Keep)",
-    "نسخة مكررة": "Duplicate",
-    "⏰ جدول الصيانة التلقائية الأسبوعية (تنظيف كاش + SSD TRIM)": "⏰ Weekly Auto Maintenance Scheduler (Cache Clean + SSD TRIM)",
-    "اليوم:": "Day:",
-    "الساعة:": "Time:",
-    "✔ تفعيل الجدولة الأسبوعية": "✔ Enable Weekly Schedule",
-    "⛔ إيقاف الجدولة": "⛔ Disable Schedule",
-    "▶ تشغيل الصيانة الآن": "▶ Run Maintenance Now",
-    "👨‍💻 عن المطوّر (Developer)": "👨‍💻 About Developer",
-    "إيقاف OneDrive مؤقتاً حتى لا يزاحم النسخ بالرفع السحابي": "Temporarily pause OneDrive so cloud uploads don't compete with file copies",
-    "إغلاق برامج التورنت (uTorrent / qBittorrent) لتفريغ عرض نطاق القرص": "Close torrent clients (uTorrent / qBittorrent) to free disk bandwidth",
-    "توسيع كاش NTFS ومنع خمول USB وإيقاف الفهرسة WSearch مؤقتاً (عند صلاحية المسؤول)": "Expand NTFS cache, disable USB suspend & pause WSearch indexing (Admin)",
-    "تحرير الذاكرة (RAM + Standby) لتسريع التخزين المؤقت للنسخ": "Flush RAM & Standby memory to speed up file transfer caching",
-    "زر «إلغاء الوضع» يعيد تشغيل OneDrive والفهرسة وكل الإعدادات تلقائياً": "'Revert' automatically restarts OneDrive, WSearch & restores all settings",
-    "المعالج: خطة الأداء الفائق + Turbo Aggressive + EPP=0 + فك ركن الأنوية P+E": "CPU: Ultimate Power Plan + Turbo Aggressive + EPP=0 + Unpark P+E cores",
-    "الرسوميات: GPU MSI High + HAGS + PCIe ASPM Off + MMCSS Max + إيقاف MPO": "Graphics: GPU MSI High + HAGS + PCIe ASPM Off + MMCSS Max + MPO Off",
-    "التحكم والشبكة: ماوس Raw 1:1 + تعطيل Nagle + TCP Pro + إيقاف توفير طاقة NIC/USB": "Input & Net: Raw 1:1 mouse + Nagle Off + TCP Pro + NIC/USB power save Off",
-    "النظام: مؤقت النواة الدقيق 0.5ms + إيقاف Game DVR + إيقاف OneDrive وGradle + تفريغ RAM": "System: 0.5ms Kernel Timer + Game DVR Off + pause OneDrive/Gradle + RAM flush",
-    "زر «إلغاء الوضع» يعيد خطة الطاقة والمؤقت وOneDrive وكل الإعدادات": "'Revert' restores Power Plan, 0.5ms timer, OneDrive & all settings",
-    "تدمج الحزمة الآمنة + المتوسطة + الألعاب + جميع تعديلات SSD وTCP Pro": "Combines Safe + Balanced + Gaming + all SSD & TCP Pro optimizations",
-    "تحسين الذاكرة والنواة (NoPagingExecutive + IoPageLockLimit 128MB + NVMe NoIdle)": "Kernel & Memory: NoPagingExecutive + IoPageLockLimit 128MB + NVMe NoIdle",
-    "استقرار تعريف الرسوميات (TdrDelay 10s + GPU MSI High + HAGS + ASPM Off)": "GPU stability: TdrDelay 10s + GPU MSI High + HAGS + ASPM Off",
-    "تشغيل مؤقت النواة الدقيق 0.5ms + تفريغ RAM الكامل + إيقاف Gradle": "Engage 0.5ms Kernel Timer + full RAM flush + stop Gradle daemons",
-    "نسخة احتياطية كاملة — وزر «إلغاء الوضع» يعيد الجهاز كما كان تماماً": "Full backup included — 'Revert' restores your PC to its exact prior state",
-    "يشغّل جميع تعديلات الأداء القصوى (بما فيها منع خمول CPU C-States Off + IRQ8 + Disable Memory Compression)": "Enables maximum system tweaks (CPU C-States Off + IRQ8 + Memory Compression Off)",
-    "يفعّل محرك كسر السرعة: Turbo Aggressive + قفل تردد بوست كرت NVIDIA + رفع حد الطاقة": "Engages OC engine: Turbo Aggressive + NVIDIA boost clock lock + power headroom",
-    "تفعيل التبريد الأقصى (مراوح كرت الشاشة 100% + Active Cooling) للسيطرة الكاملة على الحرارة": "Engages Max Cooling (100% GPU fans + Active System Cooling) for peak thermals",
-    "مؤقت النواة 0.5ms + إيقاف المشتتات (OneDrive / Torrent / Gradle) + تفريغ RAM": "0.5ms Kernel Timer + pause distractors (OneDrive / Torrent / Gradle) + RAM flush",
-    "زر «إلغاء الوضع» يفك كسر السرعة ويعيد المراوح Auto والمؤقت وكل التعديلات فوراً": "'Revert' unlocks clocks, restores Auto fans, 0.5ms timer & all tweaks instantly",
-    "فوق العادي": "Above Normal",
-    "عالي (موصى به)": "High (Recommended)",
-    "الوقت الحقيقي (للمحترفين)": "Realtime (Pro)",
+    # ---- Tweaks descriptions & warnings (ALL 54 tweaks) ----
     "يتطلب إعادة تشغيل مستكشف الملفات": "Explorer restart needed",
     "يتطلب تسجيل الخروج": "Sign-out required",
     "يتطلب إعادة تشغيل الجهاز": "Reboot required",
@@ -506,9 +522,253 @@ EXACT: dict[str, str] = {
         "Reduces shutdown wait timeout for unresponsive apps to 2 seconds for faster reboots.",
     "يمنع نظام الملفات من الكتابة على القرص في كل مرة تقرأ فيها ملفاً؛ يسرّع القراءة والنسخ ويطيل عمر SSD.":
         "Stops NTFS from writing last-access timestamps on every file read — speeds up I/O and extends SSD lifespan.",
+    "يسرّع إنشاء ونسخ المجلدات التي تحتوي على آلاف الملفات الصغيرة (مثل مشاريع البرمجة).":
+        "Speeds up creating and copying folders with thousands of small files (such as code repositories).",
+    "يؤثر فقط على البرامج القديمة جداً من عصر DOS (16-bit).":
+        "Only affects legacy 16-bit DOS-era applications.",
+    "يفعّل TcpAckFrequency وTCPNoDelay على بطاقة الشبكة النشطة لتقليل التأخير (Ping/Latency) في الألعاب الأونلاين.":
+        "Enables TcpAckFrequency and TCPNoDelay on active network adapters to lower online gaming ping/latency.",
+    "مخصص لتقليل التأخير؛ قد يقلل قليلاً من كفاءة نقل الملفات الضخمة عبر الشبكة المحلية.":
+        "Optimized for low latency; may slightly reduce bulk LAN file transfer efficiency.",
+    "يمنع تطبيقات Microsoft Store من العمل وهي مغلقة، فيوفر الذاكرة والمعالج.":
+        "Prevents Microsoft Store apps from running in the background while closed, saving RAM and CPU.",
+    "قد تتوقف إشعارات بعض التطبيقات مثل WhatsApp وPhone Link وهي مغلقة.":
+        "Notifications from some Store apps (like WhatsApp or Phone Link) may pause while closed.",
+    "يقلل التأخير في الألعاب مع بطاقات NVIDIA/AMD الحديثة.":
+        "Reduces gaming latency and improves frame pacing on modern NVIDIA/AMD GPUs.",
+    "إذا ظهر تقطيع في الألعاب أو البث فتراجع عنه.":
+        "If you notice stuttering in games or streaming software, simply undo it.",
+    "يقلل نسبة المعالج المحجوزة للخلفية ويلغي تقييد الشبكة أثناء تشغيل الوسائط.":
+        "Lowers CPU reserved for background tasks and removes network throttling during media playback.",
+    "يحذف ملف hiberfil.sys فيحرر عدة غيغابايت من القرص C:.":
+        "Deletes hiberfil.sys to reclaim several gigabytes of free space on drive C:.",
+    "يلغي خياري «السبات» و«بدء التشغيل السريع».":
+        "Disables both Hibernate and Windows Fast Startup.",
+    "يبقي جميع أنوية المعالج (i5-13400F P+E) نشطة بنسبة 100% بدون نوم مفاجئ؛ يمنع التقطيع اللحظي في الألعاب والبناء.":
+        "Keeps all CPU cores (P+E) 100% unparked to prevent micro-stutters during gaming and builds.",
+    "يمنع Windows 11 من خفض تردد البرامج في الخلفية والواجهة — ممتاز للحاسوب المكتبي والبرمجة والنسخ والألعاب.":
+        "Stops Windows 11 from throttling CPU frequency for apps — ideal for desktops, dev work, transfers, and gaming.",
+    "يضبط جدولة المعالج على «استجابة قصيرة ومتغيرة بأولوية عالية للنافذة النشطة» لتقليل التأخير (Input Lag).":
+        "Sets CPU scheduler to short, variable quanta with high foreground boost to minimize input lag.",
+    "يرفع أولوية بطاقة الرسوميات (GPU Priority=8) والجدولة (High) والقرص (SFIO High) تلقائياً عند تشغيل الألعاب.":
+        "Automatically raises GPU Priority (8), High scheduling, and High SFIO disk priority for games.",
+    "يحوّل مقاطعات بطاقة الرسوميات إلى Message Signaled Interrupts لتقليل زمن الاستجابة والتقطيع.":
+        "Switches GPU interrupts to Message Signaled Interrupts (MSI) to reduce DPC latency and stutter.",
+    "معظم البطاقات الحديثة تدعمه؛ إذا واجهت أي مشكلة في العرض فتراجع عنه.":
+        "Supported by most modern GPUs; undo if you experience any display issues.",
+    "حل معروف وموصى به من NVIDIA/AMD لمشاكل التقطيع والوميض الأسود وبطء Alt-Tab في Windows 11.":
+        "Well-known NVIDIA/AMD workaround for stuttering, black flashes, and slow Alt-Tab on Windows 11.",
+    "يفعّل SwapEffectUpgradeEnable وVRR لتقليل تأخير الإطارات في ألعاب Windowed وBorderless.":
+        "Enables SwapEffectUpgradeEnable and VRR optimizations to reduce frame latency in windowed/borderless games.",
+    "يجعل حركة المؤشر دقيقة بنسبة 1:1 بدون تسارع Windows — أساسي لألعاب التصويب (FPS).":
+        "Delivers true 1:1 raw cursor precision without Windows pointer acceleration — essential for FPS games.",
+    "يرفع ذاكرة الكاش الداخلية لنظام الملفات (fsutil memoryusage=2) لتسريع النسخ والفهرسة والمشاريع الضخمة.":
+        "Expands the NTFS file system cache (memoryusage=2) to speed up large copies, indexing, and big projects.",
+    "يمنع Windows من تفريغ ملفات النواة والتعريفات إلى القرص الصلب، فيرفع سرعة الاستجابة مع 16 GB RAM.":
+        "Keeps Windows kernel code and drivers resident in physical RAM instead of paging to disk (best with 16 GB+ RAM).",
+    "يمنع Windows من تقليل طاقة منافذ USB أثناء نسخ الملفات من فلاشة أو استخدام الماوس والسماعة.":
+        "Prevents Windows from powering down USB ports during drive transfers or while using mice and headsets.",
+    "يمنع Windows من إطفاء أو تخفيض طاقة بطاقة Ethernet/Wi-Fi أثناء اللعب أو التحميل.":
+        "Prevents Windows from putting your Ethernet/Wi-Fi adapter into power-saving sleep during gaming or downloads.",
+    "يوقف Edge Startup Boost وعمليات Chrome الخلفية التي تستهلك RAM وCPU حتى بعد إغلاق المتصفح.":
+        "Disables Edge Startup Boost and Chrome/Edge background processes that consume RAM and CPU after closing.",
+    "يمنع Delivery Optimization من استهلاك سرعة الرفع والقرص لمشاركة تحديثات Windows عبر الشبكة.":
+        "Stops Windows Delivery Optimization from using your upload bandwidth and disk to share updates via P2P.",
+    "يلغي عملية Memory Compression التي تستهلك المعالج؛ مفيد لتقليل التأخير عند توفر ذاكرة كافية.":
+        "Disables Windows Memory Compression to save CPU cycles and reduce latency when you have ample RAM.",
+    "مفيد إذا كانت الذاكرة المتاحة كافية؛ إذا كانت ذاكرتك تمتلئ دائماً 95%+ فأبقِ الضغط مفعلاً.":
+        "Recommended when you have enough RAM; keep Memory Compression enabled if RAM often exceeds 95%.",
+    "يرفع أداء الألعاب المعتمدة على المعالج بنسبة 5%–15% على Windows 11 (معروف رسمياً من Microsoft).":
+        "Boosts CPU-bound gaming performance by 5%–15% on Windows 11 (officially documented by Microsoft).",
+    "أمني: يوقف طبقة عزل النواة (HVCI) لصالح الأداء؛ يمكنك إعادته في أي وقت بضغطة تراجع.":
+        "Security note: disables Memory Integrity (HVCI) for gaming performance; fully reversible with one click.",
+    "يضبط سياسة كفاءة الطاقة على 0 (أقصى تردد واستجابة لأنوية الأداء والكفاءة) ويثبّت حد التيربو عند 100%.":
+        "Sets Energy Performance Preference (EPP) to 0 for P+E cores and locks Turbo Boost policy at 100%.",
+    "يمنع المعالج من الدخول في حالات السكون اللحظي (C-States) لتثبيت التردد ومنع التقطيع الجزئي في الألعاب التنافسية.":
+        "Disables CPU idle C-States to lock peak clocks and eliminate micro-stutters in competitive games.",
+    "يرفع حرارة المعالج واستهلاك الطاقة أثناء الخمول لأنه يبقي الأنوية مستيقظة دائماً.":
+        "Increases idle CPU temperatures and power draw since cores remain active continuously.",
+    "يبقي مسار PCI Express على الطاقة الكاملة لمنع أي تأخير إيقاظ على كرت الشاشة وأقراص NVMe.":
+        "Keeps PCI Express links at full power to eliminate wake-up latency on GPUs and NVMe drives.",
+    "يضبط DevicePriority = High لمقاطعات كرت الشاشة لتقليل تأخير الإطارات وزمن استجابة التعريف.":
+        "Sets DevicePriority = High on GPU interrupt delivery to reduce frame latency and driver overhead.",
+    "يخفض الحصة المحجوزة للخلفية إلى 0% ويفعّل AlwaysOn للألعاب لتقليل زمن الاستجابة.":
+        "Reduces reserved background CPU share to 0% and enables AlwaysOn scheduling for games.",
+    "يوسّع ذاكرة قفل صفحات I/O إلى 128 MB لتسريع التدفق بين الرامات والقرص والعتاد على الأجهزة ذات 16 GB+.":
+        "Expands the I/O page lock buffer to 128 MB for faster RAM/disk/hardware throughput on 16 GB+ PCs.",
+    "يضبط PERFBOOSTMODE=Aggressive ويضع سياسة التبريد على Active لدفع المراوح قبل خفض تردد المعالج.":
+        "Sets PERFBOOSTMODE=Aggressive and Active Cooling Policy so fans ramp up before the CPU throttles.",
+    "يمنع Windows من إطفاء القرص أو إدخال NVMe في وضع السكون لتفادي تأخير القراءة والكتابة المفاجئ.":
+        "Prevents Windows from putting NVMe/SSD drives to sleep to avoid sudden read/write wake stalls.",
+    "يقلل كتابة ملفات التمهيد غير الضرورية على أقراص SSD السريعة ويحرر جزءاً من الذاكرة والقرص.":
+        "Reduces unnecessary prefetch writes on fast NVMe/SSD drives and frees memory and disk I/O.",
+    "مفيد لأقراص SSD/NVMe؛ لا يُنصح بإيقافه إذا كان النظام يعمل من قرص HDD ميكانيكي بطيء.":
+        "Great for SSD/NVMe drives; not recommended if Windows boots from a mechanical HDD.",
+    "يفعّل Windows Scaling (Tcp1323Opts) وSACK ويرفع MaxUserPort ويقلل TimeWaitDelay لتدفق أسرع وثبات Ping.":
+        "Enables TCP Window Scaling (Tcp1323Opts) & SACK, raises MaxUserPort, and lowers TimeWaitDelay for stable ping.",
+    "يعطي أولوية فورية لمؤقت الساعات في النظام لتقليل التذبذب (Frametime Jitter) في الألعاب.":
+        "Gives real-time CMOS/RTC clock timer (IRQ8) priority to reduce frametime jitter in games.",
+    "يرفع مهلة TDR إلى 10 ثوانٍ لمنع إعادة تشغيل التعريف المفاجئة تحت أحمال الكسر الثقيلة.":
+        "Raises GPU driver TDR timeout to 10 seconds to prevent false driver resets under heavy boost loads.",
+    "يدفع صعود التيربو فوراً للمستوى الأعلى (PERFINCPOL=3 IdealAggressive)، ويمنع الهبوط المفاجئ (PERFDECPOL=0)، ويفعّل حساسية زمن الاستجابة 100% وفك الأنوية P+E بالكامل (مهم جداً للمعالجات المقفولة مثل i5-13400F).":
+        "Drives instant Turbo ramp (PERFINCPOL=3 IdealAggressive), prevents sudden downclocking (PERFDECPOL=0), and unparks all P+E cores (especially effective on locked CPUs).",
+    "يمنع التطبيقات من استخدام معرّف إعلاني لتتبعك.":
+        "Prevents apps from using your Windows advertising ID for cross-app ad tracking.",
+    "يمنع Microsoft من استخدام بيانات التشخيص لعرض نصائح وإعلانات مخصصة.":
+        "Stops Microsoft from using diagnostic data to display personalized tips and ads.",
+    "يوقف الإعلانات في قائمة ابدأ والإعدادات وشاشة القفل، والتثبيت التلقائي للتطبيقات المقترحة.":
+        "Disables Start Menu, Settings, and Lock Screen ads as well as silent installation of promoted apps.",
+    "يجعل البحث في قائمة ابدأ محلياً فقط، فيصبح أسرع ولا يرسل ما تكتبه للإنترنت.":
+        "Keeps Start Menu search strictly local — faster results without sending queries to Bing.",
+    "يوقف النوافذ التي تطلب رأيك في Windows.":
+        "Disables periodic Windows feedback pop-up prompts.",
+    "يمنع إرسال عينات مما تكتبه بلوحة المفاتيح أو القلم لتحسين التعرف.":
+        "Stops Windows from collecting typing and inking telemetry samples.",
+    "يضبط سياسة جمع البيانات على أقل مستوى تسمح به نسخة Windows.":
+        "Sets Windows diagnostic telemetry collection to the lowest level supported by your edition.",
+    "جهازك على إصدار Insider (build 26300)، وقد يطلب برنامج Insider بيانات تشخيص كاملة؛ هذا الخيار قد يوقف وصول التحديثات التجريبية.":
+        "Note: Windows Insider Preview builds may require full diagnostic data to continue receiving preview updates.",
+    "يمنع Windows من حفظ ورفع سجل البرامج والملفات التي تفتحها.":
+        "Prevents Windows from recording and uploading your app and file activity history.",
+    "يزيل لوحة الأخبار والطقس، وهي تستهلك ذاكرة عبر Edge WebView2.":
+        "Disables the Widgets/News panel, freeing background Edge WebView2 memory.",
+    "يوقف مساعد Copilot المدمج وميزة Recall التي تلتقط صوراً للشاشة.":
+        "Disables built-in Windows Copilot policies and Recall AI screenshot indexing.",
+    "تطبيق Copilot الحديث يمكن إلغاء تثبيته من الإعدادات إذا بقي ظاهراً.":
+        "The standalone Copilot app can also be uninstalled from App Debloater or Settings if still visible.",
+    "لا يرسل Windows تقارير الأعطال إلى Microsoft.":
+        "Prevents Windows from sending crash reports to Microsoft.",
+    "يعطّل مهام Windows الخلفية التي تجمع بيانات التوافق والاستخدام وتقارير الأخطاء تلقائياً.":
+        "Disables background Windows scheduled tasks that collect telemetry, compatibility, and CEIP usage data.",
+    "يمكن إعادة تفعيل كل هذه المهام بضغطة «تراجع».":
+        "All scheduled tasks can be re-enabled anytime with one click on Undo.",
+    "يعطّل مهام DmClient وMapsUpdate التي تعمل دورياً في الخلفية.":
+        "Disables periodic background DmClient feedback and MapsUpdate scheduled tasks.",
+    "تجمع بيانات الاستخدام وترسلها إلى Microsoft باستمرار.":
+        "Continuously collects Windows usage telemetry and uploads it to Microsoft.",
+    "خدمة مساعدة للقياس عن بعد، ولا يحتاجها المستخدم العادي.":
+        "Helper WAP Push routing service used for telemetry; unnecessary for regular users.",
+    "لا يلزم إلا إذا كنت تستخدم تطبيق خرائط Windows بدون إنترنت.":
+        "Only needed if you download offline maps inside the Windows Maps app.",
+    "تخص أجهزة العرض في المحلات فقط.":
+        "Used exclusively for retail store display PCs.",
+    "غير مستخدمة على أغلب الأجهزة.":
+        "Legacy Windows Fax service, unused on almost all modern PCs.",
+    "تحمّل البرامج مسبقاً في الذاكرة. على أقراص NVMe فائدتها قليلة، وقد تزيد ضغط الذاكرة.":
+        "Preloads apps into RAM. On fast NVMe SSDs it adds minimal benefit and can increase background disk/RAM usage.",
+    "قد يصبح أول فتح لبعض البرامج أبطأ قليلاً.":
+        "Cold launches of some large apps may be slightly slower.",
+    "تفهرس الملفات باستمرار وتستهلك القرص. إيقافها يقلل الحمل على القرص.":
+        "Continuously indexes files on disk. Disabling reduces background disk I/O.",
+    "سيصبح البحث في قائمة ابدأ ومستكشف الملفات وOutlook أبطأ بكثير.":
+        "Search in Start Menu, File Explorer, and Outlook will become much slower.",
+    "عطّلها فقط إذا لم تكن لديك طابعة.":
+        "Disable only if you do not use a printer.",
+    "لن تعمل الطباعة ولا «الطباعة إلى PDF» حتى تتراجع.":
+        "Printing and 'Print to PDF' will stop working until you undo this tweak.",
+    "خدمات تسجيل الدخول والحفظ لألعاب Xbox وGame Pass.":
+        "Authentication and cloud save services for Xbox and Game Pass games.",
+    "لا تعطلها إذا كنت تلعب ألعاب Game Pass أو تستخدم يد Xbox.":
+        "Do not disable if you play Xbox/Game Pass games or use an Xbox controller.",
+    "تعطيلها يمنع التطبيقات من معرفة موقعك.":
+        "Disabling prevents Windows apps from querying your geographic location.",
+    "الطقس والخرائط و«العثور على جهازي» لن تحدد موقعك تلقائياً.":
+        "Weather, Maps, and Find My Device will not auto-detect your location.",
+
+    # ---- Common backend errors, backup, scheduler, status ----
+    "لا توجد مشاكل واضحة. النظام في حالة جيدة.": "All clear — no issues detected. System is healthy.",
+    "برنامج التورنت يعمل في الخلفية ويستهلك القرص والإنترنت. أوقفه أثناء النسخ أو الألعاب.":
+        "A torrent client is running in the background and using disk/bandwidth. Pause it during copies or gaming.",
+    "هذا التعديل يحتاج تشغيل الأداة كمسؤول.": "This tweak requires running PC Boost as Administrator.",
+    "لا يوجد سجل تراجع لهذا التعديل.": "No undo log entry exists for this tweak.",
+    "التراجع يحتاج تشغيل الأداة كمسؤول.": "Reverting this tweak requires Administrator privileges.",
+    "تعذر إنشاء خطة طاقة عالية الأداء.": "Could not create a High/Ultimate Performance power plan.",
+    "لم يتم العثور على بطاقة شبكة نشطة.": "No active network adapter found.",
+    "لم يتم العثور على بطاقة رسوميات PCI.": "No PCI graphics adapter detected.",
+    "التطبيق غير مثبت حالياً.": "This app is not currently installed.",
+    "فشلت إزالة التطبيق.": "Failed to remove the application.",
+    "لم تتوفر نسخة محلية أو رابط متجر لاستعادة هذا التطبيق.": "No local package or Store link available to restore this app.",
+    "هذا العنصر أساسي للحماية ولا يُنصح بتعطيله.": "This startup item is essential for security and cannot be disabled.",
+    "تحتاج صلاحيات المسؤول لتعديل هذا العنصر.": "Administrator privileges are required to modify this item.",
+    "محمي: لا يمكن حذف مجلدات النظام من هذه الأداة.": "Protected: Windows system directories cannot be deleted.",
+    "يحتاج تشغيل الأداة كمسؤول.": "Administrator privileges are required.",
+    "تشغيل TRIM للـ SSD يحتاج صلاحيات المسؤول.": "Running SSD TRIM requires Administrator privileges.",
+    "لم يتم العثور على أقسام SSD لتشغيل TRIM عليها.": "No SSD volumes found to run TRIM on.",
+    "تغيير DNS يحتاج تشغيل الأداة كمسؤول.": "Changing DNS requires Administrator privileges.",
+    "تحسين TCP يحتاج تشغيل الأداة كمسؤول.": "Optimizing TCP/IP requires Administrator privileges.",
+    "إعادة ضبط الشبكة تحتاج تشغيل الأداة كمسؤول.": "Resetting the network stack requires Administrator privileges.",
+    "تفعيل جدول الصيانة التلقائية يحتاج تشغيل الأداة كمسؤول.": "Enabling weekly auto maintenance requires Administrator privileges.",
+    "إلغاء جدول الصيانة يحتاج تشغيل الأداة كمسؤول.": "Disabling weekly maintenance requires Administrator privileges.",
+    "فشل إنشاء مهمة الجدولة.": "Failed to create the scheduled task.",
+    "لا يوجد تركيز نشط حالياً.": "No active Focus session to stop.",
+    "التحكم المباشر بسرعة المراوح يتطلب تشغيل الأداة كمسؤول.": "Direct GPU fan speed control requires Administrator privileges.",
+    "تعذر ضبط مراوح كرت الشاشة عبر تعريف NVIDIA.": "Could not adjust GPU fans through the NVIDIA driver.",
+    "لم يتمكن Windows من إنشاء تقرير البطارية (غالباً الجهاز مكتبي بدون بطارية).":
+        "Windows could not generate a battery report (desktop PC without a battery).",
+    "تم إنشاء نقطة الاستعادة بنجاح.": "System Restore Point created successfully.",
+    "لم تُنشأ نقطة جديدة: Windows يسمح بنقطة واحدة كل 24 ساعة، وتوجد نقطة حديثة يمكن استخدامها.":
+        "Skipped: Windows allows one restore point every 24 hours, and a recent point already exists.",
+    "تم تفعيل حماية النظام على C:.": "System Protection enabled on drive C:.",
+    "ملف الإعدادات غير صالح.": "Invalid profile JSON file.",
+    "لم يتم تحديد مستودع GitHub بعد.": "GitHub repository is not configured yet.",
+    "حجم التحديث يتجاوز الحد الأقصى المسموح.": "Update package exceeds the maximum allowed size.",
+    "الأرشيف لا يحتوي على بنية PC Boost الصحيحة (main.py مفقود).": "Archive does not contain a valid PC Boost layout (missing main.py).",
+    "لم يتم العثور على إصدار (Release) في هذا المستودع على GitHub.": "No GitHub Release found in this repository.",
+    "أدخل اسم مستودع GitHub بصيغة: owner/repo (مثال: mustafa/pc-boost)":
+        "Enter the GitHub repository as owner/repo (e.g. mustafaalhaj/PC_Boost).",
+    "تمت استعادة التحكم التلقائي بالمراوح.": "Automatic fan control restored.",
+    "تم إلغاء التعزيز واستعادة الإعدادات الأصلية والمراوح التلقائية.": "Hardware boost disengaged; original settings and Auto fans restored.",
+    "تم تطبيق حزمة كسر الاستجابة والتعزيز الاحترافي (CPU / RAM / GPU / Fans).": "Extreme Hardware Boost engaged (CPU / RAM / GPU / Fans).",
+    "تمت إعادة تشغيل مستكشف الملفات.": "Windows Explorer restarted.",
+    "لا توجد خوادم Gradle تعمل.": "No active Gradle daemons found.",
+    "لم أجد OneDrive.exe.": "OneDrive.exe was not found.",
+    "تم إيقاف OneDrive مؤقتاً. شغّله مجدداً من زر «تشغيل OneDrive» أو بعد إعادة التشغيل.":
+        "OneDrive paused. Resume anytime via 'Start OneDrive' or after reboot.",
+    "تم تشغيل OneDrive.": "OneDrive started.",
+    "تم إيقاف خدمة الفهرسة WSearch مؤقتاً.": "Windows Search (WSearch) indexing paused temporarily.",
+    "تم إيقاف التشغيل التلقائي لـ PC Boost مع Windows.": "Windows auto-start disabled.",
+    "تم تفعيل التشغيل التلقائي الدائم بصلاحيات المسؤول (بدون رسائل UAC لاحقاً).":
+        "Permanent elevated Windows auto-start enabled (no future UAC prompts).",
+    "تم تفعيل التشغيل التلقائي لـ PC Boost مع Windows.": "Windows auto-start enabled.",
+    "تم تفعيل التشغيل التلقائي في الوضع العادي (بدون نافذة UAC).": "Standard Windows auto-start enabled.",
+    "تم مسح ذاكرة DNS المؤقتة.": "DNS cache flushed.",
+    "تم تحسين إعدادات TCP/IP.": "TCP/IP settings optimized.",
+    "تمت إعادة ضبط Winsock وTCP/IP. أعد تشغيل الجهاز لتفعيل التغيير بالكامل.":
+        "Winsock & TCP/IP reset. Reboot your PC to apply completely.",
+    "تم إيقاف وحذف جدول الصيانة الأسبوعية التلقائية.": "Weekly maintenance schedule disabled.",
+    "تم إنشاء نقطة استعادة للنظام.": "System Restore Point created.",
+    "تم تفعيل حماية النظام على القرص C:.": "System Protection enabled on C:.",
+    "جاري فحص صحة صورة النظام (DISM CheckHealth)...": "Running DISM CheckHealth...",
+    "انتهى DISM CheckHealth.": "DISM CheckHealth finished.",
+    "جاري إصلاح صورة النظام (DISM RestoreHealth) — قد يستغرق عدة دقائق...": "Running DISM RestoreHealth (may take several minutes)...",
+    "انتهى DISM RestoreHealth.": "DISM RestoreHealth finished.",
+    "جاري تنظيف مخزن مكونات Windows (WinSxS Cleanup)...": "Running WinSxS component cleanup...",
+    "انتهى تنظيف مكونات Windows.": "WinSxS component cleanup finished.",
+    "جاري فحص وإصلاح ملفات النظام (sfc /scannow) — قد يستغرق عدة دقائق...": "Running SFC /scannow (may take several minutes)...",
+    "انتهى فحص SFC.": "SFC /scannow finished.",
+    "جاري تطبيق تحديث PC Boost وإعادة التشغيل تلقائياً...": "Applying PC Boost update and restarting automatically...",
+    "تمت استعادة النسخة السابقة من PC Boost تلقائياً بعد فشل إقلاع التحديث.":
+        "Rolled back to previous PC Boost build automatically after startup check failed.",
 }
 
-_PATTERNS: list[tuple[re.Pattern, str]] = [
+_AR_FOLDER_MAP = {"سطح المكتب": "Desktop", "المستندات": "Documents", "الصور": "Pictures"}
+_AR_UNIT_MAP = {"يوم": "d", "ساعة": "h", "دقيقة": "m"}
+
+
+def _en_folders(s: str) -> str:
+    for ar, en in _AR_FOLDER_MAP.items():
+        s = s.replace(ar, en)
+    return s.replace("، ", ", ")
+
+
+def _en_uptime(s: str) -> str:
+    s = s.replace(" و ", " ")
+    for ar, en in _AR_UNIT_MAP.items():
+        s = s.replace(f" {ar}", en)
+    return s
+
+
+_PATTERNS: list[tuple[re.Pattern, object]] = [
     (re.compile(r"^يمكن تحرير حوالي (.+)$"), r"Reclaimable: ~\1"),
     (re.compile(r"^المتاح (.+) من (.+)$"), r"Free \1 of \2"),
     (re.compile(r"^تحديثات متاحة: (\d+)$"), r"Updates available: \1"),
@@ -521,18 +781,87 @@ _PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"^DNS الحالي: —$"), "Current DNS: —"),
     (re.compile(r"^النقل: (.+)/ث\s*•\s*التشغيل: (.+)$"), r"Throughput: \1/s  •  Uptime: \2"),
     (re.compile(r"^(.+)  \((\d+) ملف\)$"), r"\1  (\2 files)"),
-    (re.compile(r"^الذاكرة مرتفعة الاستخدام \((\d+)%\)\.?(.*)$"), r"High RAM usage (\1%). Use RAM Booster or close unused heavy apps."),
-    (re.compile(r"^القرص (.+?) ممتلئ تقريباً \(المتبقي (.+?)\)\..*$"), r"Drive \1 is nearly full (\2 free). Low free space slows read/write speed."),
-    (re.compile(r"^المساحة الحرة على (.+?) قليلة \((.+?)\)\.$"), r"Low free space on \1 (\2 remaining)."),
-    (re.compile(r"^المجلدات التالية داخل OneDrive وتُزامن مع كل نسخ: (.+?)\..*$"), r"Folders inside OneDrive sync on every copy: \1. Pause sync during large copies."),
-    (re.compile(r"^خطة الطاقة الحالية «(.+?)»\..*$"), r"Current power plan: '\1'. High Performance is faster on desktops."),
-    (re.compile(r"^الملفات المؤقتة كبيرة \(حوالي (.+?) أو أكثر\)\..*$"), r"Large temp files (~\1). Clean them in Deep Cleaner."),
-    (re.compile(r"^(\d+) عمليات java تستهلك (.+?)\..*$"), r"\1 Java processes use \2. Stop idle Gradle daemons if unused."),
-    (re.compile(r"^(\d+) برامج تعمل مع بدء التشغيل\..*$"), r"\1 startup apps enabled. Disable unnecessary ones in Startup Matrix."),
-    (re.compile(r"^الجهاز يعمل منذ (.+?) بدون إعادة تشغيل\..*$"), r"System uptime is \1 without rebooting. A restart frees locked kernel memory."),
+    (re.compile(r"^الذاكرة شبه ممتلئة: المتاح (.+?) فقط من (.+?)\..*$"),
+     r"RAM is critically full: only \1 free out of \2. Close heavy apps in Processes."),
+    (re.compile(r"^الذاكرة مرتفعة الاستخدام \((\d+)%\)\.?(.*)$"),
+     r"High RAM usage (\1%). Use Clean RAM or close unused heavy apps."),
+    (re.compile(r"^القرص (.+?) ممتلئ تقريباً \(المتبقي (.+?)\)\..*$"),
+     r"Drive \1 is nearly full (\2 free). Low free space slows read/write speed."),
+    (re.compile(r"^المساحة الحرة على (.+?) قليلة \((.+?)\)\.$"),
+     r"Low free space on \1 (\2 remaining)."),
+    (re.compile(r"^المجلدات التالية داخل OneDrive وتُزامن مع كل نسخ: (.+?)\..*$"),
+     lambda m: f"Folders inside OneDrive sync on every copy: {_en_folders(m.group(1))}. Pause sync during large transfers."),
+    (re.compile(r"^خطة الطاقة الحالية «(.+?)»\..*$"),
+     lambda m: f"Current power plan: '{translate(m.group(1))}'. High Performance is faster on desktops."),
+    (re.compile(r"^الملفات المؤقتة كبيرة \(حوالي (.+?) أو أكثر\)\..*$"),
+     r"Large temp files (~\1). Clean them in Deep Cleaner."),
+    (re.compile(r"^(\d+) عمليات java تستهلك (.+?)\..*$"),
+     r"\1 Java processes use \2. Stop idle Gradle daemons if unused."),
+    (re.compile(r"^(\d+) برامج تعمل مع بدء التشغيل\..*$"),
+     r"\1 startup apps enabled. Disable unnecessary ones in Startup Matrix."),
+    (re.compile(r"^الجهاز يعمل منذ (.+?) بدون إعادة تشغيل\..*$"),
+     lambda m: f"System uptime is {_en_uptime(m.group(1))} without rebooting. A restart frees locked kernel memory."),
     (re.compile(r"^↻ يتطلب إعادة تشغيل مستكشف الملفات$"), "↻ Requires Explorer restart"),
     (re.compile(r"^↻ يتطلب تسجيل الخروج$"), "↻ Requires sign-out"),
     (re.compile(r"^↻ يتطلب إعادة تشغيل الجهاز$"), "↻ Requires PC restart"),
+    # ---- Scheduler, backup, errors & live terminal log patterns ----
+    (re.compile(r"^تمت جدولة الصيانة التلقائية كل (\S+) الساعة (\S+)\.$"),
+     r"Weekly maintenance scheduled every \1 at \2."),
+    (re.compile(r"^تم تفعيل الصيانة الأسبوعية التلقائية \((\S+) الساعة (\S+)\)\.$"),
+     r"Weekly auto maintenance enabled (\1 at \2)."),
+    (re.compile(r"^تعذر إنشاء نقطة استعادة \(قد تكون حماية النظام معطلة على C:\)\. (.*)$"),
+     r"Could not create restore point (System Protection may be off on C:). \1"),
+    (re.compile(r"^فشل نقل العنصر إلى سلة المحذوفات \(رمز الخطأ (\d+)\)\.$"),
+     r"Failed to move item to Recycle Bin (error code \1)."),
+    (re.compile(r"^لم يتم العثور على عمليات نشطة للتطبيق «(.+?)».*$"),
+     r"No active processes found for '\1' or access denied."),
+    (re.compile(r"^تم تطبيق: (.+?)(?: \((.+)\))?$"),
+     lambda m: f"Applied: {translate(m.group(1))}" + (f" ({translate(m.group(2))})" if m.group(2) else "")),
+    (re.compile(r"^تم التراجع عن: (.+)$"), lambda m: f"Reverted: {translate(m.group(1))}"),
+    (re.compile(r"^تم تفعيل (.+?)\.$"), lambda m: f"Activated: {translate(m.group(1))}."),
+    (re.compile(r"^تم إلغاء «(.+?)» واستعادة الحالة السابقة\.$"),
+     lambda m: f"Reverted '{translate(m.group(1))}' and restored previous state."),
+    (re.compile(r"^تنظيف «(.+?)»: تم تحرير (.+?) \((\d+) ملف(.*)\)\.$"),
+     lambda m: f"Cleaned '{translate(m.group(1))}': freed {m.group(2)} ({m.group(3)} files)."),
+    (re.compile(r"^تم تفريغ سلة المحذوفات \((.+?)\)\.$"), r"Recycle Bin emptied (\1)."),
+    (re.compile(r"^تم مسح ذاكرة تحسين التسليم \((.+?)\)\.$"), r"Delivery Optimization cache cleared (\1)."),
+    (re.compile(r"^تخطي «(.+?)»: يحتاج صلاحيات المسؤول\.$"),
+     lambda m: f"Skipped '{translate(m.group(1))}': Administrator rights required."),
+    (re.compile(r"^تم إغلاق (\d+) عملية\.(.*)$"), r"Ended \1 process(es)."),
+    (re.compile(r"^تفعيل بدء التشغيل: (.+)$"), r"Enabled startup item: \1"),
+    (re.compile(r"^تعطيل بدء التشغيل: (.+)$"), r"Disabled startup item: \1"),
+    (re.compile(r"^تحليل المساحة \((.+?)\): (.+?) في ([\d,]+) ملف \(([\d.]+) ث\)\.$"),
+     r"Disk scan (\1): \2 across \3 files (\4s)."),
+    (re.compile(r"^تم النقل إلى سلة المحذوفات: (.+)$"), r"Moved to Recycle Bin: \1"),
+    (re.compile(r"^تم ضبط DNS على: (.+)$"), lambda m: f"DNS set to: {translate(m.group(1))}"),
+    (re.compile(r"^جاري تشغيل TRIM للقرص (.+?)\.\.\.$"), r"Running SSD TRIM on \1..."),
+    (re.compile(r"^اكتمل TRIM للأقراص: (.+)\.$"), r"SSD TRIM completed for drives: \1."),
+    (re.compile(r"^تمت إزالة التطبيق: (.+)$"), lambda m: f"Removed app: {translate(m.group(1))}"),
+    (re.compile(r"^تمت استعادة التطبيق من الملفات المحلية: (.+)$"), lambda m: f"Restored app locally: {translate(m.group(1))}"),
+    (re.compile(r"^تم فتح صفحة «(.+?)» في متجر Microsoft.*$"), lambda m: f"Opened '{translate(m.group(1))}' in Microsoft Store."),
+    (re.compile(r"^تم حفظ نسخة احتياطية من (\d+) مفتاح ريجستري في: (.+)$"), r"Backed up \1 registry key(s) to: \2"),
+    (re.compile(r"^تم تصدير تقرير فحص النظام إلى: (.+)$"), r"Exported HTML system report to: \1"),
+    (re.compile(r"^تم تحرير (.+?) من الذاكرة.*$"), r"Freed \1 of RAM."),
+    (re.compile(r"^اختبار السرعة \((.+?)\): كتابة (.+?) • قراءة (.+?) • ملفات صغيرة (.+?)/ث • معالج (.+)$"),
+     r"Benchmark (\1): Write \2 • Read \3 • Small \4/s • CPU \5"),
+    (re.compile(r"^تم تفعيل تركيز الطاقة على «(.+?)»:.*$"), r"Focus Mode engaged on '\1'."),
+    (re.compile(r"^تم إيقاف تركيز الطاقة عن «(.+?)».*$"), r"Focus Mode stopped for '\1'; processes restored."),
+    (re.compile(r"^تمت إضافة «(.+?)» إلى مفضلة التركيز التلقائي\.$"), r"Added '\1' to Auto-Focus watchlist."),
+    (re.compile(r"^تمت إزالة «(.+?)» من مفضلة التركيز التلقائي\.$"), r"Removed '\1' from Auto-Focus watchlist."),
+    (re.compile(r"^تم تحميل وفحص التحديث بنجاح \((.+?) build (\d+)\)\.$"),
+     r"Update downloaded and verified (\1 build \2)."),
+    (re.compile(r"^فحص تحديثات GitHub \((.+?)\): الحالي (.+?)، الأحدث (.+?)\.$"),
+     r"GitHub update check (\1): current \2, latest \3."),
+    (re.compile(r"^تعذر قراءة ملف التحديث من GitHub \((\d+)\)\.$"), r"Could not fetch GitHub update manifest (HTTP \1)."),
+    (re.compile(r"^لم يتم العثور على المستودع أو الفرع \((.+?)\)\.$"), r"Repository or branch not found (\1)."),
+    (re.compile(r"^خطأ من GitHub API \((\d+)\)\.$"), r"GitHub API error (HTTP \1)."),
+    (re.compile(r"^تعذر الاتصال بـ GitHub: (.*)$"), r"Could not connect to GitHub: \1"),
+    (re.compile(r"^\[الصيانة التلقائية\] تم تحرير (.+?)( \+ .*)?$"),
+     lambda m: f"[Auto Maintenance] Freed {m.group(1)}" + (" + SSD TRIM completed." if m.group(2) else ".")),
+    (re.compile(r"^تم تفعيل التبريد الأقصى \((.+)\)\.$"), r"Max Cooling enabled (\1)."),
+    (re.compile(r"^تمت إعادة تشغيل الخدمة (.+?)\.$"), r"Restarted service \1."),
+    (re.compile(r"^\[تحديث الإقلاع\] (.*)$"), r"[Boot Update] \1"),
+    (re.compile(r"^تعذر تشغيل التحديث: (.*)$"), r"Update failed: \1"),
 ]
 
 
@@ -545,5 +874,5 @@ def translate(text: str) -> str:
     for pat, repl in _PATTERNS:
         m = pat.match(text)
         if m:
-            return pat.sub(repl, text)
+            return repl(m) if callable(repl) else pat.sub(repl, text)
     return text

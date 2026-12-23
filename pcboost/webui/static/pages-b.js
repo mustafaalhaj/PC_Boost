@@ -155,7 +155,7 @@ PAGES.push({
       </tr>`).join('');
       $$('.pr-one', tb).forEach(b => b.onclick = async () => {
         const pid = Number(b.dataset.pid), nm = b.dataset.name;
-        if (!await confirmBox(nm, `${L('إغلاق العملية PID', 'End process PID')} ${pid}؟`, { danger: true })) return;
+        if (!await confirmBox(nm, `${L('إغلاق العملية PID', 'End process PID')} ${pid}${L('؟', '?', ' ?')}`, { danger: true })) return;
         const r = await safe(api('proc_kill', { pids: [pid] }));
         if (r && alive()) { toast(`${nm} (${pid}) ✕`); load(); }
       });
@@ -171,9 +171,9 @@ PAGES.push({
     };
     $('#pr-q', view).oninput = e => { q = e.target.value.trim().toLowerCase(); paint(); };
     $('#pr-ref', view).onclick = e => busy(e.currentTarget, load);
-    $('#pr-gr', view).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('proc_action', { action: 'gradle' })); if (r && alive()) { toast(`Gradle: ${r.n}`); load(); } });
-    $('#pr-od0', view).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('proc_action', { action: 'onedrive_stop' })); if (r && alive()) { toast(r.ok ? 'OneDrive paused' : 'Not found', r.ok ? 'ok' : 'warn'); load(); } });
-    $('#pr-od1', view).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('proc_action', { action: 'onedrive_start' })); r && toast('OneDrive started'); });
+    $('#pr-gr', view).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('proc_action', { action: 'gradle' })); if (r && alive()) { toast(`${L('خوادم Gradle المتوقفة:', 'Gradle stopped:')} ${r.n}`); load(); } });
+    $('#pr-od0', view).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('proc_action', { action: 'onedrive_stop' })); if (r && alive()) { toast(r.ok ? L('تم إيقاف OneDrive مؤقتاً', 'OneDrive paused') : L('غير موجود', 'Not found'), r.ok ? 'ok' : 'warn'); load(); } });
+    $('#pr-od1', view).onclick = e => busy(e.currentTarget, async () => { const r = await safe(api('proc_action', { action: 'onedrive_start' })); r && toast(L('تم تشغيل OneDrive', 'OneDrive started')); });
     await load();
   }
 });

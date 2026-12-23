@@ -113,8 +113,15 @@ function tabsBar(items, cur) { return `<div class="tabs rise">${items.map(t => `
 function bindTabs(root, onChange) {
   const bar = $('.tabs', root); if (!bar) return;
   const ink = $('.tab-ink', bar);
-  const place = () => { const on = $('.tab.on', bar); if (on) { ink.style.width = on.offsetWidth + 'px'; ink.style.transform = `translateX(${on.offsetLeft}px)`; } };
-  place(); setTimeout(place, 120);
+  const place = () => {
+    const on = $('.tab.on', bar);
+    if (on && ink) {
+      ink.style.width = on.offsetWidth + 'px';
+      ink.style.transform = `translateX(${on.offsetLeft}px)`;
+    }
+  };
+  place(); requestAnimationFrame(place); setTimeout(place, 120);
+  const ro = new ResizeObserver(place); ro.observe(bar); onLeave(() => ro.disconnect());
   $$('.tab', bar).forEach(b => b.onclick = () => { $$('.tab', bar).forEach(x => x.classList.toggle('on', x === b)); place(); onChange(b.dataset.tab); });
 }
 
@@ -246,9 +253,14 @@ function paintTop(l) {
   set('tk-cpu', l.cpu.toFixed(0) + '%'); set('tk-ram', l.ram + '%'); set('tk-net', '↓' + fmtRate(l.dl));
 }
 async function setPref(p) {
+  const langChanged = !!(p && p.lang && p.lang !== S.lang);
   await safe(api('save_settings', p));
   const st = await api('state'); S.state = st; applyPrefs();
   buildDock(); renderTop(); rerender();
+  if (langChanged) {
+    TERM.seq = 0; TERM.lines = [];
+    paintTerm(); pollLog();
+  }
 }
 function applyPrefs() {
   const st = S.state; S.lang = st.lang; S.theme = st.theme; S.lowMotion = !!st.settings.low_motion;

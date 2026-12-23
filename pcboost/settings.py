@@ -249,6 +249,51 @@ def tx(text: str) -> str:
     return i18n_en.translate(text)
 
 
+_PLAN_MAP: dict[str, tuple[str, str, str]] = {
+    "balanced": ("متوازن", "Balanced", "Équilibré"),
+    "متوازن": ("متوازن", "Balanced", "Équilibré"),
+    "équilibré": ("متوازن", "Balanced", "Équilibré"),
+    "high performance": ("أداء عالٍ", "High Performance", "Performances élevées"),
+    "أداء عالٍ": ("أداء عالٍ", "High Performance", "Performances élevées"),
+    "الأداء العالي": ("أداء عالٍ", "High Performance", "Performances élevées"),
+    "performances élevées": ("أداء عالٍ", "High Performance", "Performances élevées"),
+    "ultimate performance": ("الأداء الفائق", "Ultimate Performance", "Performances ultimes"),
+    "الأداء الفائق": ("الأداء الفائق", "Ultimate Performance", "Performances ultimes"),
+    "performances ultimes": ("الأداء الفائق", "Ultimate Performance", "Performances ultimes"),
+    "power saver": ("توفير الطاقة", "Power Saver", "Économie d'énergie"),
+    "توفير الطاقة": ("توفير الطاقة", "Power Saver", "Économie d'énergie"),
+    "économie d'énergie": ("توفير الطاقة", "Power Saver", "Économie d'énergie"),
+}
+
+
+def tx_plan(name: str | None) -> str:
+    """Translate common Windows power plan names into the active UI language."""
+    if not name:
+        return "—"
+    hit = _PLAN_MAP.get(name.strip().lower())
+    if hit:
+        return bi(*hit)
+    return tx(name)
+
+
+_SCHED_STATE_MAP: dict[str, tuple[str, str, str]] = {
+    "ready": ("جاهز", "Ready", "Prêt"),
+    "running": ("قيد التشغيل", "Running", "En cours"),
+    "disabled": ("معطّل", "Disabled", "Désactivé"),
+    "queued": ("في الانتظار", "Queued", "En file d'attente"),
+    "غير مفعّلة": ("غير مفعّلة", "Not scheduled", "Non planifiée"),
+}
+
+
+def tx_sched_state(state: str | None) -> str:
+    if not state:
+        return "—"
+    hit = _SCHED_STATE_MAP.get(state.strip().lower())
+    if hit:
+        return bi(*hit)
+    return tx(state)
+
+
 # =========================================================================== Programmatic icon.ico
 def _make_png_rgba(size: int) -> bytes:
     """Render a crisp rounded gradient badge with a white lightning bolt as PNG bytes (stdlib only)."""

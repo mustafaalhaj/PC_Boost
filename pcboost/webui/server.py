@@ -116,6 +116,9 @@ def api_state(a: dict) -> dict:
     act = modes.active_mode()
     if act and act.get("title"):
         act = {**act, "title": T(act["title"])}
+    foc = focus.active_focus()
+    if foc and foc.get("priority_label"):
+        foc = {**foc, "priority_label": T(foc["priority_label"])}
     return {
         "version": __version__,
         "admin": util.is_admin(),
@@ -127,7 +130,7 @@ def api_state(a: dict) -> dict:
         "cpu": _STATIC_INFO.get("cpu", ""),
         "active_mode": act,
         "oc_active": bool(overclock.active_safe_boost()),
-        "focus": focus.active_focus(),
+        "focus": foc,
         "update_status": self_update.status_summary(),
         "instagram": INSTAGRAM,
     }
@@ -138,7 +141,11 @@ def api_live(a: dict) -> dict:
 
 
 def api_log(a: dict) -> dict:
-    return LOG.since(int(a.get("since", 0)))
+    data = LOG.since(int(a.get("since", 0)))
+    return {
+        "seq": data["seq"],
+        "items": [{**i, "msg": T(i["msg"])} for i in data["items"]],
+    }
 
 
 def api_save_settings(a: dict) -> dict:
@@ -174,7 +181,7 @@ def api_analyze(a: dict) -> dict:
     recs = [{"sev": sev, "text": T(text)} for sev, text in r.get("recommendations", [])]
     return {
         "memory": r["memory"], "disks": r["disks"], "groups": r.get("groups", []), "top": r.get("top", []),
-        "recs": recs, "power_plan": r.get("power_plan"), "temp_size": r.get("temp_size", 0),
+        "recs": recs, "power_plan": settings.tx_plan(r.get("power_plan")), "temp_size": r.get("temp_size", 0),
         "startup_count": r.get("startup_count", 0),
         "health": {
             "score": hs["score"], "grade": T(hs["grade"]), "color": hs["color"],
@@ -294,9 +301,16 @@ def api_hardware(a: dict) -> dict:
     mods = hardware.ram_modules()
     gpus = hardware.gpu_sensors()
     caps = overclock.inspect_capabilities(cb=cb, mods=mods, gpus=gpus)
+    mods_tx = [{**m, "xmp_ok": m.get("xmp_note") == "جيد", "xmp_note": T(m.get("xmp_note", ""))} for m in mods]
+    bat = hardware.battery_status()
+    if bat and bat.get("status"):
+        bat = {**bat, "status": T(bat["status"])}
+    oc = overclock.active_safe_boost()
+    if oc and oc.get("actions"):
+        oc = {**oc, "actions": [T(x) for x in oc["actions"]]}
     return {
-        "gpus": gpus, "cpu": cb, "ram": mods,
-        "battery": hardware.battery_status(), "caps": caps, "oc": overclock.active_safe_boost(),
+        "gpus": gpus, "cpu": cb, "ram": mods_tx,
+        "battery": bat, "caps": caps, "oc": oc,
         "fans_max": bool(hardware.active_max_fans()), "timer_05ms": overclock.active_timer_05ms(),
     }
 
@@ -389,9 +403,15 @@ def api_startup_toggle(a: dict) -> dict:
 
 def api_focus_apps(a: dict) -> dict:
     apps = focus.list_running_apps(only_windowed=bool(a.get("windowed", True)))
+    act = focus.active_focus()
+    if act and act.get("priority_label"):
+        act = {**act, "priority_label": T(act["priority_label"])}
     return {
-        "apps": [{k: x[k] for k in ("name", "title", "count", "mem", "priority_label", "has_window")} for x in apps[:80]],
-        "active": focus.active_focus(),
+        "apps": [
+            {k: x[k] for k in ("name", "title", "count", "mem", "has_window")} | {"priority_label": T(x["priority_label"])}
+            for x in apps[:80]
+        ],
+        "active": act,
         "watch": focus.load_watchlist(),
         "priorities": [{"key": k, "label": T(v[1])} for k, v in focus.PRIORITY_MAP.items()],
     }
@@ -402,7 +422,11 @@ def api_focus_live(a: dict) -> dict:
     if not st:
         return {"active": None}
     focus.maintain_focus()
-    return {"active": st, "live": focus.app_live_stats(st["app_name"])}
+    st_tx = {**st, "priority_label": T(st.get("priority_label", ""))}
+    live = focus.app_live_stats(st["app_name"])
+    if live and live.get("priority_label"):
+        live = {**live, "priority_label": T(live["priority_label"])}
+    return {"active": st_tx, "live": live}
 
 
 def api_focus_start(a: dict) -> dict:
@@ -444,9 +468,11 @@ def api_drives(a: dict) -> list:
 def api_disk_scan(a: dict) -> dict:
     root = os.path.abspath(str(a.get("path", "")))
     if not os.path.isdir(root):
-        raise FileNotFoundError("Folder not found")
+        raise FileNotFoundError(settings.bi("المجلد غير موجود.", "Folder not found.", "Dossier introuvable."))
     res = disk_analyzer.scan_path(root, top_files=40, top_folders=25)
     _LAST_SCAN["root"] = root
+    res["categories"] = [{**c, "name": T(c["name"])} for c in res.get("categories", [])]
+    res["folders"] = [{**f, "name": T(f["name"]) if not f.get("is_dir") else f["name"]} for f in res.get("folders", [])]
     return res
 
 
@@ -526,7 +552,7 @@ def api_net_set_dns(a: dict) -> dict:
     preset = next((p for p in maintenance.DNS_PRESETS if p[0] == a.get("preset")), None)
     if not preset:
         raise ValueError("Unknown preset")
-    return {"label": maintenance.set_dns(int(a.get("index")), list(preset[2]))}
+    return {"label": T(maintenance.set_dns(int(a.get("index")), list(preset[2])))}
 
 
 def api_net_action(a: dict) -> dict:
@@ -596,10 +622,10 @@ def api_backup_action(a: dict) -> dict:
     act = a.get("action")
     if act == "restore_point":
         ok, msg = backup.create_restore_point("PC Boost - Manual")
-        return {"ok": ok, "msg": msg}
+        return {"ok": ok, "msg": T(msg)}
     if act == "protection":
         ok, msg = backup.enable_system_protection()
-        return {"ok": ok, "msg": msg}
+        return {"ok": ok, "msg": T(msg)}
     if act == "open_backups":
         os.startfile(str(util.BACKUP_DIR))  # type: ignore[attr-defined]
     elif act == "open_log":
@@ -614,13 +640,14 @@ def api_backup_action(a: dict) -> dict:
 def api_sched(a: dict) -> dict:
     act = a.get("action")
     if act == "status":
-        return scheduler.get_status()
+        st = scheduler.get_status()
+        return {**st, "state": settings.tx_sched_state(st.get("state")), "last": T(st.get("last", ""))}
     if act == "enable":
         days = [d[0] for d in scheduler.DAYS]
         day, tm = a.get("day", "FRI"), str(a.get("time", "03:00"))
         if day not in days or len(tm) != 5:
             raise ValueError("Bad schedule")
-        return {"msg": scheduler.enable_schedule(day, tm)}
+        return {"msg": T(scheduler.enable_schedule(day, tm))}
     if act == "disable":
         scheduler.disable_schedule()
         return {"ok": True}
@@ -668,6 +695,8 @@ def api_update_now(a: dict) -> dict:
         shutdown_cb=lambda: threading.Timer(0.25, lambda: APP and APP.quit()).start(),
         manual=True,
     )
+    if res.get("reason"):
+        res["reason"] = T(res["reason"])
     res["status"] = self_update.status_summary()
     return res
 
@@ -744,7 +773,7 @@ class Jobs:
                 job["ok"] = True
             except Exception as e:  # noqa: BLE001
                 util.warn(f"[{name}] {e}")
-                job["ok"], job["error"] = False, str(e) or e.__class__.__name__
+                job["ok"], job["error"] = False, T(str(e) or e.__class__.__name__)
             finally:
                 job["ev"].set()
 

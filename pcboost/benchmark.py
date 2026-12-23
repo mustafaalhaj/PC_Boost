@@ -58,10 +58,11 @@ def health_score(analysis: dict | None = None) -> dict:
     st_pts = 12 if st_cnt <= 3 else 9 if st_cnt <= 6 else 5
     pwr_pts = 8 if any(w in plan for w in ("high", "ultimate", "عالي", "فائق")) else 4
     boot_pts = st_pts + pwr_pts
+    plan_disp = settings.tx_plan(a.get("power_plan"))
     boot_note = settings.bi(
-        f"{st_cnt} برامج بدء تشغيل • الخطة: {a.get('power_plan') or '—'}",
-        f"{st_cnt} startup apps • Plan: {a.get('power_plan') or '—'}",
-        f"{st_cnt} apps démarrage • Plan : {a.get('power_plan') or '—'}",
+        f"{st_cnt} برامج بدء تشغيل • الخطة: {plan_disp}",
+        f"{st_cnt} startup apps • Plan: {plan_disp}",
+        f"{st_cnt} apps démarrage • Plan : {plan_disp}",
     )
 
     # 5. Optimization & Freshness (20 pts)
@@ -204,7 +205,11 @@ def run_benchmark(drive_root: str = "C:\\", size_mb: int = 128, label: str = "")
     entry = {
         "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "drive": drive_root,
-        "label": label or ("بعد التحسين" if backup.load_journal() else "قبل التحسين"),
+        "label": label or (
+            settings.bi("بعد التحسين", "After Boost", "Après boost")
+            if backup.load_journal()
+            else settings.bi("قبل التحسين", "Before Boost", "Avant boost")
+        ),
         "write_mbs": write_mbs,
         "read_mbs": read_mbs,
         "small_fps": small_fps,
