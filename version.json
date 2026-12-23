@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "branch": "main",
+  "notes": "PC Boost v1.0.0 — Automated Boot Startup, Safe GitHub Boot-Only Auto-Update & Full Interactive Guide",
+  "min_python": "3.10"
+}

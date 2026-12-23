@@ -1,0 +1,22 @@
+# Runtime & machine-specific user data (NEVER overwrite or leak user backups/logs)
+data/*
+!data/.gitkeep
+
+# Bundled portable Python & compiled EXE (distribute in GitHub Releases so code updates stay <1 MB)
+python/
+PCBoost.exe
+build/
+dist/
+*.spec
+
+# Local Windows shortcuts (recreated automatically per user machine on first launch)
+*.lnk
+
+# Python caches & temporary artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

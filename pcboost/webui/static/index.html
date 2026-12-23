@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Boost</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="boot">
+  <img src="/brand.png" class="boot-brand" alt="" onerror="this.style.display='none'">
+  <div class="boot-logo" id="boot-logo"></div>
+  <div class="boot-name">PC&nbsp;BOOST <span class="boot-ver">v1.0.0</span></div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-line" id="boot-line">initializing core…</div>
+</div>
+
+<div id="app" hidden>
+  <aside id="dock"></aside>
+  <main id="stage">
+    <header id="topbar"></header>
+    <section id="view"></section>
+    <footer id="termbar"></footer>
+  </main>
+</div>
+
+<div id="toasts"></div>
+<div id="modal-root"></div>
+
+<script src="/icons.js"></script>
+<script src="/lang-fr.js"></script>
+<script src="/core.js"></script>
+<script src="/bg.js"></script>
+<script src="/pages-a.js"></script>
+<script src="/pages-b.js"></script>
+<script src="/pages-c.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

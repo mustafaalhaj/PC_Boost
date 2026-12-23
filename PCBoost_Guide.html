@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Boost v1.0.0 — Interactive User Guide (EN / AR / FR)</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --sidebar: #ffffff;
+    --card: #ffffff;
+    --code-bg: #f1f5f9;
+    --hover-bg: #eef2f6;
+    --border: #d8dee6;
+    --text: #1f2328;
+    --muted: #57606a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --warn: #b45309;
+    --danger: #b91c1c;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 272px 1fr;
+    min-height: 100vh;
+  }
+  aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--sidebar);
+    border-inline-end: 1px solid var(--border);
+    padding: 22px 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-logo {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    background: var(--accent);
+    display: grid; place-items: center;
+    font-size: 15px; font-weight: 700; color: #ffffff;
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16.5px; line-height: 1.25; color: var(--text); }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .lang-switch {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .lang-btn {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .lang-btn:hover { background: var(--hover-bg); }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .search-box {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  .search-box::placeholder { color: var(--muted); }
+  .search-box:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+    margin-bottom: 3px;
+  }
+  nav a:hover, nav a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  main { padding: 28px 34px 56px; max-width: 1100px; }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 26px;
+  }
+  .hero h2 { font-size: 22px; color: var(--text); margin-bottom: 8px; }
+  .hero p { color: var(--muted); font-size: 14.5px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge {
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .badge.green, .badge.blue, .badge.yellow, .badge.red {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  section { margin-bottom: 34px; scroll-margin-top: 20px; }
+  .sec-title {
+    font-size: 18.5px;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .card h3 { font-size: 15.5px; color: var(--text); margin-bottom: 6px; }
+  .card p, .card li { color: var(--muted); font-size: 14px; }
+  .card ul, .card ol { padding-inline-start: 20px; margin-top: 8px; }
+  .card li { margin-bottom: 5px; }
+  .mode-card { border-top: 3px solid var(--accent); }
+  .mode-card.mint, .mode-card.blue, .mode-card.green, .mode-card.yellow, .mode-card.red, .mode-card.purple {
+    border-top-color: var(--accent);
+  }
+  .warn-card {
+    background: var(--card);
+    border-color: var(--border);
+    border-inline-start: 4px solid var(--warn);
+  }
+  .danger-card {
+    background: var(--card);
+    border-color: var(--border);
+    border-inline-start: 4px solid var(--danger);
+  }
+
+  .cmd-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 9px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    direction: ltr;
+    overflow-x: auto;
+  }
+  .copy-btn {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .pill:hover { background: var(--hover-bg); }
+  .pill.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  details.faq {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  details.faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.faq summary::after {
+    content: "+";
+    font-size: 16px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .dev-foot {
+    margin-top: 24px;
+    padding: 15px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--sidebar);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .dev-foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .dev-foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; border-inline-end: none; border-bottom: 1px solid var(--border); }
+    main { padding: 20px 16px 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="brand-logo">PB</div>
+      <div>
+        <h1>PC Boost</h1>
+        <span id="brandSub">الدليل التفاعلي الشامل</span>
+      </div>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btnAr" onclick="setLang('ar')">العربية</button>
+      <button class="lang-btn" id="btnFr" onclick="setLang('fr')">Français</button>
+    </div>
+    <input id="searchInput" class="search-box" type="search" placeholder="ابحث في الميزات والأوامر...">
+    <nav id="sideNav"></nav>
+  </aside>
+
+  <main>
+    <div class="hero" id="heroBox"></div>
+
+    <section id="start">
+      <h2 class="sec-title" id="tStart"></h2>
+      <div class="grid g2" id="startCards"></div>
+    </section>
+
+    <section id="updates">
+      <h2 class="sec-title" id="tUpdates"></h2>
+      <div class="grid g2" id="updatesCards"></div>
+    </section>
+
+    <section id="modes">
+      <h2 class="sec-title" id="tModes"></h2>
+      <div class="grid g2" id="modesCards"></div>
+    </section>
+
+    <section id="focus">
+      <h2 class="sec-title" id="tFocus"></h2>
+      <div class="grid g2" id="focusCards"></div>
+    </section>
+
+    <section id="oc">
+      <h2 class="sec-title" id="tOc"></h2>
+      <div class="grid g3" id="ocCards"></div>
+    </section>
+
+    <section id="modules">
+      <h2 class="sec-title" id="tModules"></h2>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="grid g2" id="modulesGrid"></div>
+    </section>
+
+    <section id="control">
+      <h2 class="sec-title" id="tControl"></h2>
+      <div class="grid g2" id="controlCards"></div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title" id="tFaq"></h2>
+      <div id="faqList"></div>
+    </section>
+
+    <div class="dev-foot" id="devFoot"></div>
+  </main>
+</div>
+
+<script>
+const CONTENT = {
+  ar: {
+    brandSub: "الدليل التفاعلي الشامل v1.0",
+    searchPh: "ابحث في الميزات والأوامر...",
+    nav: [
+      { id: "start", icon: "🚀", text: "التشغيل الدائم من أول مرة" },
+      { id: "updates", icon: "🔄", text: "التحديث المباشر من GitHub" },
+      { id: "modes", icon: "🎯", text: "الأوضاع السريعة (6 حزم)" },
+      { id: "focus", icon: "🔥", text: "تركيز الطاقة والمفضلة" },
+      { id: "oc", icon: "⚡", text: "العتاد وكسر السرعة والمراوح" },
+      { id: "modules", icon: "🧩", text: "أقسام الواجهة (14 صفحة)" },
+      { id: "control", icon: "🛑", text: "الإيقاف وإلغاء التطبيق" },
+      { id: "faq", icon: "❓", text: "الأسئلة الشائعة" },
+    ],
+    heroTitle: "دليل PC Boost الشامل — تسريع Windows + تحديث تلقائي + تحكم كامل",
+    heroDesc: "تصميم عام 3000 الحديث مع أيقونات متحركة وألوان مريحة للعين (نافذة تطبيق مستقلة بدون تبويبات متصفح، مع واجهة سطح مكتب احتياطية إذا لم يوجد متصفح) و3 لغات (EN / AR / FR)، و68+ تويكاً قابلاً للتراجع، و6 أوضاع تسريع، ومراوح GPU 100%، وبقاء دائم في شريط المهام مع إشعار بلغة التطبيق.",
+    badges: [
+      { cls: "green", text: "✔ يعمل بـ Python 3.12 القياسي بدون مكتبات خارجية" },
+      { cls: "blue", text: "✔ تشغيل واحد دائم بدون رسائل UAC مع كل إقلاع" },
+      { cls: "yellow", text: "✔ تحديث آمن عند الإقلاع فقط مع تراجع تلقائي" },
+      { cls: "red", text: "✔ 68+ تويك + 6 أوضاع + مراوح 100% + مؤقت 0.5ms" },
+    ],
+    secTitles: {
+      start: "🚀 التشغيل الواحد والتشغيل التلقائي الدائم مع Windows",
+      updates: "🔄 التحديث التلقائي المباشر من GitHub (عند إقلاع Windows فقط)",
+      modes: "🎯 أوضاع التسريع الـ 6 (بضغطة زر مع تراجع كامل)",
+      focus: "🔥 تركيز الطاقة على تطبيق محدد + المفضلة التلقائية",
+      oc: "⚡ محرك العتاد وكسر السرعة والتبريد 100%",
+      modules: "🧩 جميع أقسام البرنامج في الواجهة الحديثة",
+      control: "🛑 الأمان، إيقاف التشغيل، وإلغاء التطبيق بالكامل",
+      faq: "❓ الأسئلة الشائعة",
+    },
+    startCards: [
+      {
+        title: "1. التشغيل عبر CMD / الطرفية (الطريقة الرئيسية)",
+        desc: "افتح مجلد البرنامج ← اضغط كليك يمين في مساحة فارغة واختر «Open in Terminal» (أو اكتب cmd في شريط المسار) ثم شغّل:",
+        list: [
+          "يطلب صلاحيات المسؤول (UAC) مرة واحدة فقط في أول تشغيل.",
+          "يسجّل مهمة PCBoost_AutoStart بصلاحيات عالية ليفتح تلقائياً عند الإقلاع بدون رسائل UAC.",
+          "الإغلاق (✕) يصغّر الأداة بجانب الساعة مع تنبيه بلغة التطبيق الحالية، وإعادة التشغيل توقظ النافذة فوراً.",
+          "على الأجهزة بدون Smart App Control يمكنك أيضاً فتح PCBoost.exe مباشرة."
+        ],
+        cmds: [
+          "python\\pythonw.exe main.py",
+          "PCBoost.exe"
+        ]
+      },
+      {
+        title: "2. أوامر CMD الإضافية للتحكم السريع",
+        desc: "يمكنك استخدام أوامر CMD التالية في أي وقت للتحليل أو التيربو أو الإلغاء الكامل:",
+        list: [
+          "--analyze : طباعة تقرير فحص النظام والصحة في CMD",
+          "--activate extreme_turbo / --revert : تشغيل أو إلغاء أي حزمة",
+          "--uninstall : إزالة التشغيل التلقائي والصيانة والاختصار نهائياً",
+          "--classic / --no-admin : الواجهة الكلاسيكية بدون متصفح / بدون مسؤول"
+        ],
+        cmds: [
+          "python\\python.exe main.py --analyze",
+          "python\\python.exe main.py --activate extreme_turbo",
+          "python\\python.exe main.py --uninstall"
+        ]
+      }
+    ],
+    updatesCards: [
+      {
+        title: "متى وكيف يفحص التطبيق التحديثات من GitHub؟",
+        desc: "صُمم نظام التحديث ليكون خفيفاً وذكياً دون استهلاك موارد الجهاز أو مقاطعتك أثناء العمل:",
+        list: [
+          "يفحص تلقائياً عند إقلاع Windows فقط (بعد ~15 ثانية من الإقلاع لاستقرار الإنترنت، مع محاولتين احتياطيتين فقط إذا لم يكن الـ Wi-Fi متصلاً لحظتها ثم يتوقف تماماً حتى الإقلاع القادم).",
+          "لا يقوم بأي فحص متكرر كل بضع ثوانٍ أو دقائق أثناء عملك أو لعبك.",
+          "يعتمد على ملف version.json الخفيف وفحص آخر التغييرات في مستودع mustafaalhaj/PC_Boost باستخدام ETag بدون استنزاف حدود GitHub.",
+          "يتوفر زر «فحص وتحديث الآن» داخل الإعدادات للتحديث اليدوي الفوري في أي لحظة."
+        ]
+      },
+      {
+        title: "حماية كاملة أثناء التحديث (صفر تخريب + تراجع تلقائي)",
+        desc: "قبل استبدال أي ملف بايثون، تمر حزمة التحديث بـ 4 فحوصات أمان تلقائية:",
+        list: [
+          "تحميل في مجلد معزول (data/_update_stage/) وفحص سلامة الأرشيف والملفات الأساسية.",
+          "تشغيل فحص الصيغة البرمجية (python -m compileall) على كل ملفات بايثون الجديدة قبل لمس أي ملف شغال.",
+          "حماية صارمة: لا يمس التطبيق أبداً مجلد data/ (إعداداتك، سجل التعديلات journal.json، والنسخ الاحتياطية) ولا مجلد python/.",
+          "حفظ نسخة سابقة في data/_update_prev/؛ وإذا فشل إقلاع النسخة الجديدة لأي سبب، يرجع تلقائياً للنسخة السابقة السليمة."
+        ]
+      }
+    ],
+    modesCards: [
+      { cls: "mint", title: "1. الحزمة الآمنة الشاملة (Safe Pack)", desc: "تطبّق التعديلات الآمنة المستحسنة (خطة الطاقة، وضع الألعاب، إيقاف الإعلانات والتتبع DiagTrack، إيقاف Gradle، وتفريغ RAM) بدون أي مخاطرة." },
+      { cls: "blue", title: "2. الحزمة المتوسطة الاحترافية (Balanced Pack)", desc: "تضيف تحسينات NTFS/NVMe وHAGS وDirectX Flip VRR وMMCSS Pro ومنع تعليق USB وتوفير طاقة الشبكة ومنع عمل المتصفحات بالخلفية." },
+      { cls: "blue", title: "3. وضع النسخ السريع (Fast Copy)", desc: "يوقف OneDrive وبرامج التورنت وخدمة الفهرسة WSearch مؤقتاً ويوسع كاش NTFS ويحرر RAM لتسريع نسخ ونقل الملفات الكبيرة." },
+      { cls: "green", title: "4. حزمة الألعاب الاحترافية (Gaming Pro)", desc: "يطلق Turbo Aggressive وEPP=0 وفك الأنوية P+E وGPU MSI High وHAGS وASPM Off ومؤقت النواة 0.5ms وماوس Raw 1:1 وتعطيل Nagle." },
+      { cls: "yellow", title: "5. حزمة أقصى أداء للنظام (Max Everything)", desc: "يدمج الحزمة الآمنة والمتوسطة والألعاب مع NoPagingExecutive وIoPageLockLimit 128MB وNVMe NoIdle وTdrDelay 10s ومؤقت 0.5ms." },
+      { cls: "red", title: "6. وضع التيربو الاحترافي الخارق 🔥 (Extreme Turbo)", desc: "الأقوى إطلاقاً: يمنع خمول CPU C-States + IRQ8 + إيقاف ضغط الذاكرة + قفل بوست NVIDIA + خيار تشغيل جميع المراوح 100% + مؤقت 0.5ms." }
+    ],
+    focusCards: [
+      {
+        title: "توجيه كامل طاقة الجهاز لتطبيق أو لعبة واحدة",
+        desc: "من تبويب «تركيز الطاقة (Focus Lock)» اختر أي تطبيق مفتوح لتطبيق التحسينات التالية فوراً:",
+        list: [
+          "رفع أولوية المعالج (عالي / فوق العادي / الوقت الحقيقي) + منع EcoQoS.",
+          "دفع برامج الخلفية لأنوية الكفاءة وتقليل أولوية القرص والذاكرة لها.",
+          "ضبط مؤقت النواة الدقيق على 0.5ms وتفعيل خطة الأداء الفائق.",
+          "تحرير RAM للعمليات الأخرى وإيقاف المشتتات (OneDrive / التورنت / Gradle) مؤقتاً."
+        ]
+      },
+      {
+        title: "مفضلة التركيز التلقائي (Auto-Focus Watchlist)",
+        desc: "أضف ألعابك أو برامجك المفضلة بزر «أضف للمفضلة التلقائية» لتعمل آلياً من الخلفية:",
+        list: [
+          "بمجرد تشغيل اللعبة أو البرنامج، يفعّل PC Boost التركيز تلقائياً (حتى وهو مصغّر بجانب الساعة).",
+          "يعزز تلقائياً أي عمليات فرعية جديدة ينشئها التطبيق أثناء التشغيل.",
+          "فور إغلاق التطبيق، يعيد النظام والعمليات والأولويات إلى حالتها الطبيعية تلقائياً."
+        ]
+      }
+    ],
+    ocCards: [
+      {
+        title: "🧩 المعالج (CPU & Board)",
+        desc: "يفحص نوع المعالج والأنوية واللوحة والـ BIOS وهل المعامل مفتوح أم مقفول (المعالجات المقفولة لا تُكسر أبداً، بل يُفعّل لها Turbo Aggressive وEPP=0 وفك ركن أنوية P+E بأمان)."
+      },
+      {
+        title: "🎮 كرت الشاشة والمراوح 100% (GPU)",
+        desc: "يعرض الحرارة والحمل والـ VRAM والطاقة والتردد والمراوح لحظياً. يتيح تفعيل التبريد الأقصى للمراوح 100% عبر NVAPI + SYSCOOLPOL وقفل تردد بوست NVIDIA وMSI High وHAGS وTdrDelay."
+      },
+      {
+        title: "💾 الذاكرة والمؤقت 0.5ms (RAM & Timer)",
+        desc: "يفحص شرائح الرام وحالة XMP/EXPO (كسر الرام يظل من BIOS فقط لتجنب الشاشة الزرقاء)، مع تفعيل NoPagingExecutive وIoPageLockLimit ومؤقت النواة 0.5ms."
+      }
+    ],
+    filterLabels: { all: "الكل (14 صفحة)", perf: "الأداء والعتاد", clean: "التنظيف والتخزين", net: "الشبكة والصيانة والأمان" },
+    modules: [
+      { cat: "perf", icon: "🏠", name: "لوحة التحكم (Control Hub)", desc: "مراقبة حيّة لـ CPU / RAM / القرص / الشبكة مع Orb تفاعلي ودرجة صحة الجهاز وزر Boost Now." },
+      { cat: "perf", icon: "🎯", name: "أوضاع التسريع (Boost Profiles)", desc: "6 أوضاع تسريع متدرجة من الآمن حتى Extreme Turbo + مراوح 100% مع زر إلغاء واستعادة كاملة." },
+      { cat: "perf", icon: "⚡", name: "التعديلات (Tweaks — 68 تويك)", desc: "تعديلات الأداء والخصوصية والخدمات مصنّفة (آمن / متقدم / احترافي) مع زر تطبيق المستحسن وتراجع فردي." },
+      { cat: "perf", icon: "🖥", name: "العتاد وكسر السرعة (Hardware & OC)", desc: "مراقبة GPU/CPU/RAM الحية، زر مراوح 100% الفوري، مؤقت النواة 0.5ms، ومحرك التعزيز الاحترافي." },
+      { cat: "perf", icon: "🔥", name: "تركيز الطاقة (Focus Lock)", desc: "توجيه طاقة CPU وI/O وRAM لتطبيق واحد + مفضلة التركيز التلقائي عند فتح الألعاب." },
+      { cat: "perf", icon: "⚙", name: "العمليات (Processes)", desc: "تجميع العمليات الثقيلة (Java/Gradle، OneDrive، التورنت، المتصفحات) وإغلاقها بأمان مع حماية النظام." },
+      { cat: "perf", icon: "🚀", name: "بدء التشغيل (Startup Matrix)", desc: "تعطيل وتفعيل برامج الإقلاع بنفس آلية مدير المهام (StartupApproved) بدون حذف القيود." },
+      { cat: "clean", icon: "🧹", name: "تنظيف النظام (Deep Cleaner — 13 هدفاً)", desc: "تنظيف الملفات المؤقتة وكاش المتصفحات والظلال وتحديثات Windows وسجلات الأعطال وسلة المحذوفات بأمان." },
+      { cat: "clean", icon: "📊", name: "التخزين والمكررات (Storage Map & Duplicates)", desc: "اكتشاف أكبر المجلدات والملفات، والبحث عن الملفات المكررة تماماً ببصمة SHA-256 ونقلها للسلة مع إبقاء النسخة الأصلية." },
+      { cat: "net", icon: "🌐", name: "الشبكة والـ DNS والجدار الناري (Net Matrix)", desc: "رسم بياني لحظي للتحميل والرفع، حظر أي برنامج في الجدار الناري بضغطة زر، اختبار أسرع DNS، وضبط TCP/Winsock." },
+      { cat: "net", icon: "📦", name: "التطبيقات والتحديثات (Apps & winget)", desc: "إزالة تطبيقات Windows الإضافية بأمان (Debloater) مع إمكانية الاستعادة + تحديث برامج الجهاز عبر winget." },
+      { cat: "net", icon: "🩺", name: "الاختبار والصيانة (Bench & Repair)", desc: "اختبار سرعة حقيقي 128MB قبل/بعد، تقرير صحة HTML، فحص صحة الأقراص، SSD TRIM، وإصلاح SFC / DISM." },
+      { cat: "clean", icon: "💾", name: "النسخ والتراجع (Snapshot & Undo)", desc: "نقطة استعادة للنظام، سجل التعديلات journal.json، نسخ .reg في data/backups، تصدير/استيراد JSON، وتراجع عن الكل." },
+      { cat: "perf", icon: "🔧", name: "الإعدادات والأتمتة والتحديثات", desc: "التشغيل التلقائي، التحديث المباشر من GitHub عند الإقلاع، التصغير للـ Tray، Auto RAM، Auto Game، الجدولة الأسبوعية، واللغة (AR/EN/FR)." }
+    ],
+    controlCards: [
+      {
+        cls: "warn-card",
+        title: "1. إغلاق البرنامج من الخلفية (الخروج النهائي)",
+        desc: "الضغط على زر ✕ يصغّر الأداة بجانب الساعة لتستمر الأتمتة. لإغلاق البرنامج بالكامل:",
+        list: [
+          "من شريط المهام: انقر بزر الفأرة الأيمن على أيقونة PC Boost بجانب الساعة ← اختر «خروج نهائي».",
+          "أو من داخل الواجهة: افتح «الإعدادات» ← اضغط زر «إنهاء التطبيق».",
+          "أو أطفئ خيار «التصغير إلى شريط المهام عند الإغلاق» من الإعدادات ليغلق زر ✕ التطبيق مباشرة."
+        ]
+      },
+      {
+        cls: "warn-card",
+        title: "2. منع التشغيل التلقائي مع Windows أو إيقاف التحديث",
+        desc: "يمكنك إيقاف التشغيل التلقائي في أي وقت ولن يعيد التطبيق تفعيله أبداً:",
+        list: [
+          "من داخل البرنامج: «الإعدادات» ← أطفئ «تشغيل تلقائي مع إقلاع Windows».",
+          "لإيقاف الصيانة الأسبوعية: «الإعدادات» ← قسم الصيانة الأسبوعية ← اضغط «إيقاف».",
+          "لإيقاف التحديث التلقائي من GitHub: «الإعدادات» ← أطفئ «فحص وتحديث تلقائي عند إقلاع Windows فقط»."
+        ]
+      },
+      {
+        cls: "",
+        title: "3. أوامر Windows اليدوية لإيقاف التشغيل والمهام",
+        desc: "إذا أردت إزالة مهام الجدولة أو مفتاح التشغيل من الطرفية مباشرة دون فتح التطبيق (انسخ الأمر وشغّله في CMD أو PowerShell كمسؤول):",
+        cmds: [
+          "schtasks /Delete /TN \"PCBoost_AutoStart\" /F",
+          "schtasks /Delete /TN \"\\PCBoost_WeeklyMaintenance\" /F",
+          "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"PCBoost\" /f"
+        ]
+      },
+      {
+        cls: "danger-card",
+        title: "4. الإلغاء الكامل وإزالة التطبيق بأمان (4 خطوات)",
+        desc: "لإلغاء تثبيت PC Boost وإرجاع جهازك كما كان قبل التثبيت:",
+        list: [
+          "الخطوة 1: إذا فعّلت وضع تسريع أو تركيز طاقة، اضغط «إلغاء الوضع» / «إيقاف التركيز».",
+          "الخطوة 2: افتح «النسخ والتراجع» ← اضغط «تراجع عن الكل» لاستعادة جميع إعدادات Windows الأصلية.",
+          "الخطوة 3: شغّل أمر الإلغاء الجاهز التالي (يحذف التشغيل التلقائي وجدولة الصيانة واختصار سطح المكتب دفعة واحدة).",
+          "الخطوة 4: اختر «خروج نهائي» من أيقونة الساعة، ثم احذف مجلد PC Boost بالكامل."
+        ],
+        cmd: "python\\python.exe main.py --uninstall"
+      }
+    ],
+    faqs: [
+      { q: "هل سيطلب التطبيق صلاحيات المسؤول (UAC) كل مرة أفتح فيها الكمبيوتر؟", a: "لا. يطلب الموافقة مرة واحدة فقط في أول تشغيل لتسجيل مهمة PCBoost_AutoStart بصلاحيات عالية في Windows Task Scheduler. من بعدها يشتغل تلقائياً عند كل إقلاع بكامل صلاحياته في شريط المهام دون أي رسالة UAC." },
+      { q: "متى يفحص التحديثات من GitHub؟ وهل يبطئ الجهاز بفحص متكرر؟", a: "يفحص مرة واحدة فقط عند إقلاع Windows (بعد ~15 ثانية لاستقرار الاتصال) بدون أي فحص متكرر أثناء استخدامك أو لعبك. كما يفحص التحديث بـ compileall قبل التطبيق مع تراجع تلقائي فوري عند أي خلل." },
+      { q: "هل تمس تحديثات GitHub إعداداتي أو نسخي الاحتياطية؟", a: "أبداً. التحديث يستبدل ملفات التطبيق البرمجية فقط (main.py وpcboost وassets والدليل) ويستثني مجلد data/ ومجلد python/ بالكامل." },
+      { q: "كيف أوقف التطبيق نهائياً أو أمنعه من التشغيل مع Windows؟", a: "من «الإعدادات» أطفئ «تشغيل تلقائي مع إقلاع Windows»، ثم كليك يمين على الأيقونة بجانب الساعة واختر «خروج نهائي» — أو شغّل «python\\python.exe main.py --uninstall» لتنظيف كل المهام والاختصارات بأمر واحد." },
+      { q: "هل يكسر البرنامج سرعة معالجي أو كرت الشاشة إذا لم يكن يدعم؟", a: "لا. وحدة الفحص تتحقق من دعم المعامل المفتوح وحرارة وحدود طاقة الكرت أولاً. المعالجات المقفولة لا تُكسر أبداً، كما يمكنك تشغيل أو إيقاف المراوح 100% من صفحة العتاد في أي وقت." }
+    ],
+    footLeft: "PC Boost • تم التطوير بواسطة Mustafa Alhaj Mustafa • GitHub: mustafaalhaj/PC_Boost",
+    footLink: "Instagram: @mustafa.alhaj.mustafa",
+    copy: "نسخ",
+    copied: "تم النسخ"
+  },
+
+  en: {
+    brandSub: "Interactive Guide v1.0",
+    searchPh: "Search features & commands...",
+    nav: [
+      { id: "start", icon: "🚀", text: "One-Click Permanent Start" },
+      { id: "updates", icon: "🔄", text: "GitHub Boot Auto-Update" },
+      { id: "modes", icon: "🎯", text: "6 Boost Profiles" },
+      { id: "focus", icon: "🔥", text: "App Focus & Watchlist" },
+      { id: "oc", icon: "⚡", text: "Hardware, OC & 100% Fans" },
+      { id: "modules", icon: "🧩", text: "All Modules (14 Pages)" },
+      { id: "control", icon: "🛑", text: "Stop, Disable & Uninstall" },
+      { id: "faq", icon: "❓", text: "FAQ" },
+    ],
+    heroTitle: "PC Boost Complete Guide — Windows Optimization, Boot Auto-Update & Full Control",
+    heroDesc: "Futuristic Year-3000 animated Windows optimization suite in a dedicated frameless App Window (no browser tabs, with automatic native Tkinter fallback on browserless systems), EN / AR / FR switching, calm Slate & Mint colors, 68+ reversible tweaks, 6 Boost Profiles, 100% GPU fans, permanent Tray residency, and boot-only GitHub updates.",
+    badges: [
+      { cls: "green", text: "✔ Standard Library Python 3.12 Only" },
+      { cls: "blue", text: "✔ Run Once -> Silent Elevated Boot Forever" },
+      { cls: "yellow", text: "✔ Boot-Only GitHub Update + Auto-Rollback" },
+      { cls: "red", text: "✔ 68+ Tweaks + 6 Profiles + 100% Fans + 0.5ms Timer" },
+    ],
+    secTitles: {
+      start: "🚀 Single-Run Setup & Permanent Silent Windows Startup",
+      updates: "🔄 Automatic GitHub Updates (On Windows Boot Only)",
+      modes: "🎯 6 One-Click Boost Profiles (Fully Reversible)",
+      focus: "🔥 App Focus Lock & Auto-Focus Watchlist",
+      oc: "⚡ Hardware Monitor, Safe OC & 100% Cooling Fans",
+      modules: "🧩 All Application Pages in the Modern WebUI",
+      control: "🛑 Safety, Stopping Background Runs & Full Uninstall",
+      faq: "❓ Frequently Asked Questions",
+    },
+    startCards: [
+      {
+        title: "1. Launch via CMD / Terminal (Primary Method)",
+        desc: "Open the PC Boost folder -> Right-click an empty space and click «Open in Terminal» (or type cmd in the Explorer address bar) and run:",
+        list: [
+          "Requests Administrator UAC ONCE on first launch.",
+          "Registers the Windows Task Scheduler job PCBoost_AutoStart (Highest RunLevel) for permanent silent boot startup.",
+          "Clicking Close (✕) keeps PC Boost permanently alive as a small System Tray icon with a localized alert in your active language, and re-launching wakes the window with ZERO UAC prompts.",
+          "On systems without strict Smart App Control, you can also open PCBoost.exe directly."
+        ],
+        cmds: [
+          "python\\pythonw.exe main.py",
+          "PCBoost.exe"
+        ]
+      },
+      {
+        title: "2. Additional CMD Commands",
+        desc: "Use these CMD switches anytime for quick diagnostics, turbo activation, or full cleanup:",
+        list: [
+          "--analyze : Print console system & health report",
+          "--activate extreme_turbo / --revert : Toggle Boost Profiles",
+          "--uninstall : Remove auto-start, weekly maintenance task & Desktop shortcut",
+          "--classic / --no-admin : Built-in Tkinter fallback / limited non-admin mode"
+        ],
+        cmds: [
+          "python\\python.exe main.py --analyze",
+          "python\\python.exe main.py --activate extreme_turbo",
+          "python\\python.exe main.py --uninstall"
+        ]
+      }
+    ],
+    updatesCards: [
+      {
+        title: "When & How GitHub Updates Work",
+        desc: "Designed to deliver your pushed Python updates cleanly without background polling overhead:",
+        list: [
+          "Checks automatically ONLY on Windows boot (~15s after logon so Wi-Fi/LAN is ready, with at most 2 quick offline retries, then stops until next boot).",
+          "Never interrupts gaming, focus mode, or active work with periodic background polling.",
+          "Uses lightweight version.json + ETag commit checks on mustafaalhaj/PC_Boost (304 responses do not consume GitHub API rate limits).",
+          "Includes an instant manual 'Check & Update Now' button in Settings anytime."
+        ]
+      },
+      {
+        title: "Zero-Breakage Staging & Automatic Rollback",
+        desc: "Every update passes strict validation before touching live application files:",
+        list: [
+          "Downloads to isolated data/_update_stage/ and validates archive paths and required core files.",
+          "Runs python -m compileall syntax verification across all staged Python files before applying.",
+          "Strict User-Data Protection: NEVER overwrites or deletes data/ (settings, backups, journal.json) or python/.",
+          "Backs up the working code to data/_update_prev/; if a new build crashes during startup, PC Boost automatically rolls back."
+        ]
+      }
+    ],
+    modesCards: [
+      { cls: "mint", title: "1. Safe Pack (max_perf)", desc: "Applies all recommended safe UI, Game Mode, telemetry privacy, and service tweaks plus Gradle cleanup and RAM flush." },
+      { cls: "blue", title: "2. Balanced Pack (balanced_pro)", desc: "Adds NTFS/NVMe tuning, HAGS, DirectX Flip VRR, MMCSS Pro, USB/NIC power-saving off, and background browser suppression." },
+      { cls: "blue", title: "3. Fast Copy Mode (fast_copy)", desc: "Temporarily pauses OneDrive, torrent clients, and Windows Search indexing while boosting NTFS cache and freeing RAM for large transfers." },
+      { cls: "green", title: "4. Gaming Pro (gaming)", desc: "Enables Turbo Aggressive, EPP=0, P+E unparking, GPU MSI High, HAGS, ASPM Off, 0.5ms timer, Raw 1:1 mouse, and disables Nagle." },
+      { cls: "yellow", title: "5. Max Everything (ultra_max)", desc: "Combines Safe + Balanced + Gaming plus NoPagingExecutive, IoPageLockLimit 128MB, NVMe NoIdle, TdrDelay 10s, and 0.5ms timer." },
+      { cls: "red", title: "6. Extreme Turbo 🔥 (extreme_turbo)", desc: "Maximum output: CPU C-States Off + IRQ8 + Memory Compression Off + NVIDIA boost clock lock + optional 100% GPU Fans + 0.5ms timer." }
+    ],
+    focusCards: [
+      {
+        title: "Dedicate Full System Power to One Running App",
+        desc: "Select any running game or app in «Focus Lock» to engage:",
+        list: [
+          "High / Above Normal / Realtime CPU priority + disable EcoQoS throttling.",
+          "Push background processes to Efficiency Cores with low I/O & memory priority.",
+          "Engage 0.5ms kernel timer resolution and Ultimate/High performance power plan.",
+          "Trim background RAM and temporarily pause distractors (OneDrive / Torrents / Gradle)."
+        ]
+      },
+      {
+        title: "Auto-Focus Watchlist",
+        desc: "Save favorite apps with «Add to watchlist» for hands-free focusing:",
+        list: [
+          "Automatically focuses the app the moment it launches (even while PC Boost is minimized in the Tray).",
+          "Automatically boosts newly spawned child/worker processes.",
+          "Restores normal system priorities automatically as soon as the app exits."
+        ]
+      }
+    ],
+    ocCards: [
+      {
+        title: "🧩 CPU & Motherboard",
+        desc: "Inspects CPU model, cores, board, BIOS, and multiplier lock status. Locked CPUs are never overclocked — only safe Turbo Aggressive, EPP=0, and P+E core unparking are used."
+      },
+      {
+        title: "🎮 GPU & 100% Max Cooling Fans",
+        desc: "Live temp, load, VRAM, power, clock, and fan telemetry. Toggle instant 100% GPU fans via NVAPI + Active System Cooling (SYSCOOLPOL), MSI High, HAGS, and NVIDIA boost clock lock."
+      },
+      {
+        title: "💾 RAM & 0.5ms Kernel Timer",
+        desc: "Displays DIMM speeds and XMP/EXPO status (memory OC remains BIOS-only for stability), plus NoPagingExecutive, IoPageLockLimit, and 0.5ms NtSetTimerResolution."
+      }
+    ],
+    filterLabels: { all: "All (14 Pages)", perf: "Performance & Hardware", clean: "Cleanup & Storage", net: "Network, Maintenance & Safety" },
+    modules: [
+      { cat: "perf", icon: "🏠", name: "Control Hub", desc: "Live CPU/RAM/Disk/Net Orb telemetry, 0–100 Health Score, recommendations, and one-tap Boost Now." },
+      { cat: "perf", icon: "🎯", name: "Boost Profiles", desc: "6 progressive optimization packs from Safe to Extreme Turbo + 100% Fans with one-click full revert." },
+      { cat: "perf", icon: "⚡", name: "Tweaks (68 Tweaks)", desc: "Performance, Privacy, and Services tweaks grouped by Safe/Advanced/Pro with recommended batch apply & undo." },
+      { cat: "perf", icon: "🖥", name: "Hardware & OC", desc: "Live GPU/CPU/RAM gauges, instant 100% Fans toggle, 0.5ms Kernel Timer, and Extreme Overclock engine." },
+      { cat: "perf", icon: "🔥", name: "Focus Lock", desc: "Dedicate CPU, GPU, I/O, and RAM to one active app + Auto-Focus Watchlist." },
+      { cat: "perf", icon: "⚙", name: "Processes", desc: "Group heavy processes (Java/Gradle, OneDrive, Torrents) and close safely with protected system & AV guards." },
+      { cat: "perf", icon: "🚀", name: "Startup Matrix", desc: "Enable/disable startup programs cleanly via Windows StartupApproved keys without deleting entries." },
+      { cat: "clean", icon: "🧹", name: "Deep Cleaner (13 Targets)", desc: "Safely clear temp files, browser caches, shader caches, update cache, crash dumps, and Recycle Bin." },
+      { cat: "clean", icon: "📊", name: "Storage Map & Duplicate Finder", desc: "Analyze largest folders/files and detect exact SHA-256 duplicate files with safe Recycle Bin removal." },
+      { cat: "net", icon: "🌐", name: "Net Matrix & Firewall", desc: "Live upload/download charts, active app connections with one-click Firewall blocking, DNS benchmark, and TCP/Winsock reset." },
+      { cat: "net", icon: "📦", name: "Apps & Updates", desc: "Safe Windows App Debloater (remove & restore UWP apps) + installed software updates via winget." },
+      { cat: "net", icon: "🩺", name: "Bench & Repair", desc: "Real 128 MB Speed Benchmark with before/after history, HTML report export, disk health, SSD TRIM, and SFC/DISM." },
+      { cat: "clean", icon: "💾", name: "Snapshot & Undo", desc: "System Restore points, per-tweak rollback via journal.json, .reg backups, JSON profile export/import, and Undo All." },
+      { cat: "perf", icon: "🔧", name: "Settings & Automation", desc: "Auto-Start toggle, GitHub boot-only Auto-Update, Tray minimize, Auto RAM, Auto Game Mode, Weekly Scheduler, Dark/Light & AR/EN/FR." }
+    ],
+    controlCards: [
+      {
+        cls: "warn-card",
+        title: "1. Exit Completely (Stop Background Execution)",
+        desc: "Clicking ✕ minimizes PC Boost to the System Tray so background automation keeps working. To exit completely:",
+        list: [
+          "System Tray: Right-click the PC Boost icon near the clock -> click «Exit».",
+          "Inside the app: Go to «Settings» -> click «Quit App».",
+          "Or turn off «Minimize to system tray on close» in Settings so ✕ closes the app completely."
+        ]
+      },
+      {
+        cls: "warn-card",
+        title: "2. Disable Windows Auto-Start or GitHub Auto-Update",
+        desc: "Your opt-out preference is saved permanently — PC Boost will never re-enable auto-start once you turn it off:",
+        list: [
+          "Disable Windows Auto-Start: «Settings» -> toggle OFF «Start automatically with Windows».",
+          "Disable Weekly Maintenance: «Settings» -> Weekly Maintenance Scheduler -> click «Disable».",
+          "Disable GitHub Auto-Update: «Settings» -> toggle OFF «Auto-check & update on Windows boot only»."
+        ]
+      },
+      {
+        cls: "",
+        title: "3. Manual Windows Commands (Without Opening the App)",
+        desc: "You can remove the scheduled tasks or Run registry entry anytime via Command Prompt / PowerShell (Admin):",
+        cmds: [
+          "schtasks /Delete /TN \"PCBoost_AutoStart\" /F",
+          "schtasks /Delete /TN \"\\PCBoost_WeeklyMaintenance\" /F",
+          "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"PCBoost\" /f"
+        ]
+      },
+      {
+        cls: "danger-card",
+        title: "4. Complete Safe Uninstall (4 Simple Steps)",
+        desc: "To restore every tweak and cleanly remove PC Boost from your PC:",
+        list: [
+          "Step 1: Revert any active Boost Profile or Focus Lock.",
+          "Step 2: Open «Snapshot & Undo» -> click «Undo All» to restore all Windows settings.",
+          "Step 3: Run the built-in uninstall command below (cleans Auto-Start, Weekly Task, and Desktop shortcut in one shot).",
+          "Step 4: Choose «Exit» from the System Tray icon, then delete the PC Boost folder."
+        ],
+        cmd: "python\\python.exe main.py --uninstall"
+      }
+    ],
+    faqs: [
+      { q: "Will Windows ask for UAC Admin approval on every PC boot?", a: "No. UAC is requested once on first setup so Windows Task Scheduler registers PCBoost_AutoStart at Highest RunLevel. Every subsequent Windows boot launches PC Boost automatically with full privileges and zero UAC prompts." },
+      { q: "How often does it check GitHub for updates?", a: "Only once at Windows boot (~15s after startup for network stability), with zero repetitive polling while you work or game. Every update runs a compileall syntax check before applying and auto-rolls back if startup fails." },
+      { q: "Will GitHub updates overwrite my settings or backups?", a: "Never. Only application code/assets are updated; your data/ folder (settings.json, journal.json, backups/) and python/ directory are strictly untouched." },
+      { q: "How do I completely disable startup and remove PC Boost?", a: "Turn off 'Start automatically with Windows' in Settings (or run 'python\\python.exe main.py --uninstall'), click 'Undo All' in Snapshot & Undo, exit from the System Tray, and delete the folder." },
+      { q: "Will it overclock an unsupported CPU or GPU?", a: "No. Hardware inspection checks CPU unlock status and GPU thermal/power limits first. Locked CPUs are never overclocked, and 100% GPU fans can be toggled anytime from Hardware & OC." }
+    ],
+    footLeft: "PC Boost • Engineered by Mustafa Alhaj Mustafa • GitHub: mustafaalhaj/PC_Boost",
+    footLink: "Instagram: @mustafa.alhaj.mustafa",
+    copy: "Copy",
+    copied: "Copied"
+  },
+  fr: {
+    brandSub: "Guide Interactif v1.0.0",
+    searchPh: "Rechercher fonctionnalités & commandes...",
+    nav: [
+      { id: "start", icon: "🚀", text: "Démarrage Permanent" },
+      { id: "updates", icon: "🔄", text: "Mises à jour GitHub" },
+      { id: "modes", icon: "🎯", text: "6 Modes Boost" },
+      { id: "focus", icon: "🔥", text: "Focus & Liste Auto" },
+      { id: "oc", icon: "⚡", text: "Matériel, OC & 100%" },
+      { id: "modules", icon: "🧩", text: "Les 14+ Modules" },
+      { id: "control", icon: "🛑", text: "Arrêt & Désinstallation" },
+      { id: "faq", icon: "❓", text: "FAQ" },
+    ],
+    heroTitle: "Guide Complet PC Boost — Application Bureau Windows Autonome",
+    heroDesc: "Interface animée futuriste (design An 3000) en fenêtre applicative dédiée sans onglets de navigateur (avec repli automatique Tkinter si aucun navigateur n'est présent), EN / AR / FR, palette apaisante Slate & Menthe, 68+ réglages réversibles, 6 packs, ventilateurs 100% et zone de notification permanente.",
+    badges: [
+      { cls: "green", text: "✔ Application bureau native (sans navigateur)" },
+      { cls: "blue", text: "✔ UAC une seule fois -> démarrage silencieux permanent" },
+      { cls: "yellow", text: "✔ Mise à jour GitHub au démarrage + retour auto" },
+      { cls: "red", text: "✔ 68+ réglages + 6 packs + ventilateurs 100% + 0,5 ms" },
+    ],
+    secTitles: {
+      start: "🚀 Configuration Unique & Démarrage Permanent",
+      updates: "🔄 Mises à jour GitHub automatiques (au démarrage)",
+      modes: "🎯 6 Packs d'accélération réversibles",
+      focus: "🔥 Mode Focus & Liste automatique",
+      oc: "⚡ Moniteur Matériel, OC Sûr & Ventilateurs 100%",
+      modules: "🧩 Tous les modules de l'application",
+      control: "🛑 Fermeture, Arrêt & Désinstallation complète",
+      faq: "❓ Questions Fréquentes",
+    },
+    startCards: [
+      {
+        title: "1. Lancement via CMD / Terminal (Méthode principale)",
+        desc: "Ouvrez le dossier -> Clic droit dans un espace vide -> « Ouvrir dans le Terminal » (ou tapez cmd dans la barre d'adresse), puis exécutez :",
+        list: [
+          "Utilise le runtime Python 3.12 inclus sans aucune installation externe.",
+          "Demande les droits Administrateur (UAC) UNE SEULE FOIS au premier lancement.",
+          "Enregistre la tâche PCBoost_AutoStart au niveau maximal pour un démarrage silencieux permanent.",
+          "Vous pouvez aussi ouvrir PCBoost.exe sur les PC sans blocage Smart App Control."
+        ],
+        cmds: [
+          "python\\pythonw.exe main.py",
+          "PCBoost.exe"
+        ]
+      },
+      {
+        title: "2. Commandes CMD rapides & Zone de notification",
+        desc: "PC Boost reste intégré au système et contrôlable depuis CMD :",
+        list: [
+          "Chaque démarrage Windows lance PC Boost dans la zone de notification sans alerte UAC.",
+          "Fermer la fenêtre (✕) la réduit en petite icône près de l'horloge avec une notification dans la langue choisie (EN / AR / FR).",
+          "Relancer réouvre immédiatement la fenêtre sans redemander UAC."
+        ],
+        cmds: ["python\\python.exe main.py --analyze", "python\\python.exe main.py --activate extreme_turbo", "python\\python.exe main.py --uninstall"]
+      }
+    ],
+    updatesCards: [
+      {
+        title: "Mises à jour GitHub au démarrage uniquement",
+        desc: "Vérifie une seule fois au démarrage Windows via version.json + ETag, sans interrompre vos jeux ni votre travail."
+      },
+      {
+        title: "Validation & Retour arrière automatique",
+        desc: "Compile tous les fichiers Python dans data/_update_stage/ avant d'appliquer, sans jamais modifier data/ ni python/."
+      }
+    ],
+    modesCards: [
+      { cls: "mint", title: "1. Pack Sécurisé (max_perf)", desc: "Optimisations recommandées sûres, Mode Jeu, vie privée et purge RAM." },
+      { cls: "blue", title: "2. Pack Équilibré (balanced_pro)", desc: "Ajoute NTFS/NVMe, HAGS, DirectX Flip VRR, MMCSS Pro et USB/NIC." },
+      { cls: "blue", title: "3. Copie Rapide (fast_copy)", desc: "Met OneDrive/torrents/WSearch en pause et étend le cache NTFS." },
+      { cls: "green", title: "4. Gaming Pro (gaming)", desc: "Turbo Aggressive, EPP=0, HAGS, GPU MSI High, ASPM Off, timer 0,5 ms." },
+      { cls: "yellow", title: "5. Ultra Max (ultra_max)", desc: "Combine tout avec NoPagingExecutive, IoPageLockLimit 128 Mo et TDR 10s." },
+      { cls: "red", title: "6. Extreme Turbo 🔥 (extreme_turbo)", desc: "Puissance maximale : C-States Off, IRQ8, boost NVIDIA verrouillé et ventilateurs 100%." }
+    ],
+    focusCards: [
+      { title: "Priorité CPU/E-S sur une application", desc: "Donne priorité maximale à votre jeu et réduit les processus d'arrière-plan." },
+      { title: "Liste de surveillance automatique", desc: "Active le mode Focus automatiquement au lancement du jeu, même réduit dans la barre." }
+    ],
+    ocCards: [
+      { title: "🧩 CPU & Carte mère", desc: "Détecte le verrouillage usine du multiplicateur ; active Turbo Aggressive + EPP=0 + cœurs P+E." },
+      { title: "🎮 GPU & Ventilateurs 100%", desc: "Télémétrie temps réel, contrôle direct NVAPI 100% et verrouillage de boost sous 78°C." },
+      { title: "💾 RAM & Minuterie 0,5 ms", desc: "Affiche les profils XMP/EXPO (BIOS) et active NtSetTimerResolution 0,5 ms." }
+    ],
+    filterLabels: { all: "Tous", perf: "Perf & Matériel", clean: "Nettoyage & Stockage", net: "Réseau & Maintenance" },
+    modules: [
+      { cat: "perf", icon: "🏠", name: "Tableau de bord", desc: "Jauges CPU/RAM/Disque en direct et score de santé." },
+      { cat: "perf", icon: "🎯", name: "Modes Boost", desc: "6 packs complets en un clic avec annulation intégrale." },
+      { cat: "perf", icon: "⚡", name: "Réglages (68+)", desc: "Performance, confidentialité et services réversibles." },
+      { cat: "perf", icon: "🖥", name: "Matériel & OC", desc: "Capteurs CPU/RAM/GPU, ventilateurs 100% et minuterie 0,5 ms." },
+      { cat: "clean", icon: "🧹", name: "Nettoyeur & Doublons", desc: "Nettoyage sûr (13 cibles) et détection SHA-256." },
+      { cat: "net", icon: "🌐", name: "Réseau & Maintenance", desc: "Moniteur réseau, test DNS, SSD TRIM et SFC/DISM." }
+    ],
+    controlCards: [
+      { title: "1. Quitter définitivement", desc: "Clic droit sur l'icône près de l'horloge -> « Quitter ».", cmd: "python\\python.exe main.py --uninstall" }
+    ],
+    faqs: [
+      { q: "L'application nécessite-t-elle un navigateur ?", a: "Non. L'application s'exécute dans sa propre fenêtre bureau Python native même si Chrome et Edge sont désinstallés." },
+      { q: "Faut-il confirmer l'UAC à chaque démarrage ?", a: "Non, une seule fois lors du premier lancement ; la tâche PCBoost_AutoStart démarre ensuite silencieusement avec les droits Admin." }
+    ],
+    footLeft: "PC Boost • Développé par Mustafa Alhaj Mustafa • GitHub : mustafaalhaj/PC_Boost",
+    footLink: "Instagram : @mustafa.alhaj.mustafa",
+    copy: "Copier",
+    copied: "Copié !"
+  }
+};
+
+let curLang = "en";
+let curFilter = "all";
+
+function setLang(lang) {
+  curLang = CONTENT[lang] ? lang : "en";
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = curLang === "ar" ? "rtl" : "ltr";
+  document.getElementById("btnEn").classList.toggle("active", curLang === "en");
+  document.getElementById("btnAr").classList.toggle("active", curLang === "ar");
+  document.getElementById("btnFr").classList.toggle("active", curLang === "fr");
+  render();
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const t = CONTENT[curLang];
+    btn.textContent = t.copied;
+    setTimeout(() => (btn.textContent = t.copy), 1400);
+  });
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+}
+
+function renderCard(c, extraCls = "") {
+  const t = CONTENT[curLang];
+  const cls = [extraCls, c.cls || ""].filter(Boolean).join(" ");
+  let html = `<div class="card ${cls}"><h3>${escHtml(c.title)}</h3>`;
+  if (c.desc) html += `<p>${escHtml(c.desc)}</p>`;
+  if (c.list) html += `<ul>${c.list.map(x => `<li>${escHtml(x)}</li>`).join("")}</ul>`;
+  const cmds = c.cmds || (c.cmd ? [c.cmd] : []);
+  for (const cmd of cmds) {
+    html += `<div class="cmd-box"><code>${escHtml(cmd)}</code><button class="copy-btn" data-cmd="${escHtml(cmd)}" onclick="copyText(this, this.dataset.cmd)">${t.copy}</button></div>`;
+  }
+  return html + `</div>`;
+}
+
+function render() {
+  const t = CONTENT[curLang];
+  document.getElementById("brandSub").textContent = t.brandSub;
+  document.getElementById("searchInput").placeholder = t.searchPh;
+
+  document.getElementById("sideNav").innerHTML = t.nav
+    .map(n => `<a href="#${n.id}">${n.icon} ${escHtml(n.text)}</a>`).join("");
+
+  document.getElementById("heroBox").innerHTML = `
+    <h2>${escHtml(t.heroTitle)}</h2>
+    <p>${escHtml(t.heroDesc)}</p>
+    <div class="badges">${t.badges.map(b => `<span class="badge ${b.cls}">${escHtml(b.text)}</span>`).join("")}</div>
+  `;
+
+  document.getElementById("tStart").textContent = t.secTitles.start;
+  document.getElementById("startCards").innerHTML = t.startCards.map(c => renderCard(c)).join("");
+
+  document.getElementById("tUpdates").textContent = t.secTitles.updates;
+  document.getElementById("updatesCards").innerHTML = t.updatesCards.map(c => renderCard(c)).join("");
+
+  document.getElementById("tModes").textContent = t.secTitles.modes;
+  document.getElementById("modesCards").innerHTML = t.modesCards.map(c => renderCard(c, "mode-card")).join("");
+
+  document.getElementById("tFocus").textContent = t.secTitles.focus;
+  document.getElementById("focusCards").innerHTML = t.focusCards.map(c => renderCard(c)).join("");
+
+  document.getElementById("tOc").textContent = t.secTitles.oc;
+  document.getElementById("ocCards").innerHTML = t.ocCards.map(c => renderCard(c)).join("");
+
+  document.getElementById("tModules").textContent = t.secTitles.modules;
+  document.getElementById("filterBar").innerHTML = Object.entries(t.filterLabels)
+    .map(([k, lbl]) => `<button class="pill ${curFilter === k ? "active" : ""}" onclick="setFilter('${k}')">${escHtml(lbl)}</button>`)
+    .join("");
+
+  renderModules();
+
+  document.getElementById("tControl").textContent = t.secTitles.control;
+  document.getElementById("controlCards").innerHTML = t.controlCards.map(c => renderCard(c)).join("");
+
+  document.getElementById("tFaq").textContent = t.secTitles.faq;
+  document.getElementById("faqList").innerHTML = t.faqs
+    .map(f => `<details class="faq"><summary>${escHtml(f.q)}</summary><p>${escHtml(f.a)}</p></details>`).join("");
+
+  document.getElementById("devFoot").innerHTML = `
+    <span>${escHtml(t.footLeft)}</span>
+    <a href="https://www.instagram.com/mustafa.alhaj.mustafa" target="_blank" rel="noreferrer">${escHtml(t.footLink)}</a>
+  `;
+}
+
+function setFilter(f) {
+  curFilter = f;
+  render();
+}
+
+function renderModules() {
+  const t = CONTENT[curLang];
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const list = t.modules.filter(m =>
+    (curFilter === "all" || m.cat === curFilter) &&
+    (!q || m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q))
+  );
+  document.getElementById("modulesGrid").innerHTML = list
+    .map(m => `<div class="card"><h3>${m.icon} ${escHtml(m.name)}</h3><p>${escHtml(m.desc)}</p></div>`).join("");
+}
+
+document.getElementById("searchInput").addEventListener("input", renderModules);
+render();
+</script>
+</body>
+</html>
