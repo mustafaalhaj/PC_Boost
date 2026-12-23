@@ -6,7 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows)
 ![Python](https://img.shields.io/badge/Python-3.10%2B%20Stdlib%20Only-4fd1a5?style=for-the-badge&logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-v1.1.1-56b6f7?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v1.1.2-56b6f7?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20AR%20%7C%20FR-e9b44c?style=for-the-badge)
 
 *A zero-dependency Windows optimization & hardware telemetry toolkit built purely on the Python 3 standard library — featuring a modern local Web UI, **68 reversible system tweaks**, **6 progressive Boost Profiles**, **App Focus Lock**, **100% NVIDIA GPU Fan control**, **0.5 ms Kernel Timer**, **permanent silent boot startup**, and **safe boot-only GitHub auto-updates**.*

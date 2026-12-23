@@ -1,7 +1,7 @@
 {
-  "version": "1.1.1",
-  "build": 4,
+  "version": "1.1.2",
+  "build": 5,
   "branch": "main",
-  "notes": "PC Boost v1.1.1 — Direct 1-click ZIP download on website + v1.1 Hardware & OC Pro suite",
+  "notes": "PC Boost v1.1.2 — First-run C:\\PC_Boost install prompt, Run-as-Admin launch docs, and standalone uninstall guide",
   "min_python": "3.10"
 }
