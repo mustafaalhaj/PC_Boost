@@ -129,12 +129,17 @@
           {
             cls: "",
             title: "4. الأوامر اليدوية (اختياري) ثم حذف المجلد",
-            desc: "في حال رغبت بالتأكد يدوياً عبر CMD كمسؤول، ثم احذف مجلد PC_Boost بالكامل:",
+            desc: "في حال رغبت بالتأكد يدوياً عبر CMD كمسؤول، ثم احذف مجلد C:\\PC_Boost بالكامل:",
             cmds: [
               "schtasks /Delete /TN \"PCBoost_AutoStart\" /F",
               "schtasks /Delete /TN \"\\PCBoost_WeeklyMaintenance\" /F",
               "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"PCBoost\" /f"
             ]
+          },
+          {
+            cls: "warn",
+            title: "🔒 سياسة الخصوصية وملاحظة الصلاحيات",
+            desc: "تطبيق PC Boost مجاني ومفتوح المصدر 100% ولا يجمع أي بيانات شخصية. عند تثبيته في C:\\PC_Boost مع التشغيل التلقائي بصلاحيات المسؤول (RunLevel Highest)، تتطلب إزالة مهام الجدولة بالكامل تشغيل أوامر الإلغاء أعلاه كمسؤول (Administrator). المطوّر (مصطفى الحاج مصطفى) غير مسؤول عن أي سوء استخدام للتطبيق."
           }
         ]
       },
@@ -172,12 +177,17 @@
           {
             cls: "",
             title: "4. Manual Cleanup Commands (Optional) & Delete Folder",
-            desc: "Optionally run these in Admin CMD, then delete the PC_Boost folder:",
+            desc: "Optionally run these in Admin CMD, then delete the C:\\PC_Boost folder:",
             cmds: [
               "schtasks /Delete /TN \"PCBoost_AutoStart\" /F",
               "schtasks /Delete /TN \"\\PCBoost_WeeklyMaintenance\" /F",
               "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"PCBoost\" /f"
             ]
+          },
+          {
+            cls: "warn",
+            title: "🔒 Privacy Policy & Administrator Notice",
+            desc: "PC Boost is 100% free, open-source, and collects zero personal data. When installed to C:\\PC_Boost with elevated auto-start (RunLevel Highest), complete removal of scheduled tasks requires running the uninstall commands above as Administrator. The developer (Mustafa Alhaj Mustafa) is not responsible for misuse."
           }
         ]
       },
@@ -214,12 +224,17 @@
           {
             cls: "",
             title: "4. Commandes manuelles (optionnel) et suppression du dossier",
-            desc: "Optionnel dans CMD Administrateur, puis supprimez le dossier PC_Boost :",
+            desc: "Optionnel dans CMD Administrateur, puis supprimez le dossier C:\\PC_Boost :",
             cmds: [
               "schtasks /Delete /TN \"PCBoost_AutoStart\" /F",
               "schtasks /Delete /TN \"\\PCBoost_WeeklyMaintenance\" /F",
               "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"PCBoost\" /f"
             ]
+          },
+          {
+            cls: "warn",
+            title: "🔒 Confidentialité & Note Administrateur",
+            desc: "PC Boost est 100% gratuit, open source et ne collecte aucune donnée personnelle. Lorsqu'il est installé dans C:\\PC_Boost avec démarrage élevé (RunLevel Highest), la suppression complète des tâches planifiées nécessite d'exécuter les commandes ci-dessus en tant qu'Administrateur. Le développeur (Mustafa Alhaj Mustafa) décline toute responsabilité en cas de mauvaise utilisation."
           }
         ]
       }
