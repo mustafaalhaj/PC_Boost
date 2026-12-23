@@ -48,7 +48,7 @@ REQUIRED_FILES = (
     "pcboost/webui/server.py",
     "pcboost/webui/static/index.html",
 )
-MAX_ZIP_BYTES = 60 * 1024 * 1024  # 60 MB safety cap
+MAX_ZIP_BYTES = 150 * 1024 * 1024  # 150 MB safety cap (includes bundled portable python/)
 
 _UPDATE_LOCK = threading.Lock()
 _BOOT_WORKER_STARTED = False
@@ -328,7 +328,7 @@ def stage_and_validate(info: dict) -> Path:
 
     req = urllib.request.Request(zip_url, headers={"User-Agent": f"PCBoost/{__version__}"})
     total = 0
-    with urllib.request.urlopen(req, timeout=60) as resp, open(zip_path, "wb") as out:
+    with urllib.request.urlopen(req, timeout=180) as resp, open(zip_path, "wb") as out:
         while True:
             chunk = resp.read(65536)
             if not chunk:

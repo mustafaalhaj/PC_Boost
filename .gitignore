@@ -2,8 +2,7 @@
 data/*
 !data/.gitkeep
 
-# Bundled portable Python & compiled EXE (distribute in GitHub Releases so code updates stay <1 MB)
-python/
+# Compiled standalone EXE & build artifacts (portable python/ IS included in repo for zero-install launch)
 PCBoost.exe
 build/
 dist/

@@ -253,13 +253,14 @@
         start: [
           {
             title: "First Launch (Run Once Only)",
-            desc: "Download PC Boost from the official GitHub repository (github.com/mustafaalhaj/PC_Boost) into a permanent folder (e.g. C:\\PC_Boost) and run once:",
+            desc: "Download PC Boost from GitHub (github.com/mustafaalhaj/PC_Boost) into a permanent folder (e.g. C:\\PC_Boost). Portable Python 3.12 is ALREADY included inside python\\ — no Python installation needed! Run once:",
             list: [
+              "No Python installation required — runs directly from the bundled signed python\\pythonw.exe.",
               "Accept the single first-run UAC prompt so PC Boost enables all 9 Win32 system privileges.",
               "Automatically registers Windows Task Scheduler job PCBoost_AutoStart (Highest RunLevel, battery-safe, zero 72-hour timeout).",
               "Creates a Desktop shortcut (PC Boost.lnk) and starts the System Tray icon."
             ],
-            cmds: ["python main.py", "python\\pythonw.exe main.py"]
+            cmds: ["python\\pythonw.exe main.py"]
           },
           {
             title: "Daily Silent Boot & CLI Commands",
@@ -270,10 +271,10 @@
               "Built-in CLI flags for power users:"
             ],
             cmds: [
-              "python main.py --analyze",
-              "python main.py --activate extreme_turbo",
-              "python main.py --revert",
-              "python main.py --uninstall"
+              "python\\python.exe main.py --analyze",
+              "python\\python.exe main.py --activate extreme_turbo",
+              "python\\python.exe main.py --revert",
+              "python\\python.exe main.py --uninstall"
             ]
           }
         ],
@@ -391,7 +392,7 @@
               "Step 3: Run the built-in uninstall command below:",
               "Step 4: Right-click System Tray → «Exit», then delete the PC_Boost folder."
             ],
-            cmds: ["python main.py --uninstall"]
+            cmds: ["python\\python.exe main.py --uninstall"]
           }
         ],
         faqs: [
@@ -433,13 +434,14 @@
         start: [
           {
             title: "أول تشغيل فقط (مرة واحدة)",
-            desc: "حمّل PC Boost من مستودع GitHub الرسمي (github.com/mustafaalhaj/PC_Boost) في مجلد ثابت (مثل C:\\PC_Boost) ثم شغّله مرة واحدة:",
+            desc: "حمّل PC Boost من GitHub (github.com/mustafaalhaj/PC_Boost) في مجلد ثابت (مثل C:\\PC_Boost). بايثون 3.12 المحمول مدمج بالفعل داخل مجلد python\\ — لا تحتاج لتثبيت بايثون أبداً! شغّله مرة واحدة:",
             list: [
+              "لا يحتاج تثبيت بايثون — يعمل مباشرة من python\\pythonw.exe المدمج والموقّع رسمياً.",
               "وافق على رسالة UAC لمرة واحدة فقط لتفعيل 9 امتيازات Win32.",
               "يسجّل مهمة PCBoost_AutoStart بصلاحية RunLevel Highest ومناسبة للبطارية واللابتوب.",
               "ينشئ اختصار سطح المكتب (PC Boost.lnk) وأيقونة شريط المهام."
             ],
-            cmds: ["python main.py", "python\\pythonw.exe main.py"]
+            cmds: ["python\\pythonw.exe main.py"]
           },
           {
             title: "التشغيل الدائم وأوامر CLI",
@@ -450,10 +452,10 @@
               "أوامر طرفية إضافية:"
             ],
             cmds: [
-              "python main.py --analyze",
-              "python main.py --activate extreme_turbo",
-              "python main.py --revert",
-              "python main.py --uninstall"
+              "python\\python.exe main.py --analyze",
+              "python\\python.exe main.py --activate extreme_turbo",
+              "python\\python.exe main.py --revert",
+              "python\\python.exe main.py --uninstall"
             ]
           }
         ],
@@ -571,7 +573,7 @@
               "الخطوة 3: نفّذ أمر الإلغاء التالي:",
               "الخطوة 4: «خروج نهائي» من شريط المهام ثم احذف مجلد PC_Boost."
             ],
-            cmds: ["python main.py --uninstall"]
+            cmds: ["python\\python.exe main.py --uninstall"]
           }
         ],
         faqs: [
