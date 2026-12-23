@@ -254,8 +254,8 @@ PAGES.push({
 PAGES.push({
   id: 'hardware', icon: 'hardware', ar: 'العتاد وكسر السرعة', en: 'Hardware & OC', sub_ar: 'المعالج والرامات وكرت الشاشة — مراقبة وتعزيز', sub_en: 'CPU, RAM & GPU — monitor and boost',
   async render(view, alive = () => true) {
-    view.innerHTML = `<div class="grid g3 hw">${skeleton(3, 250)}</div><div class="card oc rise">${skeleton(1, 220)}</div>`;
-    const hwBox = $('.hw', view), ocBox = $('.oc', view);
+    view.innerHTML = `<div class="grid g3 hw">${skeleton(3, 250)}</div><div class="grid g2 hw-pro" style="margin-top:12px"></div><div class="card oc rise" style="margin-top:12px">${skeleton(1, 220)}</div>`;
+    const hwBox = $('.hw', view), proBox = $('.hw-pro', view), ocBox = $('.oc', view);
     const d = await api('hardware');
     if (!alive() || !hwBox || !ocBox || !hwBox.isConnected) return;
     const cpu = d.cpu || {}, caps = d.caps || { cpu: {}, gpu: {}, ram: {}, fans: {} }, g0 = (d.gpus || [])[0] || {};
@@ -291,6 +291,61 @@ PAGES.push({
     };
     setTimeout(() => paintG(g0), 80);
     every(2000, async () => { if (!alive()) return; const g = await safe(api('gpu_live'), true); if (g && alive()) paintG(g[0]); });
+
+    /* v1.1.0: Fan Curve, Power Limit, CPU Thermal Profiles & NVMe Health */
+    const fc = d.fan_curve || { preset: 'auto' }, cpuProf = d.cpu_profile || 'balanced', disks = d.disks || [];
+    const plMin = gInfo.default_w ? Math.max(50, Math.round(gInfo.default_w * 0.6)) : 50;
+    const plMax = Math.round(gInfo.max_w || gInfo.default_w || 250);
+    const plCur = Math.round(gInfo.current_w || gInfo.default_w || plMax);
+    proBox.innerHTML = `
+      <div class="card rise">
+        <div class="card-h">${ic('fan', 'live')}<h3>${L('منحنى المراوح وحد طاقة الكرت (v1.1)', 'GPU Fan Curve & Power Limit')}</h3><span class="grow"></span>${badge(L('أمان حراري 85°C', 'Failsafe 85°C'), 'ok')}</div>
+        <div class="kv"><span>${L('وضع المراوح (NVAPI)', 'Fan Curve Preset')}</span><div class="act-btns">
+          ${[['auto', L('تلقائي', 'Auto')], ['silent', L('صامت', 'Silent')], ['balanced', L('متوازن', 'Balanced')], ['aggressive', L('هجومي', 'Aggressive')], ['max', '100%']].map(([k, lb]) =>
+            `<button class="btn ${fc.preset === k ? 'primary' : 'ghost'} sm fc-btn" data-p="${k}">${lb}</button>`).join('')}
+        </div></div>
+        ${gInfo.vendor === 'NVIDIA' && gInfo.default_w ? `
+        <div class="kv" style="margin-top:8px"><span>${L('حد الطاقة (Power Limit)', 'GPU Power Limit')}</span>
+          <div class="act-btns" style="flex:1;justify-content:flex-end">
+            <input id="pl-rng" type="range" min="${plMin}" max="${plMax}" value="${plCur}" style="width:130px">
+            <b class="mono" id="pl-val">${plCur} W</b>
+            ${btn(L('تطبيق', 'Apply'), { kind: 'primary', id: 'pl-set', cls: 'sm' })}
+            ${btn(L('افتراضي', 'Reset'), { id: 'pl-rst', cls: 'sm' })}
+          </div>
+        </div>` : `<p class="muted" style="margin-top:8px">${L('التحكم بحد الطاقة متاح لبطاقات NVIDIA فقط.', 'Power Limit slider is available on NVIDIA GPUs.')}</p>`}
+      </div>
+      <div class="card rise">
+        <div class="card-h">${ic('hardware', 'live')}<h3>${L('أوضاع المعالج وصحة NVMe / SSD', 'CPU Thermal Profiles & NVMe Health')}</h3></div>
+        <div class="kv"><span>${L('وضع المعالج والتبريد', 'CPU Thermal Profile')}</span><div class="act-btns">
+          ${[['silent', L('صامت', 'Silent')], ['balanced', L('متوازن', 'Balanced')], ['performance', L('أداء عالٍ', 'Performance')], ['max_cooling', L('تبريد أقصى', 'Max Cooling')]].map(([k, lb]) =>
+            `<button class="btn ${cpuProf === k ? 'primary' : 'ghost'} sm cp-btn" data-p="${k}">${lb}</button>`).join('')}
+        </div></div>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px">
+          ${disks.length ? disks.slice(0, 4).map(dk => `<div class="ram-mod"><div><b>${esc(dk.name)}</b><small>${esc(dk.media || 'Disk')} • ${esc(dk.bus || '—')}</small></div>
+            <span>${dk.temp != null ? dk.temp + '°C' : '—'}${dk.wear != null ? ' • ' + L('تآكل', 'Wear') + ' ' + dk.wear + '%' : ''}</span>
+            <em class="${(dk.health || '').toLowerCase() === 'healthy' ? 'ok' : 'warn'}">${esc(dk.health || '—')}</em></div>`).join('')
+            : `<p class="muted">${L('لا توجد قراءات أقراص متاحة.', 'No physical drive sensors available.')}</p>`}
+        </div>
+      </div>`;
+    $$('.fc-btn', proBox).forEach(b => b.onclick = () => busy(b, async () => {
+      if (!S.state.admin) return toast(L('يحتاج تشغيل التطبيق كمسؤول', 'Administrator rights required'), 'warn');
+      const r = await safe(api('fan_curve', { preset: b.dataset.p }));
+      if (r && alive()) { toast(`${L('منحنى المراوح:', 'Fan Curve:')} ${b.textContent} ✓`); rerender(); }
+    }));
+    $('#pl-rng', proBox)?.addEventListener('input', e => { const v = $('#pl-val', proBox); if (v) v.textContent = e.target.value + ' W'; });
+    $('#pl-set', proBox)?.addEventListener('click', e => busy(e.currentTarget, async () => {
+      const r = await safe(api('gpu_power', { watts: Number($('#pl-rng', proBox).value) }));
+      if (r) toast(`${L('حد طاقة GPU:', 'GPU Power Limit:')} ${r.watts} W ✓`);
+    }));
+    $('#pl-rst', proBox)?.addEventListener('click', e => busy(e.currentTarget, async () => {
+      const r = await safe(api('gpu_power', { watts: null }));
+      if (r) { toast(`${L('تمت استعادة حد الطاقة الافتراضي:', 'Default Power Limit restored:')} ${r.watts} W ✓`); rerender(); }
+    }));
+    $$('.cp-btn', proBox).forEach(b => b.onclick = () => busy(b, async () => {
+      if (!S.state.admin) return toast(L('يحتاج تشغيل التطبيق كمسؤول', 'Administrator rights required'), 'warn');
+      const r = await safe(api('cpu_profile', { profile: b.dataset.p }));
+      if (r && alive()) { toast(`${L('وضع المعالج:', 'CPU Profile:')} ${b.textContent} ✓`); rerender(); }
+    }));
 
     /* overclock & cooling card */
     const act = d.oc, fansOn = !!d.fans_max;

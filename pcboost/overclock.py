@@ -586,3 +586,214 @@ def revert_safe_boost() -> dict:
     _save_state(None)
     util.info("تم إلغاء التعزيز واستعادة الإعدادات الأصلية والمراوح التلقائية.")
     return {"ok": True, "errors": errs}
+
+
+# =========================================================================== v1.1.0: GPU Fan Curve, Power Limit, CPU Profiles & Thermal Failsafe
+FAN_CURVE_FILE = util.DATA_DIR / "fan_curve.json"
+CPU_PROFILE_FILE = util.DATA_DIR / "cpu_profile.json"
+
+FAN_CURVE_PRESETS: dict[str, list[list[int]]] = {
+    "auto": [],
+    "silent": [[40, 30], [60, 45], [75, 65], [85, 90]],
+    "balanced": [[40, 35], [58, 55], [70, 75], [80, 100]],
+    "aggressive": [[35, 50], [50, 70], [65, 90], [75, 100]],
+    "max": [[0, 100]],
+}
+
+CPU_PROFILES: dict[str, dict] = {
+    "silent": {"boost": 0, "cool": 0, "epp": 70},
+    "balanced": {"boost": 1, "cool": 1, "epp": 33},
+    "performance": {"boost": 2, "cool": 1, "epp": 0},
+    "max_cooling": {"boost": 3, "cool": 1, "epp": 0},
+}
+
+_FAN_CURVE_STOP = None
+_FAN_CURVE_THREAD = None
+_LAST_FAILSAFE_AT = 0.0
+
+
+def _interpolate_fan_pct(temp_c: float, points: list[list[int]]) -> int:
+    if not points:
+        return 0
+    pts = sorted([(int(t), max(30, min(100, int(p)))) for t, p in points], key=lambda x: x[0])
+    if temp_c <= pts[0][0]:
+        return pts[0][1]
+    if temp_c >= pts[-1][0]:
+        return pts[-1][1]
+    for (t0, p0), (t1, p1) in zip(pts, pts[1:]):
+        if t0 <= temp_c <= t1:
+            if t1 == t0:
+                return p1
+            ratio = (temp_c - t0) / (t1 - t0)
+            return max(30, min(100, int(round(p0 + ratio * (p1 - p0)))))
+    return pts[-1][1]
+
+
+def get_fan_curve() -> dict:
+    try:
+        d = json.loads(FAN_CURVE_FILE.read_text(encoding="utf-8"))
+        if isinstance(d, dict) and d.get("preset") in FAN_CURVE_PRESETS:
+            return d
+    except (OSError, ValueError):
+        pass
+    return {"preset": "auto", "points": [], "active": False}
+
+
+def _stop_fan_curve_loop() -> None:
+    global _FAN_CURVE_STOP, _FAN_CURVE_THREAD
+    if _FAN_CURVE_STOP is not None:
+        _FAN_CURVE_STOP.set()
+    _FAN_CURVE_STOP = None
+    _FAN_CURVE_THREAD = None
+
+
+def set_fan_curve(preset: str = "auto", points: list[list[int]] | None = None) -> dict:
+    """Apply a live temperature->fan% curve (NVAPI) or restore Auto firmware curve."""
+    import threading
+    import time
+
+    global _FAN_CURVE_STOP, _FAN_CURVE_THREAD
+
+    if not util.is_admin():
+        raise PermissionError(settings.bi(
+            "التحكم بمنحنى المراوح يتطلب تشغيل الأداة كمسؤول.",
+            "GPU Fan Curve control requires running PC Boost as Administrator.",
+            "Le contrôle de la courbe ventilateur nécessite les droits Administrateur.",
+        ))
+
+    preset = preset if preset in FAN_CURVE_PRESETS else "auto"
+    _stop_fan_curve_loop()
+
+    if preset == "auto":
+        try:
+            hardware.set_gpu_fans_max(False)
+        except Exception:
+            pass
+        hardware._save_fans_state(None)
+        data = {"preset": "auto", "points": [], "active": False}
+        FAN_CURVE_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        util.info("تمت استعادة التحكم التلقائي بالمراوح.")
+        return data
+
+    curve_pts = points if (points and len(points) >= 1) else FAN_CURVE_PRESETS[preset]
+    # Apply immediately based on current GPU temp
+    gpus = hardware.gpu_sensors()
+    cur_temp = float(gpus[0]["temp_c"]) if (gpus and gpus[0].get("temp_c") is not None) else 60.0
+    target_pct = _interpolate_fan_pct(cur_temp, curve_pts)
+    hardware.set_gpu_fans_max(True, level=target_pct)
+
+    data = {"preset": preset, "points": curve_pts, "active": True, "last_pct": target_pct, "last_temp": cur_temp}
+    FAN_CURVE_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    stop_ev = threading.Event()
+    _FAN_CURVE_STOP = stop_ev
+
+    def _loop() -> None:
+        last_applied = target_pct
+        while not stop_ev.wait(3.0):
+            try:
+                gs = hardware.gpu_sensors()
+                if not gs or gs[0].get("temp_c") is None:
+                    continue
+                t = float(gs[0]["temp_c"])
+                pct = _interpolate_fan_pct(t, curve_pts)
+                if abs(pct - last_applied) >= 3:
+                    hardware.set_gpu_fans_max(True, level=pct)
+                    last_applied = pct
+                check_thermal_failsafe(gpu_temp=t)
+            except Exception:
+                pass
+
+    th = threading.Thread(target=_loop, daemon=True, name="pcboost-fan-curve")
+    _FAN_CURVE_THREAD = th
+    th.start()
+    return data
+
+
+def set_gpu_power_limit(watts: int | None = None) -> dict:
+    """Set NVIDIA GPU Power Limit (in Watts) within safe driver bounds, or reset to stock default."""
+    if not util.is_admin():
+        raise PermissionError(settings.bi(
+            "تعديل حد طاقة كرت الشاشة يتطلب صلاحيات المسؤول.",
+            "Adjusting GPU Power Limit requires Administrator privileges.",
+            "Modifier la limite de puissance GPU nécessite les droits Administrateur.",
+        ))
+    nv = _nvidia_power_info()
+    if not nv:
+        raise RuntimeError(settings.bi(
+            "التحكم بحد الطاقة متاح لبطاقات NVIDIA عبر nvidia-smi فقط.",
+            "Power Limit control is available for NVIDIA GPUs via nvidia-smi only.",
+            "Le contrôle de puissance est disponible uniquement pour les GPU NVIDIA.",
+        ))
+    def_w = int(round(nv["default_w"] or 0))
+    max_w = int(round(nv["max_w"] or def_w))
+    min_w = max(50, int(round(def_w * 0.6))) if def_w else 50
+    target = def_w if watts is None else max(min_w, min(max_w, int(watts)))
+    r = util.run(["nvidia-smi", "-pl", str(target)], timeout=15)
+    if not r.ok:
+        raise RuntimeError(r.text or "nvidia-smi -pl failed")
+    return {"watts": target, "default_w": def_w, "min_w": min_w, "max_w": max_w}
+
+
+def active_cpu_profile() -> str:
+    try:
+        d = json.loads(CPU_PROFILE_FILE.read_text(encoding="utf-8"))
+        if isinstance(d, dict) and d.get("profile") in CPU_PROFILES:
+            return d["profile"]
+    except (OSError, ValueError):
+        pass
+    return "balanced"
+
+
+def apply_cpu_profile(profile_id: str) -> dict:
+    """Apply one of 4 CPU thermal & Turbo profiles (silent | balanced | performance | max_cooling)."""
+    if not util.is_admin():
+        raise PermissionError(settings.bi(
+            "تغيير وضع المعالج والتبريد يتطلب صلاحيات المسؤول.",
+            "Changing CPU thermal & Turbo profile requires Administrator privileges.",
+            "Changer le profil CPU/refroidissement nécessite les droits Administrateur.",
+        ))
+    if profile_id not in CPU_PROFILES:
+        raise ValueError("Unknown CPU profile")
+    p = CPU_PROFILES[profile_id]
+    util.run(["powercfg.exe", "/setacvalueindex", "SCHEME_CURRENT", "SUB_PROCESSOR", "PERFBOOSTMODE", str(p["boost"])])
+    util.run(["powercfg.exe", "/setacvalueindex", "SCHEME_CURRENT", "SUB_PROCESSOR", "SYSCOOLPOL", str(p["cool"])])
+    util.run(["powercfg.exe", "/setacvalueindex", "SCHEME_CURRENT", "SUB_PROCESSOR", "PERFEPP", str(p["epp"])])
+    util.run(["powercfg.exe", "/setactive", "SCHEME_CURRENT"])
+    tweaks.invalidate_caches()
+    CPU_PROFILE_FILE.write_text(json.dumps({"profile": profile_id}, indent=2), encoding="utf-8")
+    return {"profile": profile_id, **p}
+
+
+def check_thermal_failsafe(gpu_temp: float | None = None, limit_c: float = 85.0) -> bool:
+    """Auto-disengage OC and ramp fans to 100% if GPU reaches critical temperature (>= 85°C)."""
+    import time
+
+    global _LAST_FAILSAFE_AT
+    if not active_safe_boost():
+        return False
+    now = time.time()
+    if now - _LAST_FAILSAFE_AT < 30.0:
+        return False
+    if gpu_temp is None:
+        gs = hardware.gpu_sensors()
+        if not gs or gs[0].get("temp_c") is None:
+            return False
+        gpu_temp = float(gs[0]["temp_c"])
+    if gpu_temp < limit_c:
+        return False
+    _LAST_FAILSAFE_AT = now
+    try:
+        revert_safe_boost()
+    except Exception:
+        pass
+    try:
+        set_max_fans(True, level=100)
+    except Exception:
+        pass
+    util.warn(settings.bi(
+        f"⚠ الأمان الحراري: وصلت حرارة GPU إلى {gpu_temp:.0f}°C — تم فك كسر السرعة تلقائياً ورفع المراوح إلى 100%.",
+        f"⚠ Thermal Failsafe: GPU reached {gpu_temp:.0f}°C — OC automatically disengaged and fans set to 100%.",
+        f"⚠ Sécurité thermique : GPU à {gpu_temp:.0f}°C — OC désactivé et ventilateurs à 100%.",
+    ))
+    return True

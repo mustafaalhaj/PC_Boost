@@ -309,14 +309,33 @@ def api_hardware(a: dict) -> dict:
     if oc and oc.get("actions"):
         oc = {**oc, "actions": [T(x) for x in oc["actions"]]}
     return {
-        "gpus": gpus, "cpu": cb, "ram": mods_tx,
+        "gpus": gpus, "cpu": cb, "ram": mods_tx, "disks": maintenance.disk_health(),
         "battery": bat, "caps": caps, "oc": oc,
         "fans_max": bool(hardware.active_max_fans()), "timer_05ms": overclock.active_timer_05ms(),
+        "fan_curve": overclock.get_fan_curve(), "cpu_profile": overclock.active_cpu_profile(),
     }
 
 
 def api_gpu_live(a: dict) -> list:
-    return hardware.gpu_sensors()
+    gpus = hardware.gpu_sensors()
+    if gpus and gpus[0].get("temp_c") is not None:
+        overclock.check_thermal_failsafe(gpu_temp=float(gpus[0]["temp_c"]))
+    return gpus
+
+
+def api_fan_curve(a: dict) -> dict:
+    if "preset" in a:
+        return overclock.set_fan_curve(str(a.get("preset", "auto")), a.get("points"))
+    return overclock.get_fan_curve()
+
+
+def api_gpu_power(a: dict) -> dict:
+    w = a.get("watts")
+    return overclock.set_gpu_power_limit(None if w is None else int(w))
+
+
+def api_cpu_profile(a: dict) -> dict:
+    return overclock.apply_cpu_profile(str(a.get("profile", "balanced")))
 
 
 def api_oc_apply(a: dict) -> dict:

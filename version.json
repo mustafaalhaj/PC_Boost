@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
-  "build": 2,
+  "version": "1.1.0",
+  "build": 3,
   "branch": "main",
-  "notes": "PC Boost v1.0.1 — Full AR/EN/FR localization overhaul (zero language mixing/overlap), RTL/LTR bidi fixes, localized HTML reports, and bundled portable Python 3.12 runtime",
+  "notes": "PC Boost v1.1.0 — AV-Clean Architecture (opt-in auto-start, notify-only boot update, removed HVCI tweak) + Hardware & OC Pro Upgrade (GPU Fan Curve, NVIDIA Power Limit slider, 85C Thermal Failsafe, CPU Thermal Profiles & NVMe Health)",
   "min_python": "3.10"
 }
