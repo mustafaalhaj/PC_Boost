@@ -196,7 +196,7 @@ PAGES.push({
       <div class="grid g2">
         <div class="card rise"><div class="card-h">${ic('gauge', 'live')}<h3>${L('اختبار السرعة الحقيقي (Benchmark)', 'Real Speed Benchmark (128 MB)')}</h3></div>
           <div class="kv"><span>${L('القرص', 'Drive')}</span><select id="bn-drv" class="sel"></select></div>
-          <div class="kv"><span>${L('الوسم', 'Label')}</span><input id="bn-lbl" class="inp" value="${L('اختبار 1.1.0', 'v1.1.0 Run')}"></div>
+          <div class="kv"><span>${L('الوسم', 'Label')}</span><input id="bn-lbl" class="inp" value="${L('اختبار 1.1.1', 'v1.1.1 Run')}"></div>
           <div class="act-btns" style="margin-top:12px">
             ${btn(L('بدء اختبار السرعة', 'Run Benchmark'), { icon: 'play', kind: 'primary', id: 'bn-go' })}
             ${btn(L('تصدير تقرير HTML', 'Export HTML Report'), { icon: 'external', id: 'bn-rep' })}

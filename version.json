@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
-  "build": 3,
+  "version": "1.1.1",
+  "build": 4,
   "branch": "main",
-  "notes": "PC Boost v1.1.0 — AV-Clean Architecture (opt-in auto-start, notify-only boot update, removed HVCI tweak) + Hardware & OC Pro Upgrade (GPU Fan Curve, NVIDIA Power Limit slider, 85C Thermal Failsafe, CPU Thermal Profiles & NVMe Health)",
+  "notes": "PC Boost v1.1.1 — Direct 1-click ZIP download on website + v1.1 Hardware & OC Pro suite",
   "min_python": "3.10"
 }

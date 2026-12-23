@@ -382,5 +382,5 @@ const FR_UI = {
   'GPU Power Limit:': 'Limite GPU :',
   'Default Power Limit restored:': 'Limite par défaut restaurée :',
   'CPU Profile:': 'Profil CPU :',
-  'v1.1.0 Run': 'Test v1.1.0',
+  'v1.1.1 Run': 'Test v1.1.1',
 };
