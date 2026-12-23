@@ -599,8 +599,8 @@
               "الإغلاق (✕) يصغّر الأداة بجانب الساعة، وإعادة التشغيل توقظ النافذة فوراً بدون طلب UAC."
             ],
             cmds: [
-              ".\\Start_PC_Boost.bat",
-              ".\\python\\pythonw.exe main.py"
+              "Start-Process .\\Start_PC_Boost.bat -Verb RunAs",
+              "Start-Process .\\python\\pythonw.exe -ArgumentList \"main.py\" -Verb RunAs"
             ]
           },
           {
@@ -800,8 +800,8 @@
               "Clicking Close (✕) minimizes PC Boost to the System Tray, and re-launching wakes the window immediately with ZERO UAC prompts."
             ],
             cmds: [
-              ".\\Start_PC_Boost.bat",
-              ".\\python\\pythonw.exe main.py"
+              "Start-Process .\\Start_PC_Boost.bat -Verb RunAs",
+              "Start-Process .\\python\\pythonw.exe -ArgumentList \"main.py\" -Verb RunAs"
             ]
           },
           {
@@ -1000,8 +1000,8 @@
               "Fermer la fenêtre (✕) réduit l'app près de l'horloge sans nouvelle demande UAC à la réouverture."
             ],
             cmds: [
-              ".\\Start_PC_Boost.bat",
-              ".\\python\\pythonw.exe main.py"
+              "Start-Process .\\Start_PC_Boost.bat -Verb RunAs",
+              "Start-Process .\\python\\pythonw.exe -ArgumentList \"main.py\" -Verb RunAs"
             ]
           },
           {

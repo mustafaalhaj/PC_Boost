@@ -346,12 +346,12 @@
           <h3 data-i18n="s1_t">Download from GitHub &amp; Run Once</h3>
           <p data-i18n="s1_d">Get PC Boost from the official GitHub repository and run once. Accept the single first-run UAC prompt to register PCBoost_AutoStart.</p>
           <div class="cmd-box">
-            <code>.\Start_PC_Boost.bat</code>
-            <button class="copy-btn" type="button" onclick="copyCmd(this, '.\\Start_PC_Boost.bat')">Copy</button>
+            <code>Start-Process .\Start_PC_Boost.bat -Verb RunAs</code>
+            <button class="copy-btn" type="button" onclick="copyCmd(this, 'Start-Process .\\Start_PC_Boost.bat -Verb RunAs')">Copy</button>
           </div>
           <div class="cmd-box" style="margin-top:8px;">
-            <code>.\python\pythonw.exe main.py</code>
-            <button class="copy-btn" type="button" onclick="copyCmd(this, '.\\python\\pythonw.exe main.py')">Copy</button>
+            <code>Start-Process .\python\pythonw.exe -ArgumentList "main.py" -Verb RunAs</code>
+            <button class="copy-btn" type="button" onclick="copyCmd(this, 'Start-Process .\\python\\pythonw.exe -ArgumentList \"main.py\" -Verb RunAs')">Copy</button>
           </div>
         </article>
 

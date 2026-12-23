@@ -260,7 +260,7 @@
               "Accept the single first-run UAC prompt so PC Boost registers PCBoost_AutoStart (Highest RunLevel, battery-safe, zero 72-hour timeout).",
               "Creates a Desktop shortcut (PC Boost.lnk) and starts the System Tray icon."
             ],
-            cmds: [".\\Start_PC_Boost.bat", ".\\python\\pythonw.exe main.py"]
+            cmds: ["Start-Process .\\Start_PC_Boost.bat -Verb RunAs", "Start-Process .\\python\\pythonw.exe -ArgumentList \"main.py\" -Verb RunAs"]
           },
           {
             title: "Daily Silent Boot & CLI Commands (PowerShell & CMD)",
@@ -441,7 +441,7 @@
               "وافق على رسالة UAC لمرة واحدة فقط لتسجيل مهمة PCBoost_AutoStart بصلاحية RunLevel Highest.",
               "ينشئ اختصار سطح المكتب (PC Boost.lnk) وأيقونة شريط المهام."
             ],
-            cmds: [".\\Start_PC_Boost.bat", ".\\python\\pythonw.exe main.py"]
+            cmds: ["Start-Process .\\Start_PC_Boost.bat -Verb RunAs", "Start-Process .\\python\\pythonw.exe -ArgumentList \"main.py\" -Verb RunAs"]
           },
           {
             title: "التشغيل الدائم وأوامر الطرفية (PowerShell و CMD)",

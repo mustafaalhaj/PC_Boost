@@ -51,10 +51,10 @@
 2. Launch PC Boost **once** — **Python 3.12 is already bundled & officially signed by Python Software Foundation inside `python\` (no Python installation required & zero unsigned `.exe` files!)**:
    - **Option A (1 Click):** Extract the full ZIP folder and **double-click `Start_PC_Boost.bat`**.
    - **Option B (Terminal — PowerShell or CMD, zero SmartScreen `.bat` prompt):** Right-click inside the folder → **Open in Terminal** → run:
-   ```bat
-   .\Start_PC_Boost.bat
+   ```powershell
+   Start-Process .\Start_PC_Boost.bat -Verb RunAs
    ```
-   *(Or directly via the officially signed Python executable: `.\python\pythonw.exe main.py`.)*
+   *(Or directly via the officially signed Python executable as Administrator: `Start-Process .\python\pythonw.exe -ArgumentList "main.py" -Verb RunAs`.)*
    - **Single First-Run UAC Prompt:** Requests Administrator elevation **once** on initial setup to enable all Win32 privileges (`SeDebugPrivilege`, `SeIncreaseBasePriorityPrivilege`, `SeProfileSingleProcessPrivilege`, etc.).
    - **Permanent Silent Boot Startup:** Registers the Windows Task Scheduler task `PCBoost_AutoStart` (`AtLogOn`, `RunLevel Highest`, battery-friendly laptop power settings, no 72-hour execution timeout) and creates a Desktop shortcut (`PC Boost.lnk`).
    - **After First Launch:** Every time Windows starts, PC Boost launches quietly into the System Tray with full privileges and **zero repeated UAC prompts**. Clicking the Desktop shortcut while PC Boost is in the Tray wakes the window immediately without triggering UAC.
